@@ -1,0 +1,8 @@
+FLT FIXTURE EVIDENCE (SYNTHETIC, NOT REAL DATA)
+evidence_id: EV-0007
+source_name: 稳健增利1号2026Q3持仓表（虚构）
+source_type: ISSUER_DISCLOSURE
+report_date: 2026-09-30
+page_number: 5
+---
+持仓表：某置业房地产债券C（102600002）2.00 亿元，占 20%；某装备制造债券D（102600003）1.50 亿元，占 15%；银行存款 1.30 亿元，占 13%；其他资产 0.20 亿元，占 2%。合计 10.00 亿元。

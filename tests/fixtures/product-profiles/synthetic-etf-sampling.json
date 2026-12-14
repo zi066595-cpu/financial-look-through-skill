@@ -1,0 +1,136 @@
+{
+  "dossier_id": "SYN-ETF-SAMPLE-001",
+  "schema_version": "1.2.0",
+  "data_quality_flag": "SYNTHETIC_CONTRACT_FIXTURE_NOT_REAL",
+  "as_of_date": "2026-12-12",
+  "subject_product_id": "PRD-SYN-ETF-SAMPLE-001",
+  "producer": {
+    "platform": "SYNTHETIC",
+    "model": "CONTRACT_TEST"
+  },
+  "products": [
+    {
+      "product_id": "PRD-SYN-ETF-SAMPLE-001",
+      "product_name": "合成抽样复制ETF",
+      "product_type": "ETF",
+      "report_date": "2026-09-30",
+      "net_assets": 1000000000,
+      "disclosure_scope": "FULL_PORTFOLIO",
+      "freshness_status": "CURRENT"
+    }
+  ],
+  "product_classification": {
+    "product_type_l1": "PUBLIC_MUTUAL_FUND",
+    "product_type_l2": "ETF",
+    "classification_status": "CONFIRMED",
+    "classification_confidence": 0.9,
+    "classification_evidence": [
+      "EV-SYN-1"
+    ],
+    "classification_basis": "合成夹具，仅测试规则"
+  },
+  "assets": [],
+  "etf_profile": {
+    "fund_code": "510002",
+    "tracked_index": "中证500",
+    "index_provider": "合成指数公司",
+    "replication_method": "SAMPLING_REPLICATION",
+    "pcf_date": "2026-10-08",
+    "holding_report_date": "2026-09-30",
+    "creation_redemption_unit": 1000000,
+    "actual_holdings": [
+      {
+        "code": "600001",
+        "name": "成份1",
+        "weight": 0.15
+      },
+      {
+        "code": "600002",
+        "name": "成份2",
+        "weight": 0.15
+      },
+      {
+        "code": "600003",
+        "name": "成份3",
+        "weight": 0.15
+      },
+      {
+        "code": "600004",
+        "name": "成份4",
+        "weight": 0.15
+      }
+    ],
+    "index_constituents": [
+      {
+        "code": "600001",
+        "name": "成份1",
+        "weight": 0.1
+      },
+      {
+        "code": "600002",
+        "name": "成份2",
+        "weight": 0.1
+      },
+      {
+        "code": "600003",
+        "name": "成份3",
+        "weight": 0.1
+      },
+      {
+        "code": "600004",
+        "name": "成份4",
+        "weight": 0.1
+      },
+      {
+        "code": "600005",
+        "name": "成份5",
+        "weight": 0.1
+      },
+      {
+        "code": "600006",
+        "name": "成份6",
+        "weight": 0.1
+      }
+    ],
+    "pcf": [
+      {
+        "code": "600001",
+        "name": "成份1",
+        "weight": 0.1
+      },
+      {
+        "code": "600002",
+        "name": "成份2",
+        "weight": 0.1
+      },
+      {
+        "code": "600003",
+        "name": "成份3",
+        "weight": 0.1
+      },
+      {
+        "code": "600004",
+        "name": "成份4",
+        "weight": 0.1
+      },
+      {
+        "code": "600005",
+        "name": "成份5",
+        "weight": 0.1
+      },
+      {
+        "code": "600006",
+        "name": "成份6",
+        "weight": 0.1
+      }
+    ],
+    "cash_substitution": [
+      {
+        "code": "CASH",
+        "name": "现金替代",
+        "weight": 0.25
+      }
+    ],
+    "tracking_error": 0.0035
+  }
+}

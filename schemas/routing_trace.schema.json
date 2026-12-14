@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:flt:schema:routing_trace:1.2",
+  "title": "FLT Rule Routing Trace",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "node_id",
+    "detected_type",
+    "selected_rule_pack",
+    "rule_pack_version",
+    "routing_reason",
+    "classification_evidence",
+    "execution_status"
+  ],
+  "properties": {
+    "node_id": {
+      "type": "string"
+    },
+    "detected_type": {
+      "type": "string"
+    },
+    "selected_rule_pack": {
+      "type": "string"
+    },
+    "rule_pack_version": {
+      "type": "string"
+    },
+    "routing_reason": {
+      "type": "string"
+    },
+    "classification_evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "execution_status": {
+      "type": "string",
+      "enum": [
+        "PENDING",
+        "EXECUTED",
+        "SKIPPED",
+        "FAILED",
+        "CONFLICTED"
+      ]
+    },
+    "parent_node_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "conflicts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    }
+  }
+}

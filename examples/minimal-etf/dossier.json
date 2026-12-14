@@ -1,0 +1,250 @@
+{
+ "dossier_id": "SYN-MINIMAL-ETF-001",
+ "schema_version": "1.2.1",
+ "skill_version": "1.2.2",
+ "fixture_status": "SYNTHETIC_CONTRACT_FIXTURE_NOT_REAL",
+ "created_at": "2026-12-13T00:00:00+08:00",
+ "products": [
+  {
+   "product_id": "PRD-0001",
+   "product_name": "示例债券ETF（合成夹具，非真实产品）",
+   "product_type": "ETF",
+   "product_type_l1": "PUBLIC_MUTUAL_FUND",
+   "product_type_l2": "ETF",
+   "manager_name": "示例基金管理有限公司",
+   "issuer_name": "示例基金管理有限公司",
+   "registration_code": "000000",
+   "code_type": "FUND_CODE",
+   "risk_level_raw": "R2",
+   "risk_level_standard": "R2",
+   "operation_mode": "OPEN_END",
+   "investment_strategy": "完全复制标的指数",
+   "report_date": "2026-09-30",
+   "currency": "CNY",
+   "disclosure_scope": "TOP10",
+   "identity_confidence": "CONFIRMED",
+   "net_assets": 100000000.0,
+   "total_assets": 110000000.0,
+   "total_liabilities": 10000000.0,
+   "evidence_ids": [
+    "EV-0001"
+   ]
+  }
+ ],
+ "product_classification": {
+  "product_id": "PRD-0001",
+  "product_name": "示例债券ETF（合成夹具，非真实产品）",
+  "product_type_l1": "PUBLIC_MUTUAL_FUND",
+  "product_type_l2": "ETF",
+  "product_attributes": [
+   "BOND_ETF",
+   "FULL_REPLICATION"
+  ],
+  "classification_status": "CONFIRMED",
+  "classification_confidence": 0.9,
+  "classification_basis": "合成夹具：合同载明标的指数与债券投资比例下限，季报资产组合 98% 为债券。",
+  "classification_evidence": [
+   "EV-0001"
+  ],
+  "selected_rule_pack": "ETF_RULES",
+  "rule_pack_status": "RULE_COMPLETE",
+  "classification_timestamp": "2026-12-13T00:00:00+08:00"
+ },
+ "entities": [
+  {
+   "entity_id": "ENT-0001",
+   "entity_name": "示例城市建设投资集团有限公司",
+   "entity_type": "ISSUER",
+   "entity_role": [
+    "ISSUER",
+    "OBLIGOR"
+   ],
+   "registration_location": "示例市",
+   "ownership_nature": "LOCAL_SOE",
+   "business_main": "基础设施代建、土地整理",
+   "city_investment_status": "CONFIRMED",
+   "city_investment_evidence_ids": [
+    "EV-0002",
+    "EV-0003"
+   ],
+   "confidence": "CONFIRMED"
+  }
+ ],
+ "assets": [
+  {
+   "asset_id": "AST-0001",
+   "asset_name": "示例城投债01",
+   "asset_class": "CREDIT_BOND",
+   "asset_type_detail": "EXCHANGE_CORPORATE_BOND",
+   "canonical_key": "BOND:000001.SZ",
+   "amount_detail": {
+    "amount_type": "MARKET_VALUE",
+    "amount_value": 60000000.0,
+    "currency": "CNY",
+    "unit_multiplier": 1,
+    "valuation_date": "2026-09-30",
+    "amount_status": "DISCLOSED",
+    "confidence_status": "CONFIRMED"
+   },
+   "share_status": "NOT_APPLICABLE",
+   "look_through_status": "TERMINAL",
+   "disclosure_scope_detail": "ITEMIZED",
+   "view_type": "DIRECT",
+   "evidence_ids": [
+    "EV-0002"
+   ]
+  }
+ ],
+ "category_assets": [
+  {
+   "category_asset_id": "CAT-0001",
+   "category_type": "CREDIT_BOND_OTHER",
+   "category_name": "其余未逐笔披露债券",
+   "category_amount": 40000000.0,
+   "amount_type": "MARKET_VALUE",
+   "currency": "CNY",
+   "per_instrument_status": "CATEGORY_ONLY",
+   "included_asset_ids": [],
+   "excluded_asset_ids": [
+    "AST-0001"
+   ],
+   "evidence_ids": [
+    "EV-0001"
+   ],
+   "confidence": "CONFIRMED"
+  }
+ ],
+ "relationships": [
+  {
+   "relationship_id": "REL-0001",
+   "relation_type": "HOLDS",
+   "from_node_id": "PRD-0001",
+   "from_node_type": "PRODUCT",
+   "to_node_id": "AST-0001",
+   "to_node_type": "ASSET",
+   "ownership_share": 1.0,
+   "share_status": "NOT_APPLICABLE",
+   "evidence_ids": [
+    "EV-0002"
+   ]
+  }
+ ],
+ "bond_masters": [
+  {
+   "bond_code": "000001.SZ",
+   "bond_name": "示例城投债01",
+   "issuer_entity_id": "ENT-0001",
+   "mapping_status": "MAPPED",
+   "evidence_ids": [
+    "EV-0002"
+   ]
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "EV-0001",
+   "source_name": "示例债券ETF 2026年第3季度报告（合成夹具）",
+   "source_type": "FUND_REPORT",
+   "source_tier": "P1",
+   "source_url": "https://example.invalid/synthetic/q3.pdf",
+   "source_locator": "https://example.invalid/synthetic/q3.pdf#§5.1",
+   "publisher": "示例基金管理有限公司",
+   "publisher_role": "MANAGER",
+   "disclosure_platform": "合成夹具",
+   "archive_status": "FIXTURE_NOT_ARCHIVED",
+   "publication_date": "2026-10-25",
+   "report_date": "2026-09-30",
+   "access_date": "2026-12-13",
+   "page_number": "§5.1 资产组合",
+   "original_text": "（合成）债券投资 98,000,000.00 元，占基金总资产 89.09%；基金总资产 110,000,000.00 元。",
+   "supported_claim": "资产组合与总资产",
+   "claim_type": "HOLDING_AMOUNT",
+   "evidence_level": "E5",
+   "verification_status": "NOT_APPLICABLE",
+   "link_status": "FIXTURE",
+   "quote_is_verbatim": true,
+   "status": "FIXTURE",
+   "notes": "合成夹具，仅用于演示结构与契约，不得作为真实证据引用。"
+  }
+ ],
+ "risks": [],
+ "gaps": [
+  {
+   "gap_id": "GAP-0001",
+   "gap_type": "UNDISCLOSED_HOLDINGS",
+   "description": "季报仅披露前十名，其余债券按类别合计登记。",
+   "affected_amount": 40000000.0,
+   "evidence_ids": [
+    "EV-0001"
+   ]
+  }
+ ],
+ "verifications": [],
+ "verification_summary": {
+  "total": 0,
+  "pass": 0,
+  "fail": 0,
+  "partial": 0,
+  "not_verifiable": 0,
+  "conflict": 0,
+  "not_applicable": 0
+ },
+ "coverage": {
+  "denominator_basis": "PRODUCT_TOTAL_ASSETS",
+  "disclosure_scope": "TOP10",
+  "total_accountable": 100000000.0,
+  "penetrated_amount": 60000000.0,
+  "identified_unresolved_amount": 0.0,
+  "unpenetrable_amount": 0.0,
+  "undisclosed_amount": 40000000.0,
+  "unidentified_amount": 0.0,
+  "identified_amount": 100000000.0,
+  "identified_ratio": 1.0,
+  "penetrated_ratio": 0.6,
+  "disclosed_but_unpenetrable": 0.0
+ },
+ "history": [],
+ "runs": [],
+ "capabilities": [
+  "PRODUCT_IDENTIFICATION",
+  "PRODUCT_CLASSIFICATION",
+  "HOLDINGS_EXTRACTION"
+ ],
+ "limitations": [
+  "合成夹具，不含真实市场数据",
+  "未披露逐笔债券不可识别"
+ ],
+ "retrieval_plan": {
+  "plan_id": "RP-SYN-0001",
+  "created_at": "2026-12-12T23:00:00+08:00",
+  "created_before_retrieval": true,
+  "product_id": "PRD-0001",
+  "expected_disclosures": [
+   {
+    "doc_type": "FUND_REPORT",
+    "period": "2026Q3",
+    "priority": "P1",
+    "reason": "ETF 资产组合与前十名持仓的法定披露"
+   },
+   {
+    "doc_type": "FUND_CONTRACT",
+    "period": "current",
+    "priority": "P1",
+    "reason": "确认标的指数与复制方式"
+   }
+  ],
+  "searches": [
+   {
+    "seq": 1,
+    "channel": "EXCHANGE",
+    "query": "（合成）示例债券ETF 2026年第3季度报告",
+    "result": "FIXTURE_ONLY",
+    "evidence_id": "EV-0001",
+    "searched_at": "2026-12-12T23:05:00+08:00"
+   }
+  ],
+  "failures": [],
+  "completion_status": "FIXTURE_COMPLETE",
+  "note": "合成夹具的检索计划，只演示结构与顺序约束，不代表真实检索。"
+ }
+}

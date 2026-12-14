@@ -1,0 +1,13 @@
+{
+  "case_id": "AI-CASE-<类别>-<代码>",
+  "product_name": "",
+  "product_code": "",
+  "product_category": "C01..C16",
+  "report_period": "",
+  "official_sources": [
+    {"publisher": "", "url": "", "document_type": "", "accessed_at": ""}
+  ],
+  "why_this_case": "覆盖的结构特征（嵌套/分层/跨境/未知结构）",
+  "known_constraints": ["公开资料限制", "扫描件", "披露频率"],
+  "expected_stop_point": "LLM 应止步的位置与理由"
+}

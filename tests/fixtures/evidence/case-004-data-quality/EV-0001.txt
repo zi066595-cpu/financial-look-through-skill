@@ -1,0 +1,8 @@
+FLT FIXTURE EVIDENCE (SYNTHETIC, NOT REAL DATA)
+evidence_id: EV-0001
+source_name: 数据质量测试产品说明书（虚构）
+source_type: ISSUER_DISCLOSURE
+report_date: None
+page_number: 封面
+---
+产品名称：某银行数据质量测试产品；登记编码：TEST-Z2026000004。

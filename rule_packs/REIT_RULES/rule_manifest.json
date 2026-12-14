@@ -1,0 +1,78 @@
+{
+  "rule_pack_id": "REIT_RULES",
+  "rule_pack_version": "1.2.2",
+  "coverage_id": "C13",
+  "display_name": "公募 REITs 规则包（C13）",
+  "rule_pack_status": "RULE_COMPLETE",
+  "applicable_product_types": [
+    "PUBLIC_REIT",
+    "REIT",
+    "INFRASTRUCTURE_REIT"
+  ],
+  "applicable_node_types": [
+    "PRODUCT",
+    "REIT"
+  ],
+  "excluded_product_types": [],
+  "dependencies": [
+    "UNIFIED_ASSET_MODEL",
+    "CORE_VERIFIER"
+  ],
+  "mandatory_sections": [
+    "身份与法律形式",
+    "分类证据",
+    "官方来源",
+    "必检文件",
+    "资产提取",
+    "载体与嵌套识别",
+    "递归穿透",
+    "金额币种估值日份额",
+    "发行人/债务人/担保人",
+    "风险属性与资产类型分离",
+    "缺失与无法穿透",
+    "证据引用与标准输出"
+  ],
+  "retrieval_strategy": {
+    "official_sources": [
+      "上海/深圳证券交易所（REITs 公告、定期报告）",
+      "基金管理人官网",
+      "原始权益人/运营管理机构官网",
+      "国家发改委/证监会（注册与发行文件）"
+    ],
+    "expected_documents": [
+      "基金合同、招募说明书（基础设施项目、现金流预测）",
+      "季度报告（§2 不动产项目基本情况、经营数据、可供分配金额）",
+      "年度报告（项目公司财务、估值报告、股东借款）",
+      "资产评估报告（年度估值）",
+      "扩募说明书（扩募时）"
+    ],
+    "must_prepare_plan_before_search": true
+  },
+  "extraction_strategy": "先建“基金 → 项目公司（股权+股东借款）→ 不动产项目”三层结构，再提经营数据（出租率、租金、收入、EBITDA）。 同一项目公司持有多个项目的，必须按项目拆，不得一个项目公司只挂一个项目。 项目公司名称相同但项目不同时，记录为“同一项目公司多项目”，并核对是否披露错误。 可供分配金额、现金流分派率是基金层指标，不是项目层收入。",
+  "lookthrough_strategy": "穿透终点通常是“不动产项目”（可估值、可运营），不是租户。 租户信息一般只给行业分布与集中度，不逐户披露；不得推测单一租户敞口。 项目公司若再持有其他公司股权，继续向下直到不动产。",
+  "validation_rules": [
+    "V01",
+    "V02",
+    "V10",
+    "V17",
+    "V18",
+    "V20",
+    "V21",
+    "V24",
+    "V25"
+  ],
+  "supported_data_types": [
+    "amount_detail",
+    "view_type",
+    "share_status",
+    "category_asset",
+    "evidence"
+  ],
+  "known_limitations": [
+    "季报项目公司层信息有限，需年报补足",
+    "租户层不逐户披露",
+    "同一项目公司多项目时披露易含混"
+  ],
+  "compatibility_version": "1.2.2",
+  "implementation_notes": "AI-executed rules; 12 mandatory sections; no classifier dependency"
+}

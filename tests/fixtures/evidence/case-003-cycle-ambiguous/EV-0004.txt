@@ -1,0 +1,8 @@
+FLT FIXTURE EVIDENCE (SYNTHETIC, NOT REAL DATA)
+evidence_id: EV-0004
+source_name: 某券商资管计划B 2026Q3报告（虚构）
+source_type: ISSUER_DISCLOSURE
+report_date: 2026-09-30
+page_number: 7
+---
+某券商资管计划B持有稳盈2号集合资金信托计划 2.00 亿元，占计划净资产 100%；计划净资产 2.00 亿元。

@@ -1,0 +1,287 @@
+{
+  "matrix_version": "1.2.4",
+  "generated_at": "2026-12-14",
+  "status_vocabulary": {
+    "RULE_COVERAGE": [
+      "RULE_COMPLETE",
+      "RULE_PARTIAL",
+      "RULE_INTERFACE_ONLY",
+      "RULE_NOT_IMPLEMENTED"
+    ],
+    "AI_EXECUTION_VERIFICATION": [
+      "REAL_CASE_VERIFIED",
+      "LIMITED_CASE_VERIFIED",
+      "SYNTHETIC_ONLY",
+      "NOT_VERIFIED"
+    ],
+    "LOOKTHROUGH_VERIFICATION": [
+      "RECURSIVE_LOOKTHROUGH_VERIFIED",
+      "PARTIAL_LOOKTHROUGH_VERIFIED",
+      "IDENTIFICATION_ONLY",
+      "NOT_VERIFIED"
+    ]
+  },
+  "non_derivation_rules": [
+    "RULE_COMPLETE 不推导 AI_EXECUTION_VERIFICATION",
+    "REAL_CASE_VERIFIED 不推导 RECURSIVE_LOOKTHROUGH_VERIFIED",
+    "SYNTHETIC_ONLY 不计入真实案例"
+  ],
+  "v1_2_4_capabilities": [
+    {
+      "capability": "FINANCIAL_ANALYSIS",
+      "rule_status": "RULE_COMPLETE",
+      "execution_status": "NOT_VERIFIED",
+      "note": "规则与模板已写入；无真实 AI 执行记录"
+    },
+    {
+      "capability": "INVESTOR_QUESTION_IDENTIFICATION",
+      "rule_status": "RULE_COMPLETE",
+      "execution_status": "NOT_VERIFIED",
+      "note": "规则已写入；未做真实产品问答测试"
+    },
+    {
+      "capability": "FEE_AND_TERMS",
+      "rule_status": "RULE_COMPLETE",
+      "execution_status": "LIMITED_CASE_VERIFIED",
+      "note": "25G5771B 说明书原件与费用/起购/终止条款已核对；单案例"
+    },
+    {
+      "capability": "SCOPE_COMPLETENESS_SEPARATION",
+      "rule_status": "RULE_COMPLETE",
+      "execution_status": "NOT_VERIFIED",
+      "note": "字段与报告规范已写入；未做真实报告改写测试"
+    },
+    {
+      "capability": "EVIDENCE_STATUS_ZH",
+      "rule_status": "RULE_COMPLETE",
+      "execution_status": "PARTIAL",
+      "note": "映射表完整；机器枚举未改；未做全量报告逐句核对"
+    },
+    {
+      "capability": "VERIFICATION_METHOD_CLASS",
+      "rule_status": "RULE_COMPLETE",
+      "execution_status": "PARTIAL",
+      "note": "分类表完整；本轮使用独立来源交叉与独立程序复算"
+    }
+  ],
+  "categories": [
+    {
+      "coverage_id": "C01",
+      "category": "银行理财",
+      "rule_pack": "BANK_WEALTH_RULES",
+      "rule_coverage": "RULE_COMPLETE",
+      "ai_execution_verification": "REAL_CASE_VERIFIED",
+      "lookthrough_verification": "PARTIAL_LOOKTHROUGH_VERIFIED",
+      "real_cases": [
+        "REAL-BANKWEALTH-XINGYIN139-2026Q2",
+        "REAL-BANKWEALTH-YJ3-2026Q3"
+      ],
+      "note": "两例均取得官方季报/销售文件；载体层（信托）止于份额不可得"
+    },
+    {
+      "coverage_id": "C02",
+      "category": "公募股票基金",
+      "rule_pack": "PUBLIC_FUND_RULES",
+      "rule_coverage": "RULE_COMPLETE",
+      "ai_execution_verification": "NOT_VERIFIED",
+      "lookthrough_verification": "NOT_VERIFIED",
+      "real_cases": [],
+      "note": "本轮未执行纯股票基金案例；规则已具备 12 项内容，但无真实执行证据"
+    },
+    {
+      "coverage_id": "C03",
+      "category": "公募混合基金",
+      "rule_pack": "PUBLIC_FUND_RULES",
+      "rule_coverage": "RULE_COMPLETE",
+      "ai_execution_verification": "REAL_CASE_VERIFIED",
+      "lookthrough_verification": "IDENTIFICATION_ONLY",
+      "real_cases": [
+        "REAL-AI-C03-005827"
+      ],
+      "note": "季报前十名（占净值 42.62%），港股通持仓需分币种"
+    },
+    {
+      "coverage_id": "C04",
+      "category": "公募债券基金",
+      "rule_pack": "BOND_FUND_RULES",
+      "rule_coverage": "RULE_COMPLETE",
+      "ai_execution_verification": "REAL_CASE_VERIFIED",
+      "lookthrough_verification": "PARTIAL_LOOKTHROUGH_VERIFIED",
+      "real_cases": [
+        "REAL-BOND-217022-2026Q3"
+      ],
+      "note": "前五名债券 + 发行人归集；面额/市值分列"
+    },
+    {
+      "coverage_id": "C05",
+      "category": "货币市场基金",
+      "rule_pack": "MONEY_MARKET_FUND_RULES",
+      "rule_coverage": "RULE_COMPLETE",
+      "ai_execution_verification": "LIMITED_CASE_VERIFIED",
+      "lookthrough_verification": "IDENTIFICATION_ONLY",
+      "real_cases": [
+        "REAL-AI-C05-000198"
+      ],
+      "note": "仅取得四大科目资产组合，品种层未取得"
+    },
+    {
+      "coverage_id": "C06",
+      "category": "ETF",
+      "rule_pack": "ETF_RULES",
+      "rule_coverage": "RULE_COMPLETE",
+      "ai_execution_verification": "REAL_CASE_VERIFIED",
+      "lookthrough_verification": "PARTIAL_LOOKTHROUGH_VERIFIED",
+      "real_cases": [
+        "REAL-ETF-511220-2026Q3"
+      ],
+      "note": "前十名债券 + 城投主体识别"
+    },
+    {
+      "coverage_id": "C07",
+      "category": "ETF 联接基金",
+      "rule_pack": "ETF_FEEDER_RULES",
+      "rule_coverage": "RULE_COMPLETE",
+      "ai_execution_verification": "REAL_CASE_VERIFIED",
+      "lookthrough_verification": "IDENTIFICATION_ONLY",
+      "real_cases": [
+        "REAL-AI-C07-515850"
+      ],
+      "note": "目标 ETF 占净值 94.24%；目标 ETF 持仓未取证"
+    },
+    {
+      "coverage_id": "C08",
+      "category": "FOF",
+      "rule_pack": "FOF_RULES",
+      "rule_coverage": "RULE_COMPLETE",
+      "ai_execution_verification": "REAL_CASE_VERIFIED",
+      "lookthrough_verification": "PARTIAL_LOOKTHROUGH_VERIFIED",
+      "real_cases": [
+        "REAL-AI-C08-006580"
+      ],
+      "note": "十只基金（38.04%）逐笔，其中含 ETF/QDII/货基；剩余 54.34% 未披露"
+    },
+    {
+      "coverage_id": "C09",
+      "category": "信托计划",
+      "rule_pack": "TRUST_RULES",
+      "rule_coverage": "RULE_PARTIAL",
+      "ai_execution_verification": "LIMITED_CASE_VERIFIED",
+      "lookthrough_verification": "PARTIAL_LOOKTHROUGH_VERIFIED",
+      "real_cases": [
+        "REAL-AI-C09-WMXT-YH1"
+      ],
+      "note": "以外贸信托·元和1号为载体节点；公开资料止于融资客户"
+    },
+    {
+      "coverage_id": "C10",
+      "category": "券商资管",
+      "rule_pack": "SECURITIES_AM_RULES",
+      "rule_coverage": "RULE_COMPLETE",
+      "ai_execution_verification": "REAL_CASE_VERIFIED",
+      "lookthrough_verification": "RECURSIVE_LOOKTHROUGH_VERIFIED",
+      "real_cases": [
+        "REAL-AI-C10-ZCLX1"
+      ],
+      "note": "资管计划→511220 ETF→城投债，两层均重新识别"
+    },
+    {
+      "coverage_id": "C11",
+      "category": "保险资管",
+      "rule_pack": "INSURANCE_AM_RULES",
+      "rule_coverage": "RULE_PARTIAL",
+      "ai_execution_verification": "NOT_VERIFIED",
+      "lookthrough_verification": "NOT_VERIFIED",
+      "real_cases": [],
+      "note": "未取得公开产品文件；规则仅到“该看什么”层"
+    },
+    {
+      "coverage_id": "C12",
+      "category": "私募基金",
+      "rule_pack": "PRIVATE_FUND_RULES",
+      "rule_coverage": "RULE_PARTIAL",
+      "ai_execution_verification": "NOT_VERIFIED",
+      "lookthrough_verification": "NOT_VERIFIED",
+      "real_cases": [],
+      "note": "法定非公开披露，本轮未执行案例"
+    },
+    {
+      "coverage_id": "C13",
+      "category": "公募 REITs",
+      "rule_pack": "REIT_RULES",
+      "rule_coverage": "RULE_COMPLETE",
+      "ai_execution_verification": "REAL_CASE_VERIFIED",
+      "lookthrough_verification": "PARTIAL_LOOKTHROUGH_VERIFIED",
+      "real_cases": [
+        "REAL-AI-C13-508056"
+      ],
+      "note": "基金→项目公司→项目三层；一项目公司对应两项目披露含糊已标 AMBIGUOUS"
+    },
+    {
+      "coverage_id": "C14",
+      "category": "QDII/跨境",
+      "rule_pack": "QDII_RULES",
+      "rule_coverage": "RULE_PARTIAL",
+      "ai_execution_verification": "NOT_VERIFIED",
+      "lookthrough_verification": "NOT_VERIFIED",
+      "real_cases": [],
+      "note": "仅在 FOF 持仓中以被投基金身份出现（007360），未独立取证"
+    },
+    {
+      "coverage_id": "C15",
+      "category": "ABS/结构化产品",
+      "rule_pack": "ABS_RULES",
+      "rule_coverage": "RULE_COMPLETE",
+      "ai_execution_verification": "REAL_CASE_VERIFIED",
+      "lookthrough_verification": "PARTIAL_LOOKTHROUGH_VERIFIED",
+      "real_cases": [
+        "REAL-AI-C15-JX18"
+      ],
+      "note": "分层表 + 资产池特征；3,003 户借款人不可逐户穿透"
+    },
+    {
+      "coverage_id": "C16",
+      "category": "债券及融资载体",
+      "rule_pack": "BOND_MASTER_RULES+ISSUER_ANALYSIS_RULES",
+      "rule_coverage": "RULE_COMPLETE",
+      "ai_execution_verification": "REAL_CASE_VERIFIED",
+      "lookthrough_verification": "PARTIAL_LOOKTHROUGH_VERIFIED",
+      "real_cases": [
+        "REAL-BOND-217022-2026Q3",
+        "REAL-ETF-511220-2026Q3"
+      ],
+      "note": "债券要素表与发行人归集；历史发行人承继关系部分不明"
+    }
+  ],
+  "v1_2_5_capabilities": [
+    {
+      "capability": "DATE_SEMANTICS",
+      "rule_status": "RULE_COMPLETE",
+      "execution_status": "LIMITED_CASE_VERIFIED",
+      "note": "五类日期字段与 V47 已实现；25G5771B 真实档案 PASS；跨产品样本仅合成测试"
+    },
+    {
+      "capability": "FEE_PERIOD_BASIS",
+      "rule_status": "RULE_COMPLETE",
+      "execution_status": "LIMITED_CASE_VERIFIED",
+      "note": "合同名义/时点折算/期间实际/全口径分列；25G5771B 时点值复算；期间实际因缺平均净资产 NOT_COMPUTABLE"
+    },
+    {
+      "capability": "CARRIER_REGISTER_LEGAL_FORM",
+      "rule_status": "RULE_COMPLETE",
+      "execution_status": "LIMITED_CASE_VERIFIED",
+      "note": "逐项清单与 V48 已实现；25G5771B 七载体 3/3/1 复算 PASS；法律形式多为 INFERRED"
+    },
+    {
+      "capability": "RULE_PACK_BOUNDARY_FUTURES",
+      "rule_status": "RULE_PARTIAL",
+      "execution_status": "LIMITED_CASE_VERIFIED",
+      "note": "无独立期货资管包；SECURITIES_AM_RULES + GENERIC_RULES 复用并登记 rule_gaps"
+    },
+    {
+      "capability": "CHINESE_REPORT_OUTPUT",
+      "rule_status": "RULE_COMPLETE",
+      "execution_status": "PARTIAL",
+      "note": "报告默认简体中文；机器枚举保留；真实案例重建报告为中文；未做全部历史案例回填"
+    }
+  ]
+}

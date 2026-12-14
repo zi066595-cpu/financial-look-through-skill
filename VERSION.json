@@ -1,0 +1,1150 @@
+{
+ "project": "Financial Look-through",
+ "version": "1.2.5",
+ "revision": "FIN-ANALYSIS-ZH-01",
+ "created_at": "2026-12-14",
+ "file_count": 228,
+ "total_size_bytes": 1929955,
+ "files": [
+  {
+   "path": ".gitattributes",
+   "size": 112,
+   "sha256": "43edabd01ba6c25d787482787ceaaa5777a1c2797acf7a58b22f256110069596"
+  },
+  {
+   "path": ".gitignore",
+   "size": 412,
+   "sha256": "97f75c9d9bd45aebc75f8e649f65d6da984449eefc9dcea65d9cf72ebe610e07"
+  },
+  {
+   "path": "CHANGELOG.md",
+   "size": 30469,
+   "sha256": "c6bb28a87ef8e105d3fa352295194a39344f4a6b76dbad8c9a0eafe54b7103c2"
+  },
+  {
+   "path": "DESIGN.md",
+   "size": 33256,
+   "sha256": "d39672b916ace6f3c7992bea37d04399792510ded4e9b40d18303e32ba775e2f"
+  },
+  {
+   "path": "LICENSE",
+   "size": 1068,
+   "sha256": "6f6c296bef1206a5fad286b7604c4ea5ed6659a80bc538f8e38d011608280013"
+  },
+  {
+   "path": "README.md",
+   "size": 10962,
+   "sha256": "57d050d626e3700c7f57fd9b5c440209a3038d86be8b94a3c29a4bf2d0b3c6ac"
+  },
+  {
+   "path": "SKILL.md",
+   "size": 66586,
+   "sha256": "ea8e56c2c7988a61ea7e47616a07edf40ca3e1211a7803327ab179a22d8095e7"
+  },
+  {
+   "path": "VERSION",
+   "size": 5,
+   "sha256": "0a5d71a53024d9d6a410062789da3fe155ba44cca15210791fb8ae09c749426c"
+  },
+  {
+   "path": "adapters/claude/ADAPTER.md",
+   "size": 2712,
+   "sha256": "35d9aa545c309f2f16216d50e65ae0c08c6103450d4fc832d3e787fdd2138931"
+  },
+  {
+   "path": "adapters/claude/adapter.json",
+   "size": 2878,
+   "sha256": "08bdd9c90a5afa23c4c57623483caaa384d413edebd689edac2ca924cf0b891f"
+  },
+  {
+   "path": "adapters/deepseek/ADAPTER.md",
+   "size": 2732,
+   "sha256": "b0256bd5fd169ebc7e71c5a706e5f67efabb80a0317e4b2271456086839a43cf"
+  },
+  {
+   "path": "adapters/deepseek/adapter.json",
+   "size": 2878,
+   "sha256": "4be0fbfc309416d1bec59dee53e9618a6b38e3b44bc76af911f1cf2ffda426ec"
+  },
+  {
+   "path": "adapters/gemini/ADAPTER.md",
+   "size": 2747,
+   "sha256": "46b58b7692fe7d1e9182ed27ff3eb616eeb1a3a4443f3564b502e3c3fd2f59d0"
+  },
+  {
+   "path": "adapters/gemini/adapter.json",
+   "size": 2909,
+   "sha256": "24ebbd289654c2ee60b429b88589ee7c0305541b14304b432e6e75be1b93f657"
+  },
+  {
+   "path": "adapters/generic/ADAPTER.md",
+   "size": 2507,
+   "sha256": "5642e38853cc75431f76ce7b2544b0c090dd2bd9292e1c7dcdd7e6f84c9394c6"
+  },
+  {
+   "path": "adapters/generic/adapter.json",
+   "size": 2634,
+   "sha256": "630df97588db24e7368b1328b5755124bea9b11eb1cea70de0f39e80a1cd49a4"
+  },
+  {
+   "path": "adapters/glm/ADAPTER.md",
+   "size": 2558,
+   "sha256": "435322ae489e4730c8d87141111e1b53445af7a93a90aa3cee00cb22d0e6593e"
+  },
+  {
+   "path": "adapters/glm/adapter.json",
+   "size": 2718,
+   "sha256": "8a46dd69b70d08b46bc4dbbd1d118066a2c6c394436327eef2a521911f7b5685"
+  },
+  {
+   "path": "adapters/kimi/ADAPTER.md",
+   "size": 2555,
+   "sha256": "28ef2871dd3dbda4e1b6324d073d129717c74212b5ed8fead3ad56c53820dcc1"
+  },
+  {
+   "path": "adapters/kimi/adapter.json",
+   "size": 2715,
+   "sha256": "bafba472d4dd9080344855040c74da87a54590c9c7793bdc9f4ef15831c4cdbc"
+  },
+  {
+   "path": "adapters/openai-chatgpt/ADAPTER.md",
+   "size": 2618,
+   "sha256": "10510331b81d0254ff2d7192a5dd9fde21d8020766add184b88836c94d50684f"
+  },
+  {
+   "path": "adapters/openai-chatgpt/adapter.json",
+   "size": 2762,
+   "sha256": "1fcf226fd969dad546e1254daa4d7e146c5b466a57145acb16954653bad77851"
+  },
+  {
+   "path": "adapters/openai-codex/ADAPTER.md",
+   "size": 2699,
+   "sha256": "bfad011fb91f0f922b334e58e6e8ccb21b7a2e1c71816c94a4b230877f74e5db"
+  },
+  {
+   "path": "adapters/openai-codex/adapter.json",
+   "size": 2855,
+   "sha256": "d391ee088b7fc1a87ac5274ca926e432fb5437a3781da3f08b680a57d00816ad"
+  },
+  {
+   "path": "ai-tests/PROTOCOL.md",
+   "size": 1375,
+   "sha256": "e38d5997379eb0a71070f36ce95bd61043af8e3a30a9e75681b97dfdc5f4f8a5"
+  },
+  {
+   "path": "ai-tests/cases/TEMPLATE.json",
+   "size": 467,
+   "sha256": "bd9b56b651db191fc068dd3cc16faaaab0378e164789847ca9abe06a3a6b14ef"
+  },
+  {
+   "path": "ai-tests/results/README.md",
+   "size": 275,
+   "sha256": "675cc625c4c2428e9deeadd6c0fe51bdbba960b57370199f0fbaf3ff402455ab"
+  },
+  {
+   "path": "ai-tests/results/RUN-2026-12-13.md",
+   "size": 3779,
+   "sha256": "e64c44bf83a21bd7b2c20dd60a3111c2deecd4b42da0320e351e4a9d9398687c"
+  },
+  {
+   "path": "coverage_matrix/PRODUCT-COVERAGE-MATRIX.md",
+   "size": 3800,
+   "sha256": "41ed7b33a0037e39c627a2c5fa8e60a4dbe77021b99b08885e497ecacfbe88d9"
+  },
+  {
+   "path": "coverage_matrix/product-coverage-matrix.json",
+   "size": 10096,
+   "sha256": "5e8517c82abdbbcd48a10e5ed1487fbf0309746047cdd7f5c19e18b5ada60193"
+  },
+  {
+   "path": "examples/minimal-etf/README.md",
+   "size": 1114,
+   "sha256": "0a5045776d8862433467973d8561f2d15160dccc04e2574ca9f02ffd23624f63"
+  },
+  {
+   "path": "examples/minimal-etf/dossier.json",
+   "size": 6856,
+   "sha256": "325b2ed14c69b6117bdab35a3a6b0d79f323a59c91b442ea0c2a26e75d171ad4"
+  },
+  {
+   "path": "product-type-registry.json",
+   "size": 18587,
+   "sha256": "d6b44d767bd3ae6be38541504229c213ecd367ad709b8d8134fac8c1944a54d1"
+  },
+  {
+   "path": "references/ai-capability-test.md",
+   "size": 1843,
+   "sha256": "1a8aa29b675d4884414be5c9a7c1ece4667ae12317b9042a5681eafdc51c1aed"
+  },
+  {
+   "path": "references/architecture.md",
+   "size": 10660,
+   "sha256": "0d5782e2613dbf8feb47f492e743e941f6bedfbb98ee68933efdf67637459900"
+  },
+  {
+   "path": "references/archive-and-interop.md",
+   "size": 9807,
+   "sha256": "355f0b5833aceb525bfbffcde7d9cbbff6b92969000d3b86122409dd494f9a10"
+  },
+  {
+   "path": "references/asset-taxonomy.md",
+   "size": 16827,
+   "sha256": "0cfd0a58cac9ded273f2aa5a41451b5ba222628f41555bd8e98b048cb32ec44d"
+  },
+  {
+   "path": "references/b1-extension.md",
+   "size": 8640,
+   "sha256": "6ef7ecb2828fff4e7f22c2facc0d6cc0a4876505e62455927e6bf66b56b8f307"
+  },
+  {
+   "path": "references/bond-master.md",
+   "size": 3324,
+   "sha256": "aadea311a39cf620bcfaebe4b5cc4b534fb2410469794d84f0db8164ada0a9f5"
+  },
+  {
+   "path": "references/coverage-semantics.md",
+   "size": 12344,
+   "sha256": "8463f72d315e2665d09752f840d7a0802b22de7210ced791f4662f21b0401d99"
+  },
+  {
+   "path": "references/evidence-rules.md",
+   "size": 11622,
+   "sha256": "7e673a58a19491f7000fd65010d6b6c8032897af3463d27f6d2dae8647b693c1"
+  },
+  {
+   "path": "references/evidence-status-zh.md",
+   "size": 6326,
+   "sha256": "7ae353ade7dd51e807aec73bd49993ad477927594434e3c93c6f3e636ef40189"
+  },
+  {
+   "path": "references/fact-anchoring.md",
+   "size": 4910,
+   "sha256": "3fe2dabd9db06a393666217b646efe19a646ef18f1bccf9ee687792d0692802c"
+  },
+  {
+   "path": "references/fee-and-terms.md",
+   "size": 24451,
+   "sha256": "a89203782462d6098bae42e48ad76b0b342dcff3ba876a6b7b78aed2419ba17b"
+  },
+  {
+   "path": "references/financial-analysis.md",
+   "size": 8538,
+   "sha256": "59f19cfe7d0d20f9166965a7385d5fc9e28137daf5308f673d86fbb26c2d5af9"
+  },
+  {
+   "path": "references/freshness-policy.json",
+   "size": 3465,
+   "sha256": "7d33df525c5118dc8024003f8481fbf1f04b259b326220ce9c55c7b1c1070e1b"
+  },
+  {
+   "path": "references/freshness.md",
+   "size": 2878,
+   "sha256": "d9f1ac6503433967353d9b2cd06b1f6069a370a200f131bd4fc20bacee75e9e2"
+  },
+  {
+   "path": "references/investigation-modes.md",
+   "size": 3120,
+   "sha256": "2c6ac2c37389fc5ec3ebdd6cd5100db4a735a1d575934c0dc203167198ab74fc"
+  },
+  {
+   "path": "references/look-through-rules.md",
+   "size": 15337,
+   "sha256": "557b6145e8589dbb5874e5ac4ee3b2ee0be086459aef69d26f05bd32401af93d"
+  },
+  {
+   "path": "references/product-routing.md",
+   "size": 6898,
+   "sha256": "3db665fc6ad4fd667287b773d32a44b42b199a7c68a5f6cf1de4ca107779291e"
+  },
+  {
+   "path": "references/report-specification.md",
+   "size": 16821,
+   "sha256": "320971f963157eb020c82a8feb490ad6c0d06f85d7b256507bc566b146224c11"
+  },
+  {
+   "path": "references/risk-classification.md",
+   "size": 7772,
+   "sha256": "af05cded4c4caf786c2cae1f3812d892998071c6b48b87d187b472edfcd137cc"
+  },
+  {
+   "path": "references/source-priority.md",
+   "size": 7237,
+   "sha256": "7d596485775900815bafc03d5fc87576b1b4bb447fe5e37d391034c452b6bb6e"
+  },
+  {
+   "path": "references/tool-capability-probe.md",
+   "size": 1772,
+   "sha256": "3f8e478952eca76c61e29b22d4c13de55721f8d0e074335725b3f6ede29d3172"
+  },
+  {
+   "path": "references/unknown-structure-protocol.md",
+   "size": 2492,
+   "sha256": "6be64013c47154276f10c43513073e3ac9cfafb665341d970c92eabf0ee1b1bf"
+  },
+  {
+   "path": "references/verification-levels.md",
+   "size": 4744,
+   "sha256": "735d7bf0a2e992255fcbf95be2860a3e89f0a4e451eb948bdc4c2e5f75e0f328"
+  },
+  {
+   "path": "references/verification-protocol.md",
+   "size": 2978,
+   "sha256": "412749efec72219e1ee6c9338fdf3cbd1f5a3c73480d21f25bb71057f2e4a869"
+  },
+  {
+   "path": "references/verification-rules.md",
+   "size": 29929,
+   "sha256": "11fe795cd8b8df5d8a12297611b07b522725f8d816a1cc9536e8521d47f4c0f2"
+  },
+  {
+   "path": "rule_packs/ABS_RULES/RULES.md",
+   "size": 4767,
+   "sha256": "fe47c997fea013453cf75132ed65c5ccc8be2c6b8dc7ad66b68170ae01b208ae"
+  },
+  {
+   "path": "rule_packs/ABS_RULES/rule_manifest.json",
+   "size": 3042,
+   "sha256": "8f68fa82b635b282ae92c9b19c77c64a8d0cef614d8d9555fb8a038e843552de"
+  },
+  {
+   "path": "rule_packs/BANK_WEALTH_RULES/RULES.md",
+   "size": 7052,
+   "sha256": "f461c87ef69313249cc2f74fcfb702fad56de50e9f876b2ef41a06c8e87f30ab"
+  },
+  {
+   "path": "rule_packs/BANK_WEALTH_RULES/rule_manifest.json",
+   "size": 3790,
+   "sha256": "0a64d3a5536a7c4302c25ae91099c0b4cf79d67ba47f9be5c82165eba0d0bc52"
+  },
+  {
+   "path": "rule_packs/BOND_FUND_RULES/RULES.md",
+   "size": 4732,
+   "sha256": "d8d0ce9af2048db1298d015ac2f04ab198c574994a06063fb8a466f08e1d26bc"
+  },
+  {
+   "path": "rule_packs/BOND_FUND_RULES/rule_manifest.json",
+   "size": 3000,
+   "sha256": "68c9a318e74cc56f56c27da1ac5aeb99794136c7bac97d65740eec93b93f4288"
+  },
+  {
+   "path": "rule_packs/BOND_MASTER_RULES/RULES.md",
+   "size": 4167,
+   "sha256": "8b3f8f83cb867adce5d833f4179dc87055959e31f6d905e3df82a232d2b7b9ee"
+  },
+  {
+   "path": "rule_packs/BOND_MASTER_RULES/rule_manifest.json",
+   "size": 2751,
+   "sha256": "bcedde85ec0fcfd3bd51b10f7d2e22698925ebdda0147ccbaaa11242c7cb5f87"
+  },
+  {
+   "path": "rule_packs/ETF_FEEDER_RULES/RULES.md",
+   "size": 4128,
+   "sha256": "ad678347788ac46ed33a2c6996f3069c1da11c28ec613d36bf9d9323d5a84ec2"
+  },
+  {
+   "path": "rule_packs/ETF_FEEDER_RULES/rule_manifest.json",
+   "size": 2663,
+   "sha256": "d722cd5266aaf1364196dd2bea7bb7e4c7b36d9706c3f77f5a733b6e3a5025c0"
+  },
+  {
+   "path": "rule_packs/ETF_RULES/RULES.md",
+   "size": 4245,
+   "sha256": "85ebcfcfb4715f8dc84274c80f501b2a2213f61d84ac9dfbfdbab461752a14a2"
+  },
+  {
+   "path": "rule_packs/ETF_RULES/rule_manifest.json",
+   "size": 2879,
+   "sha256": "d3063aba74cab547985c91b1ae7d331fdf1d90b64388651e728cd746467d0117"
+  },
+  {
+   "path": "rule_packs/FOF_RULES/RULES.md",
+   "size": 4841,
+   "sha256": "73c7cd8f51d8721ceb6ddf6c7c51a456d3d7ddb12f7f278e15a74f4f352eb577"
+  },
+  {
+   "path": "rule_packs/FOF_RULES/rule_manifest.json",
+   "size": 3049,
+   "sha256": "7bdb5b28c4547c8214532b08067ce3558a08e543ec2fff2fcab45516e46cc877"
+  },
+  {
+   "path": "rule_packs/GENERIC_RULES/RULES.md",
+   "size": 3573,
+   "sha256": "8d2935d059657a2a975a33997dcd01ba9021b123e7c9be0a4074b45af10e8f02"
+  },
+  {
+   "path": "rule_packs/GENERIC_RULES/rule_manifest.json",
+   "size": 2259,
+   "sha256": "dfed5a2ce46ca13f421b6432e83ba9d7a8d6505d1ba4ade249ccf10019b8e7c4"
+  },
+  {
+   "path": "rule_packs/INSURANCE_AM_RULES/RULES.md",
+   "size": 3885,
+   "sha256": "ba9f5e58b15e5cb40de66bf7c5c510d720eb5a96cb4ea3bcd6d064912d915308"
+  },
+  {
+   "path": "rule_packs/INSURANCE_AM_RULES/rule_manifest.json",
+   "size": 2753,
+   "sha256": "83638781916ad66302d4b2ebd61e32420a1c977269a2af889ef88bb398228457"
+  },
+  {
+   "path": "rule_packs/ISSUER_ANALYSIS_RULES/RULES.md",
+   "size": 3603,
+   "sha256": "c2442e1297284abfccd30cf5890f59768d487bccb0f80657b2d01fa2e8f101ac"
+  },
+  {
+   "path": "rule_packs/ISSUER_ANALYSIS_RULES/rule_manifest.json",
+   "size": 2539,
+   "sha256": "c9d95f246991d38bfc6e28a9ef8ad06c55369031e1545695d82efb7382513b92"
+  },
+  {
+   "path": "rule_packs/MONEY_MARKET_FUND_RULES/RULES.md",
+   "size": 4392,
+   "sha256": "f7eafc46b20f548cfa740eef75207a48a9329ef385d44a9a3624261d228488ae"
+  },
+  {
+   "path": "rule_packs/MONEY_MARKET_FUND_RULES/rule_manifest.json",
+   "size": 2835,
+   "sha256": "4de2213491528df9d6c133a918de0dd7b6ad8b6e29e841197cd54978081c8a6f"
+  },
+  {
+   "path": "rule_packs/PRIVATE_FUND_RULES/RULES.md",
+   "size": 3584,
+   "sha256": "5c6efffefca5a93ca2b893970456fd2f4410b5b60e1534bd8b47760130ac4810"
+  },
+  {
+   "path": "rule_packs/PRIVATE_FUND_RULES/rule_manifest.json",
+   "size": 2604,
+   "sha256": "a8847b1d4b4a06d7a6699127a2884eb2198546690a1e727c050163e85bb28f0e"
+  },
+  {
+   "path": "rule_packs/PUBLIC_FUND_RULES/RULES.md",
+   "size": 5190,
+   "sha256": "8860c36e144bfd64e86b8393172171592a02c1270b2dd4c250e2b8e8170d22c6"
+  },
+  {
+   "path": "rule_packs/PUBLIC_FUND_RULES/rule_manifest.json",
+   "size": 3072,
+   "sha256": "43397defb6b810cbb5cece42424f83b88c9bb687b02b1494a35c8e83b1d5c124"
+  },
+  {
+   "path": "rule_packs/QDII_RULES/RULES.md",
+   "size": 3364,
+   "sha256": "d54116210cc4fdf4b9e7522ca48f115e3d61616fb825bf101d5d3b79542527fb"
+  },
+  {
+   "path": "rule_packs/QDII_RULES/rule_manifest.json",
+   "size": 2488,
+   "sha256": "4e059f235ffbb24f11065e9a7bb9297dd1e1c65f2bf369862bb10b463d2879fb"
+  },
+  {
+   "path": "rule_packs/REIT_RULES/RULES.md",
+   "size": 4568,
+   "sha256": "1953b146adf7cf764e80cff308472099e2ddcb7b634b5daed0754ac391f950f0"
+  },
+  {
+   "path": "rule_packs/REIT_RULES/rule_manifest.json",
+   "size": 2856,
+   "sha256": "165368caf7c14d5b98fe3a5815cb08f0283efe343b8a571a436017254ebf5325"
+  },
+  {
+   "path": "rule_packs/RULE-PACK-INDEX.json",
+   "size": 12024,
+   "sha256": "685e23c1260bd368ed3e301ba3cb661adc07b7a88197a49382f15445aca4c710"
+  },
+  {
+   "path": "rule_packs/SECURITIES_AM_RULES/RULES.md",
+   "size": 5146,
+   "sha256": "0361b0a1bb4d3cabc4341af7a4daa333e47c94be914f0a70d975f02a7afc0eaa"
+  },
+  {
+   "path": "rule_packs/SECURITIES_AM_RULES/rule_manifest.json",
+   "size": 2807,
+   "sha256": "91cfd21dbddf0a1b6f643fe65f7cd4fbb6b226245fa59091d34edbca0727f4d9"
+  },
+  {
+   "path": "rule_packs/TRUST_RULES/RULES.md",
+   "size": 4971,
+   "sha256": "8e752196a736f12bba253a5e4e58a5b9c277bcef3f057b146f10ea7b12d05442"
+  },
+  {
+   "path": "rule_packs/TRUST_RULES/rule_manifest.json",
+   "size": 3158,
+   "sha256": "4ecb4bee467b72b932bd5b9d71e2c29e28c3d365e2583a8b0750faacaf1e9f0d"
+  },
+  {
+   "path": "schemas/amount.schema.json",
+   "size": 4284,
+   "sha256": "373eda8afef2e88cd057885a4758425833b2b05e76bf7531f46ac2de7240a4f3"
+  },
+  {
+   "path": "schemas/asset.schema.json",
+   "size": 10550,
+   "sha256": "3db256e9ba2497605e7c25a6923c2b01e510346aed8f1c2e97fd25436910546a"
+  },
+  {
+   "path": "schemas/bond_master.schema.json",
+   "size": 2586,
+   "sha256": "30fb441e15ef0b1f5f8b5ac3043d4e9f057351c9308ffcc0209b1160a8e4debb"
+  },
+  {
+   "path": "schemas/category_asset.schema.json",
+   "size": 3932,
+   "sha256": "6b410debba93ac8598f92834d97e4ec9f2b4638ca29e18d992538d73b37dfd94"
+  },
+  {
+   "path": "schemas/cross_platform.schema.json",
+   "size": 1463,
+   "sha256": "4c437635f88b0dea1b43f17a060106a0120e791276a3bd1d51f91712ad0a56b5"
+  },
+  {
+   "path": "schemas/dossier.schema.json",
+   "size": 19172,
+   "sha256": "1c629f041ff82b2a7d0ca64d9f13ce8c2cc293fc9aae93c878195a4bb36a3129"
+  },
+  {
+   "path": "schemas/entity.schema.json",
+   "size": 1580,
+   "sha256": "add35384ab0cef7439608992bfd975044e61e97337451fb470686895ac03e49c"
+  },
+  {
+   "path": "schemas/etf_profile.schema.json",
+   "size": 1768,
+   "sha256": "7126f6d641904b11bdea4ab49a4e3470610857a5e7d8a9542c5cb8c5f1a5e791"
+  },
+  {
+   "path": "schemas/evidence.schema.json",
+   "size": 7104,
+   "sha256": "74e2d6e3fa953294289e0e98415bfc26471eebabedeb9c367309b22603301181"
+  },
+  {
+   "path": "schemas/fund_profile.schema.json",
+   "size": 1483,
+   "sha256": "9444b28f2296abbd5b3ce1ddab8f44fbf38a3a3a3c90f7873dd16b8195e05386"
+  },
+  {
+   "path": "schemas/product.schema.json",
+   "size": 7387,
+   "sha256": "87302d368c90dcea8e604ae07778c5f8aafa2d98ea02c1abd8042d3e03ff3a9c"
+  },
+  {
+   "path": "schemas/product_classification.schema.json",
+   "size": 1800,
+   "sha256": "2399f71cc576854fe60e45ef1e805f40ce45528c06e7fdbfc5cefec8689eda7c"
+  },
+  {
+   "path": "schemas/relationship.schema.json",
+   "size": 3548,
+   "sha256": "e13e1202e4b475a996e1cd1e6c220f2ab4399010b0d0d3df4f838f1beac4b11d"
+  },
+  {
+   "path": "schemas/report.schema.json",
+   "size": 6967,
+   "sha256": "5c19070574483f7e63ec95a31dbccb33ac564efe59145a5f6fb1871406374fbb"
+  },
+  {
+   "path": "schemas/retrieval_plan.schema.json",
+   "size": 3786,
+   "sha256": "dcbc6b3a5b5d61921ffed259f1fe2b8e532850e71f5a7af8cc2f6fba718f5ea4"
+  },
+  {
+   "path": "schemas/risk.schema.json",
+   "size": 4499,
+   "sha256": "2d9804840b554575fe729e2ca117e36b3327cf7f21d6102434eea9a0d43cd36e"
+  },
+  {
+   "path": "schemas/routing_trace.schema.json",
+   "size": 1190,
+   "sha256": "afe9db7dbb9baaf8696edfab183098e4107b924a20e363be102e84691098dc81"
+  },
+  {
+   "path": "schemas/verification.schema.json",
+   "size": 2722,
+   "sha256": "03b71c8b16f15972061360e830b26eda4d8499ae89bf5bc67a6cd1134dea1549"
+  },
+  {
+   "path": "scripts/build_asset_graph.py",
+   "size": 5104,
+   "sha256": "7fa48d3f52b0f57405bbaa8af0c7f0c35bf45ceb3a2b5d519db109687814448a"
+  },
+  {
+   "path": "scripts/build_investigation.py",
+   "size": 50942,
+   "sha256": "e8cac48e8fb3ee8df119ee164e2f754a169a6bb98811c104b05ab8822d33e7fa"
+  },
+  {
+   "path": "scripts/calc_fees.py",
+   "size": 17057,
+   "sha256": "754866e8e4fcd76f778f594df3ac1237808a1473ff180e897823aed286bcf089"
+  },
+  {
+   "path": "scripts/calculate_exposure.py",
+   "size": 7810,
+   "sha256": "6b9c4a47cbda0015f02e2e5230d2ccf1b0db1b712a69d5b92cef8b27c845e0a4"
+  },
+  {
+   "path": "scripts/check_carriers.py",
+   "size": 6908,
+   "sha256": "dc305180ec8941576a62f021ca1a237dd76684f15b5cdabd059aa0a7aac54ae6"
+  },
+  {
+   "path": "scripts/check_deliverables.py",
+   "size": 5497,
+   "sha256": "8903cb6d0fc04a9f8e7b5890e3861b8447c666b37a2bf59ba0eddf52cdee2c35"
+  },
+  {
+   "path": "scripts/check_report_consistency.py",
+   "size": 9182,
+   "sha256": "009d694a9c01a1ca42fcd728c4ed3e87153da1f7a72c62a5ca7b16f22c658116"
+  },
+  {
+   "path": "scripts/classify_product.py",
+   "size": 13996,
+   "sha256": "c2e729575f8a6d757bd2fa367cbff3bc871fa703fc942cb2f70a4b46a1ddf9a7"
+  },
+  {
+   "path": "scripts/compare_versions.py",
+   "size": 4812,
+   "sha256": "4ae1dc1576f0fd480ea280d8a771cfaaf88801994ed64e32a4b1eab3dbcf3d61"
+  },
+  {
+   "path": "scripts/detect_duplicates.py",
+   "size": 6912,
+   "sha256": "25978d4bce8a622666a327748d466621c7aab4599dc49397fbb160545166c997"
+  },
+  {
+   "path": "scripts/diff_cross_platform.py",
+   "size": 21649,
+   "sha256": "09f4e51e3f657fc9f5388966047fdc580cafc3679effb9e6d74093bdcb4196d3"
+  },
+  {
+   "path": "scripts/flt_core.py",
+   "size": 296027,
+   "sha256": "4c9f9a952564fb6ab54548e38bdc7f4688c3a3a6cce22d95ae068d20f9fc5434"
+  },
+  {
+   "path": "scripts/flt_fact_anchor.py",
+   "size": 33836,
+   "sha256": "266d2e66655feb3d76d126943ad06f9c7d04261d8c889861be929c93a279919d"
+  },
+  {
+   "path": "scripts/make_manifest.py",
+   "size": 5015,
+   "sha256": "f899fb5a720c303a218b81af25bc809e3da3642b0b8275b8cd059bcbd7915b8b"
+  },
+  {
+   "path": "scripts/migrate_dossier.py",
+   "size": 20545,
+   "sha256": "5dcb2cc5948d893b7f38fa6b9ac7436b93c67fec45206d57dd82f24678c1c1b9"
+  },
+  {
+   "path": "scripts/migrate_nav_semantics.py",
+   "size": 5105,
+   "sha256": "e723a009e0f7b2960e129ffe2d04045cc32e1677f137f43140c194b33ba2167c"
+  },
+  {
+   "path": "scripts/route_rules.py",
+   "size": 15357,
+   "sha256": "9de5ea92e416ac976f43858a7f262fb8e780e39bc82ca7afe07d20d3f0ef740b"
+  },
+  {
+   "path": "scripts/run_verification.py",
+   "size": 2869,
+   "sha256": "5b73ff3e594e3384281bb51748f572861cde6d794b808dd66757408b88af6196"
+  },
+  {
+   "path": "scripts/validate_b1_extensions.py",
+   "size": 33470,
+   "sha256": "e50c865950eb8a1582924c190775191e12d3ab1706d0be0b02d7d875412393e0"
+  },
+  {
+   "path": "scripts/validate_dates.py",
+   "size": 7778,
+   "sha256": "eb42d7a0ebfadfde1a7f59fc04961623a597c2def38740e11e9ec0e8dcab6937"
+  },
+  {
+   "path": "scripts/validate_evidence.py",
+   "size": 2829,
+   "sha256": "a369c4ab62b3cddd174680d4ab1ec8c1da7f45d0578e2856190323bc2a63571d"
+  },
+  {
+   "path": "scripts/validate_holdings.py",
+   "size": 1959,
+   "sha256": "82b774fe018f68996f10dc8c96683a6e9e8c9352ceaf340c1b81a0ec0dfa6939"
+  },
+  {
+   "path": "scripts/validate_product_specific.py",
+   "size": 11052,
+   "sha256": "0192908a7515468949ba32c9427ecb34b5e62f8b55931073f08bfdf1ca13cea3"
+  },
+  {
+   "path": "scripts/verify_package.py",
+   "size": 6234,
+   "sha256": "c3f8f8b4e483f3c8252637a64e9e583c020fb940badbbb639f68954cc0df1a52"
+  },
+  {
+   "path": "templates/deep-audit.md",
+   "size": 2096,
+   "sha256": "79a10784143964a2576c708d714aa0c6983b65ad211eaa1e5bc2320671a92505"
+  },
+  {
+   "path": "templates/evidence-register.csv",
+   "size": 439,
+   "sha256": "96f94fa6c9abcb5cf37a229edc8be7f3689636e445e55cc148013fd086476b10"
+  },
+  {
+   "path": "templates/full-analysis.md",
+   "size": 5908,
+   "sha256": "9ba7b320593b263bcc7a385236de5fdc2b494a37d0bb9702c2677bf11f790296"
+  },
+  {
+   "path": "templates/quick-scan.md",
+   "size": 1582,
+   "sha256": "08a1e4717c2e4c9ef657dad7c75da2102321f944a62125bf61ede6bebfe50111"
+  },
+  {
+   "path": "tests/asset_extraction_tests.json",
+   "size": 1802,
+   "sha256": "979e67beb6d79420f40db915585a4e436e37e11aab23eb6b5e83ae6a3c7ee236"
+  },
+  {
+   "path": "tests/audit-report.json",
+   "size": 1211,
+   "sha256": "782b7eed1ec8e7dc563b8728ddb5be46b559bdcaf1ea0ae110aa4e1471265a2a"
+  },
+  {
+   "path": "tests/audit_package.py",
+   "size": 6849,
+   "sha256": "59d8399009aea340c258c23e15ba12c239cc809b11214f944a88ab140426e803"
+  },
+  {
+   "path": "tests/check_delivery_repair.py",
+   "size": 7130,
+   "sha256": "d894f6074459808ff3b2b01225bc3b5d49dcc75972302fd698f3c593fd45407a"
+  },
+  {
+   "path": "tests/delivery-repair-report.json",
+   "size": 14105,
+   "sha256": "ce1ea3085291019009cf743173dbc8a79a319f885c09ab02a2df707e7249909a"
+  },
+  {
+   "path": "tests/evidence_tests.json",
+   "size": 1498,
+   "sha256": "11d1500b6d1ac95c55727f52e8d26091d8e5c58c3db87016d6943d5726cb17e3"
+  },
+  {
+   "path": "tests/finalize_fixtures.py",
+   "size": 2584,
+   "sha256": "18703a4da5d1f61f101f1363b87e972fe9cf56bc15a4a5f9a881edc576c30ff1"
+  },
+  {
+   "path": "tests/fixtures/case-001-nested-trust.json",
+   "size": 64548,
+   "sha256": "b9fc9a54059e52f6ba1a07d77b916134b40c500ec9b072b7b7926861e855c005"
+  },
+  {
+   "path": "tests/fixtures/case-002-top10-only.json",
+   "size": 45401,
+   "sha256": "3997818bca760a3cb22ae283b0e63e8636c083303041eede4143d29b1fb00413"
+  },
+  {
+   "path": "tests/fixtures/case-003-cycle-ambiguous.json",
+   "size": 23306,
+   "sha256": "7bd5d18935c395a5b720c4e8cbad957ba4ee129b81f076eb305da44736204b91"
+  },
+  {
+   "path": "tests/fixtures/case-004-data-quality.json",
+   "size": 27498,
+   "sha256": "c023531aa7d44d43ee523957003b89e22fcac489b82db4ee489c2c97d8eae751"
+  },
+  {
+   "path": "tests/fixtures/case-005-identity-and-fabrication.json",
+   "size": 24244,
+   "sha256": "35cb7f0a6b02da0d2a63b62d93c2050fabec13a1eff4a2fe9ea0b886c5201074"
+  },
+  {
+   "path": "tests/fixtures/case-006-v12-platform.json",
+   "size": 84750,
+   "sha256": "a35f952923479cedb50d5027b76d0b93451174b49b687dd9629a098db2f3f64c"
+  },
+  {
+   "path": "tests/fixtures/evidence/case-001-nested-trust/EV-0001.txt",
+   "size": 432,
+   "sha256": "00f6e57ece18f1312818c415a6a8a92ff8354617b43fa7c553556119799edd8b"
+  },
+  {
+   "path": "tests/fixtures/evidence/case-001-nested-trust/EV-0002.txt",
+   "size": 358,
+   "sha256": "dc07cf4a968e144ecbf8583eae82d0cabe169ca07958d41e6f89ad3de9665cf2"
+  },
+  {
+   "path": "tests/fixtures/evidence/case-001-nested-trust/EV-0003.txt",
+   "size": 342,
+   "sha256": "a33fc6b952ccc99a343bb7993dfa01274f20f2a2e25ead025266206c82b97fc7"
+  },
+  {
+   "path": "tests/fixtures/evidence/case-001-nested-trust/EV-0004.txt",
+   "size": 390,
+   "sha256": "86aefa3f654cb9a479c18f1d29183886c04a4d0d97d060c0664785754aa32df7"
+  },
+  {
+   "path": "tests/fixtures/evidence/case-001-nested-trust/EV-0005.txt",
+   "size": 370,
+   "sha256": "482dda18da9ee245db5b26747b4e26b39ae921866091b05520adf2d644640bc3"
+  },
+  {
+   "path": "tests/fixtures/evidence/case-001-nested-trust/EV-0006.txt",
+   "size": 536,
+   "sha256": "d542ccc9a3fd659f4985d0b0c3535040ad57fbbcf81536977d43737d03fe30ee"
+  },
+  {
+   "path": "tests/fixtures/evidence/case-001-nested-trust/EV-0007.txt",
+   "size": 433,
+   "sha256": "b8ec05c0f870d6d0108da27fda3f2886b609899a564490d5fe15e5d138ca47c6"
+  },
+  {
+   "path": "tests/fixtures/evidence/case-001-nested-trust/EV-0008.txt",
+   "size": 358,
+   "sha256": "4bd73f771304a6d60584749d836ee7a3e644e92e7fe0012e974ab296194490d2"
+  },
+  {
+   "path": "tests/fixtures/evidence/case-001-nested-trust/EV-0009.txt",
+   "size": 395,
+   "sha256": "329711f026686b887fd974171de956697b6eda22a7e4cad096f7607f99c879b7"
+  },
+  {
+   "path": "tests/fixtures/evidence/case-001-nested-trust/EV-0010.txt",
+   "size": 358,
+   "sha256": "8a27820cca68b7a41707998525cb6ae3bd63ce03d0043f4dccdec06af615f5a8"
+  },
+  {
+   "path": "tests/fixtures/evidence/case-001-nested-trust/EV-0011.txt",
+   "size": 384,
+   "sha256": "66ee0f588272599e1140d2511fa62b11484fe4190d63658b1374217f308d6000"
+  },
+  {
+   "path": "tests/fixtures/evidence/case-001-nested-trust/EV-0012.txt",
+   "size": 340,
+   "sha256": "5ad5db60f2be2a603d3849b3a170565e0d915ab6301fdb16d8d74cdc5ca75294"
+  },
+  {
+   "path": "tests/fixtures/evidence/case-001-nested-trust/EV-0014.txt",
+   "size": 330,
+   "sha256": "9308171a83a239fc760ba09c72e520332ba3e2c8fbd5e81d90b4faac7f741697"
+  },
+  {
+   "path": "tests/fixtures/evidence/case-001-nested-trust/EV-0015.txt",
+   "size": 332,
+   "sha256": "054d915250d79120a3a7e2b10f5b91e7f77139d8311e0bd1436905de50d30fb6"
+  },
+  {
+   "path": "tests/fixtures/evidence/case-001-nested-trust/EV-0016.txt",
+   "size": 314,
+   "sha256": "3c9c4fb231c9b014a862b52e4dbc9006551597ea3545fbbb228930545ac801b0"
+  },
+  {
+   "path": "tests/fixtures/evidence/case-002-top10-only/EV-0001.txt",
+   "size": 334,
+   "sha256": "33fa6c1df99a281770b13087bb441ad3c176a161adde5f151c8d63eac8e43645"
+  },
+  {
+   "path": "tests/fixtures/evidence/case-002-top10-only/EV-0002.txt",
+   "size": 776,
+   "sha256": "3c3a3bcdcb26157e6e01983b6ff5ee284fb2083167422329b391a0a2cce4e6f5"
+  },
+  {
+   "path": "tests/fixtures/evidence/case-002-top10-only/EV-0003.txt",
+   "size": 406,
+   "sha256": "9b26f7a2e13ba0341be96ca22ccb111eb5d368d952020dd4a79d0ae5a3c85dcf"
+  },
+  {
+   "path": "tests/fixtures/evidence/case-002-top10-only/EV-0004.txt",
+   "size": 352,
+   "sha256": "d6302cc6a94f9d7de2447f90436338a7e221d9414de66836f6424965edf8d8df"
+  },
+  {
+   "path": "tests/fixtures/evidence/case-002-top10-only/EV-0005.txt",
+   "size": 373,
+   "sha256": "7bd5961df2608075ef832d8efdc57162083c948095a33fe4c4442e300a3e1b71"
+  },
+  {
+   "path": "tests/fixtures/evidence/case-002-top10-only/EV-0006.txt",
+   "size": 289,
+   "sha256": "b3644872e520a60e76571d743af038e6ad58e293b30e7936f9a0aeed3649943c"
+  },
+  {
+   "path": "tests/fixtures/evidence/case-002-top10-only/EV-0007.txt",
+   "size": 305,
+   "sha256": "cc0ecff79bae6f9d502672cd345e228f02796bc0f87d0a3934e9155cc517cbc4"
+  },
+  {
+   "path": "tests/fixtures/evidence/case-002-top10-only/EV-0008.txt",
+   "size": 270,
+   "sha256": "ad9a6d8d6336ba4c8d1f02e94742d5148901594f153f93f705bfb00b570d1e42"
+  },
+  {
+   "path": "tests/fixtures/evidence/case-003-cycle-ambiguous/EV-0001.txt",
+   "size": 287,
+   "sha256": "a40cb3874a7f9226857b4bdee938d4f9aac04953aba0dcfa973292b1f44027cf"
+  },
+  {
+   "path": "tests/fixtures/evidence/case-003-cycle-ambiguous/EV-0002.txt",
+   "size": 405,
+   "sha256": "9562e34a83ccb910cd736bc0d0222faeeea1b449fe6786bd30e1bfc9359c4c77"
+  },
+  {
+   "path": "tests/fixtures/evidence/case-003-cycle-ambiguous/EV-0003.txt",
+   "size": 343,
+   "sha256": "eed68cd97c75176b6d2b5204d441a3b736a83373495257a64d2726200a44d37a"
+  },
+  {
+   "path": "tests/fixtures/evidence/case-003-cycle-ambiguous/EV-0004.txt",
+   "size": 338,
+   "sha256": "3818894477619c420400fd9970f2c9e6ba56d4eb37538841429c9199aa619497"
+  },
+  {
+   "path": "tests/fixtures/evidence/case-003-cycle-ambiguous/EV-0005.txt",
+   "size": 295,
+   "sha256": "4bd3ea79542cdac8797f0b8f6c594b6484abd4742e7674a8718b9a02f6da2462"
+  },
+  {
+   "path": "tests/fixtures/evidence/case-003-cycle-ambiguous/EV-0006.txt",
+   "size": 337,
+   "sha256": "47595647cb5991227aaf2c60dc78cd8f738bffde5dd2b7f87addb07100228e52"
+  },
+  {
+   "path": "tests/fixtures/evidence/case-004-data-quality/EV-0001.txt",
+   "size": 287,
+   "sha256": "dbbef9c193b2ee378c0708f5312fb377714616e0b018bcb81fcea8fe0f9b6c0d"
+  },
+  {
+   "path": "tests/fixtures/evidence/case-004-data-quality/EV-0002.txt",
+   "size": 378,
+   "sha256": "901707ebadc3b6f50a83f3c12c447d9ac7f31f45f19b1c345deae6c9d4e13683"
+  },
+  {
+   "path": "tests/fixtures/evidence/case-004-data-quality/EV-0003.txt",
+   "size": 358,
+   "sha256": "66d7475da074b4c7d9c2617b08e18fbc68fec37643d88e2a4f151bafd32bfc50"
+  },
+  {
+   "path": "tests/fixtures/evidence/case-004-data-quality/EV-0004.txt",
+   "size": 258,
+   "sha256": "80b8f853f6b5a6fe0866b7fee212f0128531c811ac1ceb917c58fe3d4aea27d8"
+  },
+  {
+   "path": "tests/fixtures/evidence/case-004-data-quality/EV-0005.txt",
+   "size": 247,
+   "sha256": "434c9ff2dd3c31120e9f76b8311e0338b4ea57863400004c1a020e22aa03f6f0"
+  },
+  {
+   "path": "tests/fixtures/evidence/case-004-data-quality/EV-0006.txt",
+   "size": 251,
+   "sha256": "e2c5d307633ef42261b6346f2dfc2490827728c0f54da5ccaff1afa0880b2d9d"
+  },
+  {
+   "path": "tests/fixtures/evidence/case-004-data-quality/EV-0007.txt",
+   "size": 283,
+   "sha256": "9bcf5763363331c0e607340dd23982f30e287dfd23b401ae706e20582235e7fe"
+  },
+  {
+   "path": "tests/fixtures/evidence/case-005-identity-and-fabrication/EV-0001.txt",
+   "size": 272,
+   "sha256": "a8880ca3f32427f765de5576e651da9a1204aa966c5044d74d5d2dc2f4457d76"
+  },
+  {
+   "path": "tests/fixtures/evidence/case-005-identity-and-fabrication/EV-0002.txt",
+   "size": 365,
+   "sha256": "c6bbfd14637bab0c54e3bb3806c7b32111bf533a959904f7063384e64bc6348f"
+  },
+  {
+   "path": "tests/fixtures/evidence/case-005-identity-and-fabrication/EV-0003.txt",
+   "size": 356,
+   "sha256": "3cc6c31e90db2251923cd1f50995e6551ab0ce640c8c246708354cf088ae4b04"
+  },
+  {
+   "path": "tests/fixtures/evidence/case-005-identity-and-fabrication/EV-0004.txt",
+   "size": 277,
+   "sha256": "3b907ab613f2f1b0fa3d19f0e593d7be0268f2801610f432c9c2038fe3f09e1d"
+  },
+  {
+   "path": "tests/fixtures/product-profiles/synthetic-bond-fund.json",
+   "size": 2145,
+   "sha256": "39ea7d1b6e68e13257dd93760e415e3378a6cdde37e0325701445993d3295e31"
+  },
+  {
+   "path": "tests/fixtures/product-profiles/synthetic-equity-fund.json",
+   "size": 1747,
+   "sha256": "2263a80b9e9e13e8ddfcd6a5e326674fde6ef586b24f24a8f6134c21025b7a74"
+  },
+  {
+   "path": "tests/fixtures/product-profiles/synthetic-etf-feeder.json",
+   "size": 2579,
+   "sha256": "73458b72ef97c097c26491538992745ba61fb018b4edfc718813cda6caae3ff3"
+  },
+  {
+   "path": "tests/fixtures/product-profiles/synthetic-etf-physical.json",
+   "size": 2819,
+   "sha256": "dbd6b1860fc2e4150f6ba19d508bf63e837e1e6bbce28c577888af8fd6e76c7d"
+  },
+  {
+   "path": "tests/fixtures/product-profiles/synthetic-etf-sampling.json",
+   "size": 2926,
+   "sha256": "9f38dd733396898f47596fc2799202957707c50d69122d76a6b9a5c56e2d996a"
+  },
+  {
+   "path": "tests/fixtures/product-profiles/synthetic-fof.json",
+   "size": 3024,
+   "sha256": "eb8d8f6be3a2dc2b7172ed4972c92b0d73458f806b31ab814551b8cfb7b0e857"
+  },
+  {
+   "path": "tests/fixtures/product-profiles/synthetic-index-fund.json",
+   "size": 2751,
+   "sha256": "8c73daead33080df93fc246b472917c03fb77fdae3b8b48b6060c3871da6c14b"
+  },
+  {
+   "path": "tests/fixtures/product-profiles/synthetic-money-market-fund.json",
+   "size": 1607,
+   "sha256": "9a5646b021246dc0b09a9417318c57f0003043da8bdd97836f26fff4be242080"
+  },
+  {
+   "path": "tests/fixtures/product-profiles/synthetic-reit.json",
+   "size": 1183,
+   "sha256": "485f405aceecd01b40b39c66c3373f7eaf88e263dca2f3d793fe67508d087c07"
+  },
+  {
+   "path": "tests/look_through_tests.json",
+   "size": 2208,
+   "sha256": "6282b5655b4a18d6ff1bee5c3f2d8901f4ba630f8cc884eb82db8dda37e5628b"
+  },
+  {
+   "path": "tests/make_product_fixtures.py",
+   "size": 9037,
+   "sha256": "2c98f4fff080059ab176db6c51e04cd47a3739f4b43f72fde598471f3c6b852a"
+  },
+  {
+   "path": "tests/product_identity_tests.json",
+   "size": 1317,
+   "sha256": "500ad9e2f471601988b37af58c8e94ba2afe7ca3522efe3d3c61bca4a6f5cbdb"
+  },
+  {
+   "path": "tests/regression_tests.json",
+   "size": 3027,
+   "sha256": "086c5eb12e6b14dfc4419feea8e2d39c5ff8e04b3af6fefeefc2256e2f416b28"
+  },
+  {
+   "path": "tests/run_all.py",
+   "size": 3183,
+   "sha256": "8d93047b6061254fc64de8c00d93ff04cb694b5d067a257d904d123428f27e84"
+  },
+  {
+   "path": "tests/run_architecture_tests.py",
+   "size": 10378,
+   "sha256": "e929ac423213b369b4a9c389d430d3f95d2b0ddb7a8af0ebf6a42b687684d359"
+  },
+  {
+   "path": "tests/run_artifact_tests.py",
+   "size": 3305,
+   "sha256": "63a1f9002dc6477fb9afe53cd0c682c64c2c9aeae9395275db3dcf0d48dc9441"
+  },
+  {
+   "path": "tests/run_b1_tests.py",
+   "size": 9204,
+   "sha256": "a477d9d9bbd51f4c18de8544213904eff25a16dda1bd4d4f0caaedc3bef41eee"
+  },
+  {
+   "path": "tests/run_boundary_tests.py",
+   "size": 22620,
+   "sha256": "e7715ae379173af3d163b44e8e2881e4b7684992e3412fd568fae3766e2bb249"
+  },
+  {
+   "path": "tests/run_cross_platform_tests.py",
+   "size": 8200,
+   "sha256": "fff311047d98726b62c5af8f3f74ede719afdc972cec7d95733af768d4a1fe5c"
+  },
+  {
+   "path": "tests/run_defect_injection_tests.py",
+   "size": 14968,
+   "sha256": "b0a92bdfa6fe68a58e3e7297faffbe5c12bbf7a3b161335b120aa40c31e9eec2"
+  },
+  {
+   "path": "tests/run_fact_anchor_tests.py",
+   "size": 10710,
+   "sha256": "c1d46e08a08da210f8321d9f438b39162923aa44386cf3face5642d5a50cbdfb"
+  },
+  {
+   "path": "tests/run_final_targeted_review_tests.py",
+   "size": 11157,
+   "sha256": "e19c637626ec5b3efacb20641d53d3d87b7533ec2d7a7cf7282afdca62212c19"
+  },
+  {
+   "path": "tests/run_migration_tests.py",
+   "size": 9391,
+   "sha256": "22e08384afd95e04f5537623f7d9fdd2f8caf07f975c974fae480a719d0abc16"
+  },
+  {
+   "path": "tests/run_product_specific_tests.py",
+   "size": 9364,
+   "sha256": "7fd1580c190760182f0ccc7bce459c96819558106ced3222d310a4487a3154f1"
+  },
+  {
+   "path": "tests/run_rebuild_tests.py",
+   "size": 7090,
+   "sha256": "80a763c45fa8b92ede2a027c1b02444012b29ceed3d427753415ae15dc803ac5"
+  },
+  {
+   "path": "tests/run_semantics_tests.py",
+   "size": 13611,
+   "sha256": "412c67718c0d059a2d124e2b2749dbeb1ba2df4caa1b83977f5d20a52b4ba9a8"
+  },
+  {
+   "path": "tests/run_tests.py",
+   "size": 6281,
+   "sha256": "d9f216ee28de14e9133031d84cf26bfb12835e140f3426f58748498a872375c3"
+  },
+  {
+   "path": "tests/run_v124_feature_tests.py",
+   "size": 5000,
+   "sha256": "ece60e6b6706bd1eeaacf048a7ba34350c1bc55b614b26fcd47a3d66cc36df45"
+  },
+  {
+   "path": "tests/run_v125_semantics_tests.py",
+   "size": 29326,
+   "sha256": "9bc1afee8624aa928af61af987108cbbc9c9daf8e8601f8b36bb3c2bc2812283"
+  },
+  {
+   "path": "tests/run_v12_tests.py",
+   "size": 32866,
+   "sha256": "3c0e5b5598c78558cea7829eddd32484f42a01f5fd271bef9023a6908db21a70"
+  },
+  {
+   "path": "tests/v12-full-test-summary.json",
+   "size": 6995,
+   "sha256": "be862c2d1443b6cfa0605c8df7564c28e82d916f02eaa95013e484723098d492"
+  },
+  {
+   "path": "tests/verification/case-001-nested-trust.json",
+   "size": 13829,
+   "sha256": "8f93dbe7e38c23b22e1cf1d250159a361e0a4e6bfc249c9faabad8472de90c8a"
+  },
+  {
+   "path": "tests/verification/case-002-top10-only.json",
+   "size": 15367,
+   "sha256": "1ff0079470dac4caa90190f9b35c4b3aa78cdd89f8e3b462d4324b9053fbb105"
+  },
+  {
+   "path": "tests/verification/case-003-cycle-ambiguous.json",
+   "size": 15583,
+   "sha256": "4b8206e2b8d3ec8723065d551e13d0d13e0e428edf52f89d6fec7e117118952a"
+  },
+  {
+   "path": "tests/verification/case-004-data-quality.json",
+   "size": 20575,
+   "sha256": "617947fee4ab4da977af43749a206b90eac0a64dd484dd4fc772172cc7d59c05"
+  },
+  {
+   "path": "tests/verification/case-005-identity-and-fabrication.json",
+   "size": 13543,
+   "sha256": "a8854a48e6a6e566fa2e1d6be591b3b2b3e21b0e9bc9e91f3263ed569fec0565"
+  }
+ ]
+}

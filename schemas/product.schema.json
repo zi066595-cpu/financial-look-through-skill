@@ -1,0 +1,382 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:flt:schema:product:1.2",
+  "title": "FLT Product",
+  "description": "金融产品身份与报告期信息。产品是穿透调查的根节点。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "product_id",
+    "product_name",
+    "product_type",
+    "manager_name",
+    "issuer_name",
+    "registration_code",
+    "code_type",
+    "risk_level_raw",
+    "risk_level_standard",
+    "operation_mode",
+    "investment_strategy",
+    "report_date",
+    "currency",
+    "disclosure_scope",
+    "identity_confidence",
+    "evidence_ids"
+  ],
+  "properties": {
+    "product_id": {
+      "type": "string",
+      "pattern": "^PRD-[0-9]{4}$"
+    },
+    "product_name": {
+      "type": "string",
+      "minLength": 2
+    },
+    "product_name_short": {
+      "type": "string"
+    },
+    "product_type": {
+      "type": "string",
+      "enum": [
+        "BANK_WEALTH",
+        "TRUST_PLAN",
+        "PUBLIC_FUND",
+        "BOND_FUND",
+        "PRIVATE_FUND",
+        "INSURANCE_AMC",
+        "BROKER_AMC",
+        "FUND_ACCOUNT",
+        "OTHER_AMC",
+        "BANK_WEALTH_MANAGEMENT",
+        "PUBLIC_MUTUAL_FUND",
+        "TRUST_PRODUCT",
+        "SECURITIES_ASSET_MANAGEMENT",
+        "INSURANCE_ASSET_MANAGEMENT",
+        "REIT",
+        "BOND",
+        "STOCK",
+        "CASH_AND_DEPOSIT",
+        "STRUCTURED_PRODUCT",
+        "ASSET_SECURITIZATION",
+        "ABS",
+        "ABN",
+        "OTHER_ASSET_SECURITIZATION",
+        "OTHER_FINANCIAL_PRODUCT",
+        "FIXED_INCOME_WEALTH",
+        "EQUITY_WEALTH",
+        "HYBRID_WEALTH",
+        "CASH_MANAGEMENT_WEALTH",
+        "CLOSED_END_WEALTH",
+        "OPEN_END_WEALTH",
+        "MINIMUM_HOLDING_WEALTH",
+        "EQUITY_FUND",
+        "HYBRID_FUND",
+        "MONEY_MARKET_FUND",
+        "INDEX_FUND",
+        "ETF",
+        "ETF_FEEDER_FUND",
+        "FOF",
+        "QDII_FUND",
+        "COMMODITY_FUND",
+        "OTHER_PUBLIC_FUND",
+        "REIT_FUND"
+      ]
+    },
+    "fund_strategy": {
+      "type": "string",
+      "enum": [
+        "BOND",
+        "EQUITY",
+        "MIXED",
+        "MONEY_MARKET",
+        "INDEX",
+        "QUANT",
+        "COMMODITY",
+        "OTHER",
+        "NOT_APPLICABLE"
+      ]
+    },
+    "manager_name": {
+      "type": "string"
+    },
+    "issuer_name": {
+      "type": "string"
+    },
+    "registration_code": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "code_type": {
+      "type": "string",
+      "enum": [
+        "WEALTH_REGISTRATION",
+        "TRUST_REGISTRATION",
+        "FUND_CODE",
+        "AMAC_FILING",
+        "INSURANCE_REGISTRATION",
+        "BROKER_FILING",
+        "BOND_CODE",
+        "OTHER",
+        "NONE"
+      ]
+    },
+    "risk_level_raw": {
+      "type": "string"
+    },
+    "risk_level_standard": {
+      "type": "string",
+      "enum": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "UNKNOWN"
+      ]
+    },
+    "inception_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "maturity_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "operation_mode": {
+      "type": "string",
+      "enum": [
+        "OPEN_ENDED",
+        "CLOSED_ENDED",
+        "PERIODIC_OPEN",
+        "UNKNOWN"
+      ]
+    },
+    "investment_strategy": {
+      "type": "string"
+    },
+    "report_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "publication_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "net_assets": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "total_assets": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "currency": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$"
+    },
+    "disclosure_scope": {
+      "type": "string",
+      "enum": [
+        "FULL_PORTFOLIO",
+        "TOP10",
+        "TOP5",
+        "PARTIAL",
+        "AGGREGATE_ONLY",
+        "UNKNOWN"
+      ]
+    },
+    "identity_confidence": {
+      "type": "string",
+      "enum": [
+        "CONFIRMED",
+        "PROBABLE",
+        "UNCONFIRMED",
+        "AMBIGUOUS"
+      ]
+    },
+    "identity_checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "check",
+          "result"
+        ],
+        "properties": {
+          "check": {
+            "type": "string"
+          },
+          "result": {
+            "type": "string",
+            "enum": [
+              "PASS",
+              "FAIL",
+              "PARTIAL",
+              "NOT_VERIFIABLE"
+            ]
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "evidence_ids": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "pattern": "^EV-[0-9]{4}$"
+      }
+    },
+    "notes": {
+      "type": "string"
+    },
+    "x_extensions": {
+      "type": "object"
+    },
+    "product_type_l1": {
+      "type": "string"
+    },
+    "product_type_l2": {
+      "type": "string"
+    },
+    "fund_code": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "tracked_index": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "report_type": {
+      "type": "string",
+      "enum": [
+        "QUARTERLY",
+        "SEMI_ANNUAL",
+        "ANNUAL",
+        "PROSPECTUS",
+        "LISTING_ANNOUNCEMENT",
+        "INTERIM_ANNOUNCEMENT",
+        "PCF",
+        "MONTHLY",
+        "OTHER",
+        "UNKNOWN"
+      ]
+    },
+    "disclosure_cycle_days": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "freshness_status": {
+      "type": "string",
+      "enum": [
+        "CURRENT",
+        "RECENT",
+        "AGING",
+        "STALE",
+        "SUPERSEDED",
+        "UNKNOWN_FRESHNESS"
+      ]
+    },
+    "superseded_by": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "is_open_end": {
+      "type": "boolean"
+    },
+    "net_assets_detail": {
+      "$ref": "amount.schema.json"
+    },
+    "total_assets_detail": {
+      "$ref": "amount.schema.json"
+    },
+    "fund_profile": {
+      "$ref": "fund_profile.schema.json"
+    },
+    "etf_profile": {
+      "$ref": "etf_profile.schema.json"
+    },
+    "share_units": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "unit_nav": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "share_units_detail": {
+      "type": "object"
+    },
+    "unit_nav_detail": {
+      "type": "object"
+    },
+    "total_liabilities": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "total_liabilities_detail": {
+      "type": "object"
+    },
+    "leverage_detail": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string"
+        },
+        "range": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    }
+  }
+}

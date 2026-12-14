@@ -1,0 +1,175 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:flt:schema:category_asset:1.2.1",
+  "title": "FLT Category-Level Asset",
+  "description": "已知资产类别但无逐笔持仓；类别金额参与金额勾稽，不能冒充逐笔资产。v1.2.1 增加披露范围、重叠关系与风险标签。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "category_id",
+    "category_type",
+    "category_name",
+    "category_amount",
+    "category_ratio",
+    "reporting_period",
+    "disclosure_level",
+    "source_id",
+    "evidence_id",
+    "lookthrough_status",
+    "disclosure_scope",
+    "overlap_status",
+    "amount_detail"
+  ],
+  "properties": {
+    "category_id": {
+      "type": "string",
+      "pattern": "^CAT-[0-9]{4}$"
+    },
+    "category_type": {
+      "type": "string",
+      "enum": [
+        "BANK_DEPOSIT",
+        "NCD",
+        "TREASURY_BOND",
+        "LOCAL_GOVERNMENT_BOND",
+        "FINANCIAL_BOND",
+        "TIER2_CAPITAL_BOND",
+        "PERPETUAL_BOND",
+        "ENTERPRISE_BOND",
+        "CORPORATE_BOND",
+        "MEDIUM_TERM_NOTE",
+        "SHORT_TERM_NOTE",
+        "TRUST_LOAN",
+        "ENTRUSTED_LOAN",
+        "RECEIVABLE",
+        "CONSUMER_LOAN_POOL",
+        "MORTGAGE_LOAN_POOL",
+        "STOCK",
+        "ETF",
+        "PUBLIC_FUND",
+        "REIT",
+        "OTHER_CATEGORY"
+      ]
+    },
+    "category_name": {
+      "type": "string"
+    },
+    "category_amount": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "category_ratio": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "reporting_period": {
+      "type": "string"
+    },
+    "disclosure_level": {
+      "type": "string",
+      "enum": [
+        "FULL_PORTFOLIO",
+        "TOP10",
+        "TOP5",
+        "PARTIAL",
+        "AGGREGATE_ONLY",
+        "CATEGORY_ONLY",
+        "UNKNOWN"
+      ]
+    },
+    "source_id": {
+      "type": "string"
+    },
+    "evidence_id": {
+      "type": "string"
+    },
+    "lookthrough_status": {
+      "type": "string",
+      "enum": [
+        "NOT_STARTED",
+        "IDENTIFIED",
+        "PARTIAL",
+        "FULL",
+        "UNDISCLOSED",
+        "UNAVAILABLE",
+        "AMBIGUOUS",
+        "CONFLICTED",
+        "STALE",
+        "NOT_APPLICABLE",
+        "IDENTIFIED_UNRESOLVED"
+      ]
+    },
+    "per_instrument_status": {
+      "type": "string",
+      "enum": [
+        "UNAVAILABLE",
+        "PARTIAL",
+        "AVAILABLE"
+      ]
+    },
+    "instrument_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "disclosure_scope": {
+      "type": "string",
+      "description": "类别级披露范围；类别汇总与逐笔明细重叠时必须显式声明",
+      "enum": [
+        "FULL_DETAIL",
+        "CATEGORY_AGGREGATE",
+        "TOP_N_DETAIL",
+        "PARTIAL_DETAIL",
+        "OVERLAPPING_DISCLOSURE",
+        "UNKNOWN"
+      ]
+    },
+    "overlap_status": {
+      "type": "string",
+      "description": "与逐笔明细的范围关系；OVERLAP_UNRESOLVED 时不得直接求和",
+      "enum": [
+        "NO_OVERLAP",
+        "CONTAINS_ITEMIZED",
+        "CONTAINED_BY_CATEGORY",
+        "PARTIAL_OVERLAP",
+        "OVERLAP_UNRESOLVED",
+        "NOT_APPLICABLE"
+      ]
+    },
+    "included_asset_ids": {
+      "type": "array",
+      "description": "已包含在本类别汇总内的逐笔资产；用于防止重复计量",
+      "items": {
+        "type": "string"
+      }
+    },
+    "included_asset_scope": {
+      "type": "string",
+      "enum": [
+        "KNOWN",
+        "UNKNOWN"
+      ]
+    },
+    "risk_tags": {
+      "type": "array",
+      "description": "类别级风险属性线索；不等于已确认风险",
+      "items": {
+        "type": "string"
+      }
+    },
+    "amount_detail": {
+      "$ref": "amount.schema.json"
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}

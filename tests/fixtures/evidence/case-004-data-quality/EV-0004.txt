@@ -1,0 +1,8 @@
+FLT FIXTURE EVIDENCE (SYNTHETIC, NOT REAL DATA)
+evidence_id: EV-0004
+source_name: 稳安1号信托计划补充页（虚构）
+source_type: ISSUER_DISCLOSURE
+report_date: 2025-06-30
+page_number: None
+---
+某市城投建设债券A（1026OOO01）1.00 亿元。

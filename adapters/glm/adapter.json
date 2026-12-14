@@ -1,0 +1,62 @@
+{
+  "adapter_id": "glm",
+  "platform": "智谱 GLM / ChatGLM（智能体平台与 API）",
+  "skill_name": "financial-look-through",
+  "skill_version": "1.2.2",
+  "adapter_schema": "2.0",
+  "support_mode": "MANUAL_AGENT_PACKAGE",
+  "install_channel": "无原生 Skill 安装规范；以智能体“知识库/文件”+ 系统提示方式加载",
+  "entrypoint": "financial-look-through/SKILL.md",
+  "entrypoint_relative_to_package_root": true,
+  "package_root_layout": [
+    "financial-look-through/SKILL.md",
+    "financial-look-through/references/",
+    "financial-look-through/rule_packs/",
+    "financial-look-through/schemas/",
+    "financial-look-through/templates/",
+    "financial-look-through/scripts/",
+    "financial-look-through/coverage_matrix/",
+    "financial-look-through/examples/"
+  ],
+  "load_order": [
+    "financial-look-through/SKILL.md",
+    "financial-look-through/references/product-routing.md",
+    "financial-look-through/rule_packs/<pack>/RULES.md",
+    "financial-look-through/references/evidence-rules.md",
+    "financial-look-through/references/look-through-rules.md",
+    "financial-look-through/references/verification-rules.md",
+    "financial-look-through/schemas/dossier.schema.json"
+  ],
+  "rule_source": "single-authoritative-source",
+  "rule_divergence_policy": "平台包不得修改金融规则；如需格式转换，必须记录源/目标 SHA256 与转换规则",
+  "tool_mapping": {
+    "web_search": "检索插件/API",
+    "url_read": "URL 抓取 + 文档解析",
+    "pdf_text": "文档解析",
+    "code_exec": "默认无",
+    "file_write": "视产品而定",
+    "structured_output": "JSON 文本"
+  },
+  "capabilities": {
+    "code_execution": false,
+    "web_access": true,
+    "file_system": "产品相关，一般不保证"
+  },
+  "degradation_path": "无文件系统时以对话内 JSON 交付，声明未落盘。",
+  "limitations": [
+    "默认无代码执行，必须手工算法并标注未复核。",
+    "检索摘要可能缺页码，E1/E2 持仓证据需补原文。",
+    "长文档易截断，需分阶段输出 evidence[]。"
+  ],
+  "official_docs_checked": [
+    "https://open.bigmodel.cn/dev/api （本轮未取得原生 Skill 规范页）"
+  ],
+  "platform_verification_level": {
+    "V1_SKILL_RECOGNITION": "INSTALLATION_NOT_VERIFIED",
+    "V2_RULE_LOADING": "INSTALLATION_NOT_VERIFIED",
+    "V3_TOOL_EXECUTION": "INSTALLATION_NOT_VERIFIED",
+    "V4_FINANCIAL_INVESTIGATION": "INSTALLATION_NOT_VERIFIED",
+    "level_semantics": "PLATFORM_VERIFICATION_LEVEL（V1–V4），与 INVESTIGATION_LEVEL（L1–L3）无关",
+    "evidence": "本轮无该平台账号与运行环境，未做真实导入；仅完成包结构与入口静态校验。"
+  }
+}

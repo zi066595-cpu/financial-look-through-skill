@@ -1,0 +1,8 @@
+FLT FIXTURE EVIDENCE (SYNTHETIC, NOT REAL DATA)
+evidence_id: EV-0005
+source_name: 某产业投资集团债券募集说明书（虚构）
+source_type: BOND_PROSPECTUS
+report_date: None
+page_number: 16
+---
+某产业投资债券C1（102610007）、C2（102610008）、C3（102610009）发行人均为某产业投资集团有限公司，主营产业投资与市场化经营。

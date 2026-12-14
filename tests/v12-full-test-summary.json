@@ -1,0 +1,109 @@
+{
+  "suite": "FLT v1.2.1 full test run",
+  "status": "PASS",
+  "suites": [
+    {
+      "suite": "legacy",
+      "script": "run_tests.py",
+      "returncode": 0,
+      "total": 16,
+      "passed": 16,
+      "failed": 0,
+      "stdout_tail": ".00/0.20/0.80/0.00\n  case-001-evidence-complete         门禁=PASSED 覆盖率 0.98/0.86/0.12/0.02\n  case-001-nested                    门禁=PASSED 覆盖率 0.98/0.86/0.12/0.02\n  case-002-top10                     门禁=FAILED 覆盖率 0.18/0.18/0.00/0.82\n  case-003-cycle                     门禁=FAILED 覆盖率 1.00/0.20/0.80/0.00\n  case-005-similar-names             门禁=FAILED 覆盖率 0.33/0.27/0.07/0.67\n  case-001-single-product            门禁=PASSED 覆盖率 0.98/0.86/0.12/0.02\n  case-001                           门禁=PASSED 覆盖率 0.98/0.86/0.12/0.02\n  case-002                           门禁=FAILED 覆盖率 0.18/0.18/0.00/0.82\n  case-003                           门禁=FAILED 覆盖率 1.00/0.20/0.80/0.00\n  case-004                           门禁=FAILED 覆盖率 1.00/0.33/0.67/0.00\n  case-005                           门禁=FAILED 覆盖率 0.33/0.27/0.07/0.67\n",
+      "stderr_tail": ""
+    },
+    {
+      "suite": "v12",
+      "script": "run_v12_tests.py",
+      "returncode": 0,
+      "total": 142,
+      "passed": 142,
+      "failed": 0,
+      "stdout_tail": "{\n  \"suite\": \"FLT v1.2.0 defect repair tests\",\n  \"total\": 142,\n  \"passed\": 142,\n  \"failed\": 0,\n  \"by_suite\": {\n    \"amount\": {\n      \"total\": 22,\n      \"passed\": 22,\n      \"failed\": 0\n    },\n    \"share\": {\n      \"total\": 19,\n      \"passed\": 19,\n      \"failed\": 0\n    },\n    \"bond\": {\n      \"total\": 17,\n      \"passed\": 17,\n      \"failed\": 0\n    },\n    \"view\": {\n      \"total\": 16,\n      \"passed\": 16,\n      \"failed\": 0\n    },\n    \"partition\": {\n      \"total\": 15,\n      \"passed\": 15,\n      \"failed\": 0\n    },\n    \"category\": {\n      \"total\": 20,\n      \"passed\": 20,\n      \"failed\": 0\n    },\n    \"freshness\": {\n      \"total\": 16,\n      \"passed\": 16,\n      \"failed\": 0\n    },\n    \"retrieval\": {\n      \"total\": 17,\n      \"passed\": 17,\n      \"failed\": 0\n    }\n  }\n}\n",
+      "stderr_tail": ""
+    },
+    {
+      "suite": "architecture",
+      "script": "run_architecture_tests.py",
+      "returncode": 0,
+      "total": 15,
+      "passed": 15,
+      "failed": 0,
+      "stdout_tail": "[PASS] A01 classify() 决策入口已停用 - classify() 抛 DecisionRemovedError\n[PASS] A02 node_pack() 决策入口已停用 - node_pack() 抛 DecisionRemovedError\n[PASS] A03 build_trace() 决策入口已停用 - build_trace() 抛 DecisionRemovedError\n[PASS] A04 缺分类只报缺不产出类型 - 缺分类只报 CLASSIFICATION_MISSING，未产出类型\n[PASS] A05 CONFIRMED 必须有证据 - CONFIRMED 无证据被拦下\n[PASS] A06 迁移推导分类被识别 - 迁移推导分类被拦下\n[PASS] A07 不存在的规则包被识别 - 不存在的规则包被拦下\n[PASS] A08 多包组合必须写依据 - 多包未写依据被拦下\n[PASS] A09 嵌套载体必须重新选包 - 嵌套载体未选包被拦下，未自动分配 GENERIC\n[PASS] A10 禁止继承上层规则包 - 沿用上层包被拦下\n[PASS] A11 AI 归属的路由记录被接受 - AI 归属的路由记录被接受\n[PASS] A12 17 个规则包索引完整 - 17 个规则包全部可加载且哈希一致\n[PASS] A13 行业不做实体推断 - 推断函数已删除；实体行业未进入敞口行业桶\n[PASS] A14 重复确认权归 AI - 重复只产生候选，算法确认数=0\n[PASS] A15 迁移不创造金融事实 - 迁移未生成分类/路由，已登记 PRODUCT gap\n15/15 断言组通过\n",
+      "stderr_tail": ""
+    },
+    {
+      "suite": "product_specific",
+      "script": "run_product_specific_tests.py",
+      "returncode": 0,
+      "total": 40,
+      "passed": 40,
+      "failed": 0,
+      "stdout_tail": "{\n  \"suite\": \"FLT v1.2.0 product-specific tests (synthetic contract fixtures)\",\n  \"total\": 40,\n  \"passed\": 40,\n  \"failed\": 0\n}\n",
+      "stderr_tail": ""
+    },
+    {
+      "suite": "cross_platform",
+      "script": "run_cross_platform_tests.py",
+      "returncode": 0,
+      "total": 24,
+      "passed": 24,
+      "failed": 0,
+      "stdout_tail": "{\n  \"suite\": \"FLT v1.2.1 cross-platform per-asset diff contract tests\",\n  \"total\": 24,\n  \"passed\": 24,\n  \"failed\": 0\n}\n",
+      "stderr_tail": ""
+    },
+    {
+      "suite": "defect_injection",
+      "script": "run_defect_injection_tests.py",
+      "returncode": 0,
+      "total": 31,
+      "passed": 31,
+      "failed": 0,
+      "stdout_tail": "{\n  \"suite\": \"FLT v1.2.0 defect injection tests\",\n  \"total\": 31,\n  \"passed\": 31,\n  \"failed\": 0\n}\n",
+      "stderr_tail": ""
+    },
+    {
+      "suite": "migration",
+      "script": "run_migration_tests.py",
+      "returncode": 0,
+      "total": 14,
+      "passed": 14,
+      "failed": 0,
+      "stdout_tail": "{\n  \"suite\": \"FLT v1.2.1 dossier migration tests\",\n  \"total\": 14,\n  \"passed\": 14,\n  \"failed\": 0\n}\n",
+      "stderr_tail": ""
+    },
+    {
+      "suite": "boundary",
+      "script": "run_boundary_tests.py",
+      "returncode": 0,
+      "total": 13,
+      "passed": 13,
+      "failed": 0,
+      "stdout_tail": "{\n  \"suite\": \"FLT v1.2.1 boundary tests\",\n  \"total\": 13,\n  \"passed\": 13,\n  \"failed\": 0\n}\n",
+      "stderr_tail": ""
+    },
+    {
+      "suite": "rebuild",
+      "script": "run_rebuild_tests.py",
+      "returncode": 0,
+      "total": 13,
+      "passed": 13,
+      "failed": 0,
+      "stdout_tail": "{\n  \"suite\": \"FLT v1.2.0 automated delivery / rebuild tests\",\n  \"total\": 13,\n  \"passed\": 13,\n  \"failed\": 0\n}\n",
+      "stderr_tail": ""
+    },
+    {
+      "suite": "b1_extension",
+      "script": "run_b1_tests.py",
+      "returncode": 0,
+      "total": 14,
+      "passed": 14,
+      "failed": 0,
+      "stdout_tail": "           PASS errors=1 codes=B1_OVERLAP_COUNTED\nB1-07 残差被分配                            PASS errors=1 codes=B1_RESIDUAL_ALLOCATED\nB1-08 MATCH 但口径不一致                     PASS errors=1 codes=B1_MATCH_CRITERIA\nB1-09 UNCOMPARABLE 无原因                 PASS errors=2 codes=B1_UNCOMPARABLE_REASON,B1_UNCOMPARABLE_CRITERIA\nB1-10 生成器错误未读原文                        PASS errors=1 codes=B1_GENERATOR_FINDING_WITHOUT_RAW_READ\nB1-11 假独立 Agent                        PASS errors=2 codes=B1_FINDING_SESSION_CONFLICT,B1_FINDING_ISOLATION_EVIDENCE\nB1-12 同会话却标独立                          PASS errors=2 codes=B1_SESSION_INDEPENDENCE_CONFLICT,B1_SESSION_LEVEL_CONFLICT\nB1-13 分类扩展缺 ABN                        PASS errors=1 codes=B1_TAXONOMY_L2\nB1-14 证据 ID 不存在                        PASS errors=1 codes=B1_EVIDENCE_UNKNOWN\n",
+      "stderr_tail": ""
+    }
+  ],
+  "total_tests": 322,
+  "passed": 322,
+  "failed": 0
+}

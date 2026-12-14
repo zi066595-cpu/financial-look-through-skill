@@ -1,0 +1,8 @@
+FLT FIXTURE EVIDENCE (SYNTHETIC, NOT REAL DATA)
+evidence_id: EV-0006
+source_name: 某公募债券基金2026Q3持仓明细（虚构）
+source_type: FUND_PERIODIC_REPORT
+report_date: 2026-09-30
+page_number: 4
+---
+基金持仓：记账式国债（102600004）1.20 亿元，占 30%；某政策性金融债（102600005）1.20 亿元，占 30%；某市城投建设债券A（102600001）0.40 亿元，占 10%；某置业房地产债券E（102600006）0.80 亿元，占 20%；基金现金 0.40 亿元，占 10%。基金净资产 4.00 亿元。

@@ -1,0 +1,8 @@
+FLT FIXTURE EVIDENCE (SYNTHETIC, NOT REAL DATA)
+evidence_id: EV-0004
+source_name: 某市城投集团跟踪评级报告（虚构）
+source_type: RATING_REPORT
+report_date: 2025-12-31
+page_number: 8
+---
+某市国资委持股 100%；基础设施代建收入占营业收入 72%。

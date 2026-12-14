@@ -1,0 +1,76 @@
+{
+  "rule_pack_id": "GENERIC_RULES",
+  "rule_pack_version": "1.2.2",
+  "coverage_id": "GEN",
+  "display_name": "通用兜底规则包（未知/新型结构）",
+  "rule_pack_status": "RULE_COMPLETE",
+  "applicable_product_types": [
+    "UNKNOWN",
+    "OTHER",
+    "EMERGING_STRUCTURE"
+  ],
+  "applicable_node_types": [
+    "PRODUCT",
+    "CARRIER",
+    "ASSET"
+  ],
+  "excluded_product_types": [],
+  "dependencies": [
+    "UNIFIED_ASSET_MODEL",
+    "CORE_VERIFIER"
+  ],
+  "mandatory_sections": [
+    "身份与法律形式",
+    "分类证据",
+    "官方来源",
+    "必检文件",
+    "资产提取",
+    "载体与嵌套识别",
+    "递归穿透",
+    "金额币种估值日份额",
+    "发行人/债务人/担保人",
+    "风险属性与资产类型分离",
+    "缺失与无法穿透",
+    "证据引用与标准输出"
+  ],
+  "retrieval_strategy": {
+    "official_sources": [
+      "发行/管理机构官网",
+      "对应监管机构披露平台（按法律形式选择：证监会/银保监/交易商协会/发改委）",
+      "交易所/登记托管机构"
+    ],
+    "expected_documents": [
+      "合同/说明书/公告（至少一份）",
+      "定期报告（若有）",
+      "登记/备案信息"
+    ],
+    "must_prepare_plan_before_search": true
+  },
+  "extraction_strategy": "只提取文件中明确写出的字段；不做行业惯例补全。 结构化产品要提取：挂钩标的、参与率、敲入敲出条件、保本比例。",
+  "lookthrough_strategy": "进入下一层前必须先完成该层分类；无法分类则停止并记录原因。 停止理由枚举：`NO_PUBLIC_DISCLOSURE` / `STRUCTURE_UNKNOWN` / `SHARE_UNAVAILABLE` / `OUT_OF_SCOPE`。",
+  "validation_rules": [
+    "V01",
+    "V02",
+    "V10",
+    "V17",
+    "V18",
+    "V20",
+    "V21",
+    "V24",
+    "V25"
+  ],
+  "supported_data_types": [
+    "amount_detail",
+    "view_type",
+    "share_status",
+    "category_asset",
+    "evidence"
+  ],
+  "known_limitations": [
+    "不提供任何类别专项规则，只保证不误判",
+    "不得用于替代 C01–C16",
+    "新型结构需人工确认后再补规则包"
+  ],
+  "compatibility_version": "1.2.2",
+  "implementation_notes": "AI-executed rules; 12 mandatory sections; no classifier dependency"
+}

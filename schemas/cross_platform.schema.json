@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:flt:schema:cross_platform:1.2",
+  "title": "FLT Cross-Platform Consistency Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "comparison_id",
+    "artifact_id",
+    "runs"
+  ],
+  "properties": {
+    "comparison_id": {
+      "type": "string"
+    },
+    "artifact_id": {
+      "type": "string"
+    },
+    "runs": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": [
+          "platform",
+          "model",
+          "run_id",
+          "facts"
+        ],
+        "properties": {
+          "platform": {
+            "type": "string"
+          },
+          "model": {
+            "type": "string"
+          },
+          "run_id": {
+            "type": "string"
+          },
+          "artifact_sha256": {
+            "type": "string"
+          },
+          "facts": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        }
+      }
+    },
+    "allowed_text_differences": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "diff": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    "conclusion": {
+      "type": "string",
+      "enum": [
+        "CONSISTENT",
+        "MINOR_DIFF",
+        "MATERIAL_DIFF",
+        "INSUFFICIENT_RUNS"
+      ]
+    }
+  }
+}

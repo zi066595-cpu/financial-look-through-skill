@@ -1,0 +1,208 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:flt:schema:amount:1.2",
+  "title": "FLT Unified Amount",
+  "description": "所有金额必须声明金额类型、单位、币种、估值口径、估值日、报告期、来源和确认状态；禁止不同口径直接相加。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "amount_value",
+    "currency",
+    "amount_type",
+    "amount_unit",
+    "valuation_basis",
+    "valuation_date",
+    "reporting_period",
+    "source_id",
+    "evidence_id",
+    "confidence_status",
+    "calculation_method"
+  ],
+  "properties": {
+    "amount_value": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "currency": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$"
+    },
+    "amount_type": {
+      "type": "string",
+      "enum": [
+        "PRODUCT_NET_ASSETS",
+        "HOLDING_MARKET_VALUE",
+        "CARRIER_NET_ASSETS",
+        "CARRIER_HOLDING_MARKET_VALUE",
+        "TRUST_LOAN_PRINCIPAL",
+        "DEBT_BALANCE",
+        "BOND_PAR_VALUE",
+        "BOND_VALUATION",
+        "RECEIVABLE_AMOUNT",
+        "FUND_UNITS",
+        "ASSET_POOL_BALANCE",
+        "OUTSTANDING_BALANCE",
+        "CASH_BALANCE",
+        "CALCULATED_EXPOSURE",
+        "RESIDUAL_UNDISCLOSED",
+        "OTHER_DISCLOSED_AMOUNT",
+        "PRODUCT_TOTAL_ASSETS",
+        "PRODUCT_TOTAL_LIABILITIES",
+        "UNIT_NAV"
+      ]
+    },
+    "amount_unit": {
+      "type": "string",
+      "enum": [
+        "YUAN",
+        "WAN_YUAN",
+        "YI_YUAN",
+        "SHARE"
+      ]
+    },
+    "valuation_basis": {
+      "type": "string",
+      "enum": [
+        "MARKET_VALUE",
+        "AMORTIZED_COST",
+        "PRINCIPAL",
+        "CASH_VALUE",
+        "NAV",
+        "GROSS_EXPOSURE",
+        "OTHER"
+      ]
+    },
+    "valuation_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "reporting_period": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "source_id": {
+      "type": "string"
+    },
+    "evidence_id": {
+      "type": "string"
+    },
+    "confidence_status": {
+      "type": "string",
+      "enum": [
+        "CONFIRMED_AMOUNT",
+        "ESTIMATED_AMOUNT",
+        "UPPER_BOUND_AMOUNT",
+        "UNQUANTIFIED_AMOUNT"
+      ]
+    },
+    "calculation_method": {
+      "type": "string",
+      "minLength": 1
+    },
+    "fx_rate_to_cny": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "exclusiveMinimum": 0
+    },
+    "notes": {
+      "type": "string"
+    },
+    "amount_origin": {
+      "type": "string",
+      "enum": [
+        "DISCLOSED",
+        "DERIVED",
+        "DERIVED_ESTIMATE",
+        "ESTIMATED",
+        "UPPER_BOUND",
+        "UNQUANTIFIED"
+      ]
+    },
+    "liability_status": {
+      "type": "string",
+      "enum": [
+        "DISCLOSED",
+        "DERIVED_ESTIMATE"
+      ]
+    },
+    "calculation_basis": {
+      "type": "string"
+    },
+    "precision_status": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "precision_records": {
+      "type": "object"
+    },
+    "derived_from": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "inherits_precision_from": {
+      "type": "string"
+    },
+    "disclosure_note": {
+      "type": "string"
+    },
+    "confidence_reason": {
+      "type": "string"
+    },
+    "amount_value_unknown_reason": {
+      "type": "string"
+    },
+    "unit_nav_crosscheck": {
+      "type": "object"
+    },
+    "amount_interval": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "金额上下界；当金额由四舍五入披露值反算时必填"
+    },
+    "interval_endpoints": {
+      "type": "string",
+      "enum": [
+        "CLOSED",
+        "LEFT_OPEN_RIGHT_CLOSED",
+        "LEFT_CLOSED_RIGHT_OPEN",
+        "OPEN"
+      ],
+      "description": "区间端点开闭属性"
+    },
+    "interval_basis": {
+      "type": "string"
+    },
+    "derived_ratios": {
+      "type": "object"
+    }
+  }
+}

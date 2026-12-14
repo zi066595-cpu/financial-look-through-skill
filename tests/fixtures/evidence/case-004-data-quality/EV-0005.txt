@@ -1,0 +1,8 @@
+FLT FIXTURE EVIDENCE (SYNTHETIC, NOT REAL DATA)
+evidence_id: EV-0005
+source_name: 第三方债券数据库快照（虚构）
+source_type: DATABASE
+report_date: 2025-06-30
+page_number: None
+---
+某市城投建设债券A 合计持仓 0.90 亿元。

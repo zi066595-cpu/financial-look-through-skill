@@ -1,0 +1,8 @@
+FLT FIXTURE EVIDENCE (SYNTHETIC, NOT REAL DATA)
+evidence_id: EV-0002
+source_name: 稳健增利A 2026Q3季报（虚构）
+source_type: ISSUER_DISCLOSURE
+report_date: 2026-09-30
+page_number: 5
+---
+持仓：某城投债（简称A）（102600001）0.40 亿元；稳利1号集合资金信托计划 0.30 亿元；银行存款 0.10 亿元。产品净资产 3.00 亿元。

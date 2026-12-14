@@ -1,0 +1,8 @@
+FLT FIXTURE EVIDENCE (SYNTHETIC, NOT REAL DATA)
+evidence_id: EV-0004
+source_name: 稳盈1号信托计划2026Q3持仓表（虚构）
+source_type: ISSUER_DISCLOSURE
+report_date: 2026-09-30
+page_number: 3
+---
+信托计划持仓：某市城投建设债券A（代码102600001）1.80 亿元，占信托净资产 60.00%；某信托贷款B 1.20 亿元，占 40.00%。信托净资产 3.00 亿元。

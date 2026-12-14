@@ -1,0 +1,77 @@
+{
+  "rule_pack_id": "QDII_RULES",
+  "rule_pack_version": "1.2.2",
+  "coverage_id": "C14",
+  "display_name": "QDII/跨境投资规则包（C14）",
+  "rule_pack_status": "RULE_PARTIAL",
+  "applicable_product_types": [
+    "QDII",
+    "CROSS_BORDER_FUND",
+    "RQFII"
+  ],
+  "applicable_node_types": [
+    "PRODUCT",
+    "FUND"
+  ],
+  "excluded_product_types": [],
+  "dependencies": [
+    "UNIFIED_ASSET_MODEL",
+    "CORE_VERIFIER"
+  ],
+  "mandatory_sections": [
+    "身份与法律形式",
+    "分类证据",
+    "官方来源",
+    "必检文件",
+    "资产提取",
+    "载体与嵌套识别",
+    "递归穿透",
+    "金额币种估值日份额",
+    "发行人/债务人/担保人",
+    "风险属性与资产类型分离",
+    "缺失与无法穿透",
+    "证据引用与标准输出"
+  ],
+  "retrieval_strategy": {
+    "official_sources": [
+      "基金管理人官网定期报告",
+      "中国证监会基金电子披露网站",
+      "境外交易所/托管行披露（有限）",
+      "国家外汇管理局（额度信息，宏观层面）"
+    ],
+    "expected_documents": [
+      "基金合同、招募说明书（境外投资范围、汇率风险）",
+      "季度报告（资产组合、境外持仓、国家/地区分布）",
+      "半年度/年度报告（全部境外持仓）",
+      "境外基金的年报（FOF 型 QDII 必需）"
+    ],
+    "must_prepare_plan_before_search": true
+  },
+  "extraction_strategy": "按“国家/地区 + 证券代码 + 名称 + 市值（原币）+ 占净值比”提取；人民币折算另列。 FOF 型 QDII 的“基金投资”需按被投境外基金逐一登记。 境外持仓披露常滞后（T+15 或更长），需标注时滞。",
+  "lookthrough_strategy": "境外基金披露多为半年/年度，频率低于境内，需接受时滞并标注。 境外基金底层不可得时止于 `IDENTIFICATION_ONLY`。 不得用境外指数成份替代境外基金持仓。",
+  "validation_rules": [
+    "V01",
+    "V02",
+    "V10",
+    "V17",
+    "V18",
+    "V20",
+    "V21",
+    "V24",
+    "V25"
+  ],
+  "supported_data_types": [
+    "amount_detail",
+    "view_type",
+    "share_status",
+    "category_asset",
+    "evidence"
+  ],
+  "known_limitations": [
+    "境外披露频率低、时滞长（RULE_PARTIAL 原因）",
+    "汇率口径常缺失",
+    "境外基金底层多不可得"
+  ],
+  "compatibility_version": "1.2.2",
+  "implementation_notes": "AI-executed rules; 12 mandatory sections; no classifier dependency"
+}

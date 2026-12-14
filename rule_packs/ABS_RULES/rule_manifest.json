@@ -1,0 +1,81 @@
+{
+  "rule_pack_id": "ABS_RULES",
+  "rule_pack_version": "1.2.2",
+  "coverage_id": "C15",
+  "display_name": "ABS/结构化产品规则包（C15）",
+  "rule_pack_status": "RULE_COMPLETE",
+  "applicable_product_types": [
+    "ABS",
+    "ASSET_BACKED_SECURITY",
+    "STRUCTURED_PRODUCT",
+    "NPL_ABS",
+    "ABN"
+  ],
+  "applicable_node_types": [
+    "PRODUCT",
+    "ABS",
+    "TRANCHE"
+  ],
+  "excluded_product_types": [],
+  "dependencies": [
+    "UNIFIED_ASSET_MODEL",
+    "CORE_VERIFIER"
+  ],
+  "mandatory_sections": [
+    "身份与法律形式",
+    "分类证据",
+    "官方来源",
+    "必检文件",
+    "资产提取",
+    "载体与嵌套识别",
+    "递归穿透",
+    "金额币种估值日份额",
+    "发行人/债务人/担保人",
+    "风险属性与资产类型分离",
+    "缺失与无法穿透",
+    "证据引用与标准输出"
+  ],
+  "retrieval_strategy": {
+    "official_sources": [
+      "中国债券信息网（银行间 ABS/ABN 发行与评级文件）",
+      "上海/深圳证券交易所（交易所 ABS 计划说明书、收益分配报告）",
+      "中国货币网、上海清算所",
+      "评级机构官网（中债资信、大公、标普信评等）"
+    ],
+    "expected_documents": [
+      "计划说明书/信托合同、发行说明书",
+      "信用评级报告（含资产池特征、分层、压力测试）",
+      "发行结果公告、成立公告",
+      "受托机构报告（月度/季度，含资产池表现、违约率、回收）",
+      "收益分配报告"
+    ],
+    "must_prepare_plan_before_search": true
+  },
+  "extraction_strategy": "分层表逐档提取：档级、发行金额、占比、利率类型、还本方式、预期到期日、评级、信用增级。 资产池特征提取：资产笔数、借款人数、未偿本金余额、加权平均利率/期限、集中度、逾期/不良分布。 不良 ABS 要区分“未偿本息费余额”与“未偿本金余额”，两者差额是应收利息与费用。 超额抵押、现金储备账户、差额补足是增信，不是资产。",
+  "lookthrough_strategy": "穿透路径：证券档级 → SPV → 资产池 → 原始债务人（借款人）。 借款人分散（数千户）时，终点是“资产池统计特征”，不逐户穿透；这不算失败，是结构决定。 集中度高（单一债务人占比大）时，应识别该债务人主体。 底层若为另一 ABS/信托贷款，继续向下。",
+  "validation_rules": [
+    "V01",
+    "V02",
+    "V10",
+    "V17",
+    "V18",
+    "V20",
+    "V21",
+    "V24",
+    "V25"
+  ],
+  "supported_data_types": [
+    "amount_detail",
+    "view_type",
+    "share_status",
+    "category_asset",
+    "evidence"
+  ],
+  "known_limitations": [
+    "资产池逐笔明细不公开，债务人穿透止于统计层",
+    "证券端占比与资产端占比易混",
+    "存续期资产池表现需受托报告，常不可得"
+  ],
+  "compatibility_version": "1.2.2",
+  "implementation_notes": "AI-executed rules; 12 mandatory sections; no classifier dependency"
+}

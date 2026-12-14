@@ -1,0 +1,77 @@
+{
+  "rule_pack_id": "ISSUER_ANALYSIS_RULES",
+  "rule_pack_version": "1.2.2",
+  "coverage_id": "C16",
+  "display_name": "发行人/债务人主体分析规则包（配套 C16 等）",
+  "rule_pack_status": "RULE_COMPLETE",
+  "applicable_product_types": [
+    "ISSUER",
+    "OBLIGOR",
+    "GUARANTOR"
+  ],
+  "applicable_node_types": [
+    "ENTITY"
+  ],
+  "excluded_product_types": [],
+  "dependencies": [
+    "UNIFIED_ASSET_MODEL",
+    "CORE_VERIFIER"
+  ],
+  "mandatory_sections": [
+    "身份与法律形式",
+    "分类证据",
+    "官方来源",
+    "必检文件",
+    "资产提取",
+    "载体与嵌套识别",
+    "递归穿透",
+    "金额币种估值日份额",
+    "发行人/债务人/担保人",
+    "风险属性与资产类型分离",
+    "缺失与无法穿透",
+    "证据引用与标准输出"
+  ],
+  "retrieval_strategy": {
+    "official_sources": [
+      "国家企业信用信息公示系统（工商）",
+      "国资委/政府官网（出资与任命）",
+      "评级报告（主体概况、股东背景）",
+      "发行人官网（业务与项目）",
+      "债券募集说明书（用途与偿债安排）"
+    ],
+    "expected_documents": [
+      "募集说明书/合同当事人条款",
+      "评级报告（主体与债项）",
+      "审计报告（若公开）",
+      "政府批复/国资文件（城投属性）"
+    ],
+    "must_prepare_plan_before_search": true
+  },
+  "extraction_strategy": "建 `entities[]`：`entity_id`、全称、简称、统一社会信用代码、注册地、股东、实控人、主业、主体类型。 主体类型枚举：城投/地产/产业/金融/政府/事业单位/其他；不确定写 `UNCLASSIFIED`。 担保关系单独建边 `GUARANTEES`，不得写成 `ISSUED_BY`。",
+  "lookthrough_strategy": "发行人→股东→实控人最多向上两层，除非为判断城投属性必需。 债务人→担保人→再担保方逐层登记，形成增信链。 不得把“关联方”自动当担保人。",
+  "validation_rules": [
+    "V01",
+    "V02",
+    "V10",
+    "V17",
+    "V18",
+    "V20",
+    "V21",
+    "V24",
+    "V25"
+  ],
+  "supported_data_types": [
+    "amount_detail",
+    "view_type",
+    "share_status",
+    "category_asset",
+    "evidence"
+  ],
+  "known_limitations": [
+    "部分主体工商与国资信息不公开",
+    "城投属性无统一法定定义，需多证据",
+    "同名主体易误合并"
+  ],
+  "compatibility_version": "1.2.2",
+  "implementation_notes": "AI-executed rules; 12 mandatory sections; no classifier dependency"
+}

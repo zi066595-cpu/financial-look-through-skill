@@ -1,0 +1,77 @@
+{
+  "audit": "flt-package-integrity",
+  "generated_at": "2026-12-12T19:22:28+08:00",
+  "version": "1.1.0",
+  "total": 7,
+  "passed": 7,
+  "ok": true,
+  "checks": [
+    {
+      "check": "required_files",
+      "ok": true,
+      "detail": "全部存在"
+    },
+    {
+      "check": "json_parse",
+      "ok": true,
+      "detail": "共 33 个 JSON；失败 0"
+    },
+    {
+      "check": "schema_ids",
+      "ok": true,
+      "detail": "唯一 $id 9 个；异常 无"
+    },
+    {
+      "check": "adapters",
+      "ok": true,
+      "detail": "7 个适配器；异常 无"
+    },
+    {
+      "check": "fixtures",
+      "ok": true,
+      "detail": "案例 5 个；异常 无"
+    },
+    {
+      "check": "no_local_absolute_paths",
+      "ok": true,
+      "detail": "命中：无"
+    },
+    {
+      "check": "version",
+      "ok": true,
+      "detail": "VERSION=1.1.0"
+    }
+  ],
+  "json_files": 33,
+  "fixtures": 5,
+  "adapters": [
+    [
+      "openai",
+      "A"
+    ],
+    [
+      "gemini",
+      "A"
+    ],
+    [
+      "claude",
+      "A"
+    ],
+    [
+      "glm",
+      "B"
+    ],
+    [
+      "kimi",
+      "B"
+    ],
+    [
+      "deepseek-harness",
+      "A"
+    ],
+    [
+      "generic",
+      "C"
+    ]
+  ]
+}

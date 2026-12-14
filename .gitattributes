@@ -1,0 +1,2 @@
+# 仓库内一律使用 LF，保证 SHA256SUMS.txt 的文件级哈希在任意平台可复算
+* text=auto eol=lf

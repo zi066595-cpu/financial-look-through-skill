@@ -1,0 +1,8 @@
+FLT FIXTURE EVIDENCE (SYNTHETIC, NOT REAL DATA)
+evidence_id: EV-0002
+source_name: 循环嵌套测试产品2026Q3季报（虚构）
+source_type: ISSUER_DISCLOSURE
+report_date: 2026-09-30
+page_number: 4
+---
+持仓：稳盈2号集合资金信托计划 2.00 亿元，占 40%；某市城投建设债券C（102620001）2.00 亿元，占 40%；银行存款 1.00 亿元，占 20%。产品净资产 5.00 亿元。

@@ -1,0 +1,695 @@
+{
+  "registry_version": "1.2.2-B1",
+  "description": "产品类型三级注册表（词表，不是分类器）。分类结论由 AI 依据官方身份资料作出；本表只提供合法取值、L1/L2 归属与默认规则包映射。任何脚本对 registry 的读取只用于校验 AI 写出的类型是否在词表内，不得用于产出分类结论。",
+  "levels": {
+    "L1": [
+      "BANK_WEALTH_MANAGEMENT",
+      "PUBLIC_MUTUAL_FUND",
+      "TRUST_PRODUCT",
+      "SECURITIES_ASSET_MANAGEMENT",
+      "INSURANCE_ASSET_MANAGEMENT",
+      "PRIVATE_FUND",
+      "REIT",
+      "BOND",
+      "STOCK",
+      "CASH_AND_DEPOSIT",
+      "STRUCTURED_PRODUCT",
+      "OTHER_FINANCIAL_PRODUCT",
+      "ASSET_SECURITIZATION"
+    ],
+    "L2": [
+      "FIXED_INCOME_WEALTH",
+      "EQUITY_WEALTH",
+      "HYBRID_WEALTH",
+      "CASH_MANAGEMENT_WEALTH",
+      "CLOSED_END_WEALTH",
+      "OPEN_END_WEALTH",
+      "MINIMUM_HOLDING_WEALTH",
+      "EQUITY_FUND",
+      "HYBRID_FUND",
+      "BOND_FUND",
+      "MONEY_MARKET_FUND",
+      "INDEX_FUND",
+      "ETF",
+      "ETF_FEEDER_FUND",
+      "FOF",
+      "QDII_FUND",
+      "COMMODITY_FUND",
+      "OTHER_PUBLIC_FUND",
+      "REIT_FUND",
+      "ABS",
+      "ABN",
+      "OTHER_ASSET_SECURITIZATION"
+    ]
+  },
+  "product_types": [
+    {
+      "type_id": "BANK_WEALTH",
+      "l1": "BANK_WEALTH_MANAGEMENT",
+      "l2": "FIXED_INCOME_WEALTH",
+      "display_name": "银行理财（兼容简写）",
+      "rule_pack": "BANK_WEALTH_RULES",
+      "official_sources": [
+        "中国理财网",
+        "产品管理人官网"
+      ],
+      "disclosure_documents": [
+        "产品说明书",
+        "季度报告",
+        "半年报",
+        "年报",
+        "净值公告"
+      ],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "type_id": "FIXED_INCOME_WEALTH",
+      "l1": "BANK_WEALTH_MANAGEMENT",
+      "l2": "FIXED_INCOME_WEALTH",
+      "display_name": "固定收益类银行理财",
+      "rule_pack": "BANK_WEALTH_RULES",
+      "official_sources": [
+        "中国理财网",
+        "产品管理人官网"
+      ],
+      "disclosure_documents": [
+        "产品说明书",
+        "季度报告",
+        "前十大持仓"
+      ],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "type_id": "EQUITY_WEALTH",
+      "l1": "BANK_WEALTH_MANAGEMENT",
+      "l2": "EQUITY_WEALTH",
+      "display_name": "权益类银行理财",
+      "rule_pack": "BANK_WEALTH_RULES",
+      "official_sources": [
+        "中国理财网",
+        "产品管理人官网"
+      ],
+      "disclosure_documents": [
+        "产品说明书",
+        "季度报告",
+        "前十大持仓"
+      ],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "type_id": "HYBRID_WEALTH",
+      "l1": "BANK_WEALTH_MANAGEMENT",
+      "l2": "HYBRID_WEALTH",
+      "display_name": "混合类银行理财",
+      "rule_pack": "BANK_WEALTH_RULES",
+      "official_sources": [
+        "中国理财网",
+        "产品管理人官网"
+      ],
+      "disclosure_documents": [
+        "产品说明书",
+        "季度报告",
+        "前十大持仓"
+      ],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "type_id": "CASH_MANAGEMENT_WEALTH",
+      "l1": "BANK_WEALTH_MANAGEMENT",
+      "l2": "CASH_MANAGEMENT_WEALTH",
+      "display_name": "现金管理类理财",
+      "rule_pack": "BANK_WEALTH_RULES",
+      "official_sources": [
+        "中国理财网",
+        "产品管理人官网"
+      ],
+      "disclosure_documents": [
+        "产品说明书",
+        "季度报告",
+        "现金管理产品特别披露"
+      ],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "type_id": "CLOSED_END_WEALTH",
+      "l1": "BANK_WEALTH_MANAGEMENT",
+      "l2": "CLOSED_END_WEALTH",
+      "display_name": "封闭式理财",
+      "rule_pack": "BANK_WEALTH_RULES",
+      "official_sources": [
+        "中国理财网",
+        "产品管理人官网"
+      ],
+      "disclosure_documents": [
+        "产品说明书",
+        "季度报告",
+        "到期公告"
+      ],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "type_id": "OPEN_END_WEALTH",
+      "l1": "BANK_WEALTH_MANAGEMENT",
+      "l2": "OPEN_END_WEALTH",
+      "display_name": "开放式理财",
+      "rule_pack": "BANK_WEALTH_RULES",
+      "official_sources": [
+        "中国理财网",
+        "产品管理人官网"
+      ],
+      "disclosure_documents": [
+        "产品说明书",
+        "季度报告",
+        "净值公告"
+      ],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "type_id": "MINIMUM_HOLDING_WEALTH",
+      "l1": "BANK_WEALTH_MANAGEMENT",
+      "l2": "MINIMUM_HOLDING_WEALTH",
+      "display_name": "最短持有期理财",
+      "rule_pack": "BANK_WEALTH_RULES",
+      "official_sources": [
+        "中国理财网",
+        "产品管理人官网"
+      ],
+      "disclosure_documents": [
+        "产品说明书",
+        "季度报告",
+        "净值公告"
+      ],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "type_id": "PUBLIC_FUND",
+      "l1": "PUBLIC_MUTUAL_FUND",
+      "l2": "OTHER_PUBLIC_FUND",
+      "display_name": "公募基金（兼容简写）",
+      "rule_pack": "PUBLIC_FUND_RULES",
+      "official_sources": [
+        "中国证监会基金信息披露网站",
+        "基金管理人官网",
+        "基金销售机构公告"
+      ],
+      "disclosure_documents": [
+        "基金合同",
+        "招募说明书",
+        "季报",
+        "半年报",
+        "年报"
+      ],
+      "status": "PARTIAL"
+    },
+    {
+      "type_id": "EQUITY_FUND",
+      "l1": "PUBLIC_MUTUAL_FUND",
+      "l2": "EQUITY_FUND",
+      "display_name": "股票型基金",
+      "rule_pack": "PUBLIC_FUND_RULES",
+      "official_sources": [
+        "中国证监会基金信息披露网站",
+        "基金管理人官网"
+      ],
+      "disclosure_documents": [
+        "基金合同",
+        "招募说明书",
+        "季报",
+        "半年报",
+        "年报"
+      ],
+      "status": "PARTIAL"
+    },
+    {
+      "type_id": "HYBRID_FUND",
+      "l1": "PUBLIC_MUTUAL_FUND",
+      "l2": "HYBRID_FUND",
+      "display_name": "混合型基金",
+      "rule_pack": "PUBLIC_FUND_RULES",
+      "official_sources": [
+        "中国证监会基金信息披露网站",
+        "基金管理人官网"
+      ],
+      "disclosure_documents": [
+        "基金合同",
+        "招募说明书",
+        "季报",
+        "半年报",
+        "年报"
+      ],
+      "status": "PARTIAL"
+    },
+    {
+      "type_id": "BOND_FUND",
+      "l1": "PUBLIC_MUTUAL_FUND",
+      "l2": "BOND_FUND",
+      "display_name": "债券型基金",
+      "rule_pack": "BOND_FUND_RULES",
+      "official_sources": [
+        "中国证监会基金信息披露网站",
+        "基金管理人官网"
+      ],
+      "disclosure_documents": [
+        "基金合同",
+        "招募说明书",
+        "季报",
+        "半年报",
+        "年报"
+      ],
+      "status": "PARTIAL"
+    },
+    {
+      "type_id": "MONEY_MARKET_FUND",
+      "l1": "PUBLIC_MUTUAL_FUND",
+      "l2": "MONEY_MARKET_FUND",
+      "display_name": "货币市场基金",
+      "rule_pack": "MONEY_MARKET_FUND_RULES",
+      "official_sources": [
+        "中国证监会基金信息披露网站",
+        "基金管理人官网"
+      ],
+      "disclosure_documents": [
+        "基金合同",
+        "招募说明书",
+        "季报",
+        "半年报",
+        "年报",
+        "万分收益/净值公告"
+      ],
+      "status": "PARTIAL"
+    },
+    {
+      "type_id": "INDEX_FUND",
+      "l1": "PUBLIC_MUTUAL_FUND",
+      "l2": "INDEX_FUND",
+      "display_name": "普通指数基金",
+      "rule_pack": "PUBLIC_FUND_RULES",
+      "official_sources": [
+        "中国证监会基金信息披露网站",
+        "基金管理人官网",
+        "指数编制机构"
+      ],
+      "disclosure_documents": [
+        "基金合同",
+        "招募说明书",
+        "季报",
+        "半年报",
+        "年报"
+      ],
+      "status": "PARTIAL"
+    },
+    {
+      "type_id": "ETF",
+      "l1": "PUBLIC_MUTUAL_FUND",
+      "l2": "ETF",
+      "display_name": "交易型开放式指数基金",
+      "rule_pack": "ETF_RULES",
+      "official_sources": [
+        "中国证监会基金信息披露网站",
+        "基金管理人官网",
+        "交易所基金公告",
+        "指数编制机构"
+      ],
+      "disclosure_documents": [
+        "基金合同",
+        "招募说明书",
+        "季报",
+        "半年报",
+        "年报",
+        "申购赎回清单 PCF",
+        "成份股名单"
+      ],
+      "status": "PARTIAL"
+    },
+    {
+      "type_id": "ETF_FEEDER_FUND",
+      "l1": "PUBLIC_MUTUAL_FUND",
+      "l2": "ETF_FEEDER_FUND",
+      "display_name": "ETF 联接基金",
+      "rule_pack": "ETF_FEEDER_RULES",
+      "official_sources": [
+        "中国证监会基金信息披露网站",
+        "基金管理人官网"
+      ],
+      "disclosure_documents": [
+        "基金合同",
+        "招募说明书",
+        "季报",
+        "半年报",
+        "年报",
+        "目标 ETF 公告"
+      ],
+      "status": "PARTIAL"
+    },
+    {
+      "type_id": "FOF",
+      "l1": "PUBLIC_MUTUAL_FUND",
+      "l2": "FOF",
+      "display_name": "基金中基金",
+      "rule_pack": "FOF_RULES",
+      "official_sources": [
+        "中国证监会基金信息披露网站",
+        "基金管理人官网"
+      ],
+      "disclosure_documents": [
+        "基金合同",
+        "招募说明书",
+        "季报",
+        "半年报",
+        "年报",
+        "所投基金定期报告"
+      ],
+      "status": "PARTIAL"
+    },
+    {
+      "type_id": "QDII_FUND",
+      "l1": "PUBLIC_MUTUAL_FUND",
+      "l2": "QDII_FUND",
+      "display_name": "QDII 基金",
+      "rule_pack": "QDII_RULES",
+      "official_sources": [
+        "中国证监会基金信息披露网站",
+        "基金管理人官网",
+        "境外托管机构"
+      ],
+      "disclosure_documents": [
+        "基金合同",
+        "招募说明书",
+        "季报",
+        "半年报",
+        "年报"
+      ],
+      "status": "PARTIAL"
+    },
+    {
+      "type_id": "COMMODITY_FUND",
+      "l1": "PUBLIC_MUTUAL_FUND",
+      "l2": "COMMODITY_FUND",
+      "display_name": "商品基金",
+      "rule_pack": "PUBLIC_FUND_RULES",
+      "official_sources": [
+        "中国证监会基金信息披露网站",
+        "基金管理人官网"
+      ],
+      "disclosure_documents": [
+        "基金合同",
+        "招募说明书",
+        "季报",
+        "半年报",
+        "年报"
+      ],
+      "status": "PARTIAL"
+    },
+    {
+      "type_id": "TRUST_PRODUCT",
+      "l1": "TRUST_PRODUCT",
+      "l2": "TRUST_PRODUCT",
+      "display_name": "信托计划",
+      "rule_pack": "TRUST_RULES",
+      "official_sources": [
+        "信托公司官网",
+        "中国信登",
+        "委托人/管理人提供资料"
+      ],
+      "disclosure_documents": [
+        "信托合同",
+        "信托计划说明书",
+        "管理报告",
+        "清算报告"
+      ],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "type_id": "TRUST_PLAN",
+      "l1": "TRUST_PRODUCT",
+      "l2": "TRUST_PRODUCT",
+      "display_name": "信托计划（兼容简写）",
+      "rule_pack": "TRUST_RULES",
+      "official_sources": [
+        "信托公司官网",
+        "中国信登"
+      ],
+      "disclosure_documents": [
+        "信托合同",
+        "管理报告"
+      ],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "type_id": "REIT",
+      "l1": "REIT",
+      "l2": "REIT",
+      "display_name": "REITs",
+      "rule_pack": "REIT_RULES",
+      "official_sources": [
+        "交易所 REITs 公告",
+        "基金管理人官网",
+        "基金信息披露网站"
+      ],
+      "disclosure_documents": [
+        "招募说明书",
+        "基金合同",
+        "定期报告",
+        "资产运营报告",
+        "评估报告"
+      ],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "type_id": "REIT_FUND",
+      "l1": "PUBLIC_MUTUAL_FUND",
+      "l2": "REIT_FUND",
+      "display_name": "公募 REITs 基金",
+      "rule_pack": "REIT_RULES",
+      "official_sources": [
+        "交易所 REITs 公告",
+        "基金管理人官网"
+      ],
+      "disclosure_documents": [
+        "招募说明书",
+        "基金合同",
+        "定期报告",
+        "资产运营报告"
+      ],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "type_id": "SECURITIES_ASSET_MANAGEMENT",
+      "l1": "SECURITIES_ASSET_MANAGEMENT",
+      "l2": "SECURITIES_ASSET_MANAGEMENT",
+      "display_name": "券商资管计划",
+      "rule_pack": "SECURITIES_AM_RULES",
+      "official_sources": [
+        "证券公司官网",
+        "基金业协会",
+        "交易所公告"
+      ],
+      "disclosure_documents": [
+        "资管合同",
+        "计划说明书",
+        "定期报告"
+      ],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "type_id": "INSURANCE_ASSET_MANAGEMENT",
+      "l1": "INSURANCE_ASSET_MANAGEMENT",
+      "l2": "INSURANCE_ASSET_MANAGEMENT",
+      "display_name": "保险资管产品",
+      "rule_pack": "INSURANCE_AM_RULES",
+      "official_sources": [
+        "保险资管公司官网",
+        "金融监管总局披露渠道"
+      ],
+      "disclosure_documents": [
+        "产品说明书",
+        "资管合同",
+        "定期报告"
+      ],
+      "status": "PARTIAL"
+    },
+    {
+      "type_id": "PRIVATE_FUND",
+      "l1": "PRIVATE_FUND",
+      "l2": "PRIVATE_FUND",
+      "display_name": "私募基金",
+      "rule_pack": "PRIVATE_FUND_RULES",
+      "official_sources": [
+        "基金业协会",
+        "管理人提供资料"
+      ],
+      "disclosure_documents": [
+        "基金合同",
+        "招募说明书",
+        "定期报告（如可得）"
+      ],
+      "status": "PARTIAL"
+    },
+    {
+      "type_id": "BOND",
+      "l1": "BOND",
+      "l2": "BOND",
+      "display_name": "债券",
+      "rule_pack": "BOND_MASTER_RULES",
+      "official_sources": [
+        "中国债券信息网",
+        "交易所债券公告",
+        "上海清算所"
+      ],
+      "disclosure_documents": [
+        "债券主档",
+        "上市公告",
+        "募集说明书"
+      ],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "type_id": "STOCK",
+      "l1": "STOCK",
+      "l2": "STOCK",
+      "display_name": "股票",
+      "rule_pack": "GENERIC_RULES",
+      "official_sources": [
+        "交易所公告",
+        "上市公司官网"
+      ],
+      "disclosure_documents": [
+        "定期报告",
+        "临时公告"
+      ],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "type_id": "OTHER_FINANCIAL_PRODUCT",
+      "l1": "OTHER_FINANCIAL_PRODUCT",
+      "l2": "OTHER_FINANCIAL_PRODUCT",
+      "display_name": "其他金融产品",
+      "rule_pack": "GENERIC_RULES",
+      "official_sources": [
+        "管理人官网",
+        "监管披露渠道"
+      ],
+      "disclosure_documents": [
+        "产品合同",
+        "定期报告"
+      ],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "type_id": "ASSET_SECURITIZATION",
+      "l1": "ASSET_SECURITIZATION",
+      "l2": "ASSET_SECURITIZATION",
+      "display_name": "资产证券化（一级大类，B+1 扩展）",
+      "rule_pack": "ABS_RULES",
+      "official_sources": [
+        "交易所/交易商协会披露",
+        "发行人/计划管理人官网"
+      ],
+      "disclosure_documents": [
+        "计划说明书",
+        "发行文件",
+        "受托/管理报告",
+        "评级报告"
+      ],
+      "status": "PARTIAL",
+      "compatibility_note": "B+1 SC-08；历史 STRUCTURED_PRODUCT 不被改写"
+    },
+    {
+      "type_id": "ABS",
+      "l1": "ASSET_SECURITIZATION",
+      "l2": "ABS",
+      "display_name": "交易所/银行间资产支持证券（ABS）",
+      "rule_pack": "ABS_RULES",
+      "official_sources": [
+        "交易所/交易商协会披露",
+        "发行人/计划管理人官网"
+      ],
+      "disclosure_documents": [
+        "计划说明书",
+        "发行文件",
+        "受托/管理报告",
+        "评级报告"
+      ],
+      "status": "PARTIAL",
+      "compatibility_note": "B+1 SC-08；与原 ABS/ABN 结构兼容"
+    },
+    {
+      "type_id": "ABN",
+      "l1": "ASSET_SECURITIZATION",
+      "l2": "ABN",
+      "display_name": "银行间资产支持票据（ABN）",
+      "rule_pack": "ABS_RULES",
+      "official_sources": [
+        "交易所/交易商协会披露",
+        "发行人/计划管理人官网"
+      ],
+      "disclosure_documents": [
+        "计划说明书",
+        "发行文件",
+        "受托/管理报告",
+        "评级报告"
+      ],
+      "status": "PARTIAL",
+      "compatibility_note": "B+1 SC-08；与交易所 ABS 分列，不合并"
+    },
+    {
+      "type_id": "OTHER_ASSET_SECURITIZATION",
+      "l1": "ASSET_SECURITIZATION",
+      "l2": "OTHER_ASSET_SECURITIZATION",
+      "display_name": "其他资产证券化结构",
+      "rule_pack": "ABS_RULES",
+      "official_sources": [
+        "交易所/交易商协会披露",
+        "发行人/计划管理人官网"
+      ],
+      "disclosure_documents": [
+        "计划说明书",
+        "发行文件",
+        "受托/管理报告",
+        "评级报告"
+      ],
+      "status": "PARTIAL",
+      "compatibility_note": "B+1 SC-08；未知结构保留待确认"
+    },
+    {
+      "type_id": "STRUCTURED_PRODUCT",
+      "l1": "STRUCTURED_PRODUCT",
+      "l2": "STRUCTURED_PRODUCT",
+      "display_name": "结构化产品（历史兼容）",
+      "rule_pack": "ABS_RULES",
+      "official_sources": [
+        "交易所/交易商协会披露",
+        "发行人/计划管理人官网"
+      ],
+      "disclosure_documents": [
+        "计划说明书",
+        "发行文件",
+        "受托/管理报告",
+        "评级报告"
+      ],
+      "status": "PARTIAL",
+      "compatibility_note": "历史值保留；新资产证券化优先用 ASSET_SECURITIZATION"
+    }
+  ],
+  "code_patterns": [
+    {
+      "pattern": "^Z[0-9A-Z]{6,}$",
+      "l1": "BANK_WEALTH_MANAGEMENT",
+      "confidence": "PROBABLE",
+      "note": "银行理财登记编码形态，仅作线索，仍需官方登记页确认。"
+    },
+    {
+      "pattern": "^[0-9]{6}$",
+      "l1": "PUBLIC_MUTUAL_FUND",
+      "confidence": "PROBABLE",
+      "note": "六位基金代码形态，不能区分 ETF/普通基金/联接/FOF。"
+    },
+    {
+      "pattern": "^[0-9]{6}$",
+      "l1": "PUBLIC_MUTUAL_FUND",
+      "l2": "ETF",
+      "confidence": "PROBABLE",
+      "note": "仅当正式文件明确为交易型开放式指数基金时才可确认 ETF。"
+    }
+  ]
+}

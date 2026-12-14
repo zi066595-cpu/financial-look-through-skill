@@ -1,0 +1,8 @@
+FLT FIXTURE EVIDENCE (SYNTHETIC, NOT REAL DATA)
+evidence_id: EV-0004
+source_name: 某置业债券募集说明书（虚构）
+source_type: BOND_PROSPECTUS
+report_date: None
+page_number: 14
+---
+某置业房地产债券B1（102610004）、B2（102610005）、B3（102610006）发行人均为某置业发展有限公司，主营房地产开发与销售。

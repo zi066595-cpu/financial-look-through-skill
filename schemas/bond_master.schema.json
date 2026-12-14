@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:flt:schema:bond_master:1.2",
+  "title": "FLT Bond Master",
+  "description": "官方债券主档只支持债券身份与发行人映射，不携带城投/地产/违约等风险属性。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "bond_master_id",
+    "bond_code",
+    "bond_short_name",
+    "bond_full_name",
+    "issuer_id",
+    "issuer_name",
+    "issuer_type",
+    "exchange",
+    "market",
+    "issue_date",
+    "maturity_date",
+    "bond_type",
+    "source_id",
+    "evidence_id",
+    "mapping_status",
+    "verification_date"
+  ],
+  "properties": {
+    "bond_master_id": {
+      "type": "string",
+      "pattern": "^BM-[0-9]{4}$"
+    },
+    "bond_code": {
+      "type": "string",
+      "minLength": 3
+    },
+    "bond_short_name": {
+      "type": "string"
+    },
+    "bond_full_name": {
+      "type": "string"
+    },
+    "issuer_id": {
+      "type": "string"
+    },
+    "issuer_name": {
+      "type": "string"
+    },
+    "issuer_type": {
+      "type": "string",
+      "enum": [
+        "LOCAL_GOVERNMENT",
+        "LOCAL_SOE",
+        "CENTRAL_SOE",
+        "FINANCIAL_INSTITUTION",
+        "REAL_ESTATE",
+        "INDUSTRIAL",
+        "OTHER"
+      ]
+    },
+    "exchange": {
+      "type": "string"
+    },
+    "market": {
+      "type": "string"
+    },
+    "issue_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "maturity_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "bond_type": {
+      "type": "string"
+    },
+    "source_id": {
+      "type": "string"
+    },
+    "evidence_id": {
+      "type": "string"
+    },
+    "mapping_status": {
+      "type": "string",
+      "enum": [
+        "UNIQUE_MAPPING",
+        "MULTIPLE_CANDIDATES",
+        "CODE_CONFLICT",
+        "NAME_CHANGED",
+        "ISSUER_RENAMED",
+        "HISTORICAL_ISSUER",
+        "UNAVAILABLE"
+      ]
+    },
+    "verification_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "mapping_method": {
+      "type": "string",
+      "enum": [
+        "OFFICIAL_CODE",
+        "OFFICIAL_LISTING",
+        "PROSPECTUS",
+        "FUZZY_NAME",
+        "OTHER"
+      ]
+    },
+    "issuer_former_names": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "issuer_change_evidence_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "used_as_confirmed": {
+      "type": "boolean"
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}

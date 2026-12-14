@@ -1,0 +1,180 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:flt:schema:relationship:1.2",
+  "title": "FLT Relationship",
+  "description": "节点之间的有向关系。投资关系用于向下穿透，发行/债务/担保关系用于主体归属，不得混用。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "relationship_id",
+    "relation_type",
+    "from_node",
+    "to_node",
+    "report_date",
+    "status",
+    "evidence_ids"
+  ],
+  "properties": {
+    "relationship_id": {
+      "type": "string",
+      "pattern": "^REL-[0-9]{4}$"
+    },
+    "relation_type": {
+      "type": "string",
+      "enum": [
+        "INVESTS_IN",
+        "HOLDS",
+        "ISSUED_BY",
+        "OWED_BY",
+        "MANAGED_BY",
+        "GUARANTEED_BY",
+        "CONTROLLED_BY",
+        "RELATED_TO",
+        "CUSTODIED_BY",
+        "TRACKS_INDEX",
+        "CONTAINS_ASSET",
+        "FEEDS_INTO",
+        "UNDERLYING_OF",
+        "RELATED_PARTY_OF"
+      ]
+    },
+    "from_node": {
+      "type": "string",
+      "pattern": "^(PRD|AST|ENT)-[0-9]{4}$"
+    },
+    "to_node": {
+      "type": "string",
+      "pattern": "^(PRD|AST|ENT)-[0-9]{4}$"
+    },
+    "from_node_type": {
+      "type": "string",
+      "enum": [
+        "PRODUCT",
+        "TRUST",
+        "FUND",
+        "AMC",
+        "BOND",
+        "ISSUER",
+        "DEBTOR",
+        "ENTITY",
+        "DEPOSIT",
+        "CASH",
+        "OTHER",
+        "UNKNOWN",
+        "RESIDUAL_AGGREGATE",
+        "UNKNOWN_ISSUER_AGGREGATE"
+      ]
+    },
+    "to_node_type": {
+      "type": "string",
+      "enum": [
+        "PRODUCT",
+        "TRUST",
+        "FUND",
+        "AMC",
+        "BOND",
+        "ISSUER",
+        "DEBTOR",
+        "ENTITY",
+        "DEPOSIT",
+        "CASH",
+        "OTHER",
+        "UNKNOWN",
+        "RESIDUAL_AGGREGATE",
+        "UNKNOWN_ISSUER_AGGREGATE"
+      ]
+    },
+    "amount": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "amount_unit": {
+      "type": "string",
+      "enum": [
+        "YUAN",
+        "WAN_YUAN",
+        "YI_YUAN"
+      ]
+    },
+    "ratio": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "ratio_basis": {
+      "type": "string",
+      "enum": [
+        "NET_ASSETS",
+        "TOTAL_ASSETS",
+        "PORTFOLIO_DISCLOSED",
+        "UNKNOWN"
+      ]
+    },
+    "report_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "NOT_STARTED",
+        "IDENTIFIED",
+        "PARTIAL",
+        "FULL",
+        "UNDISCLOSED",
+        "UNAVAILABLE",
+        "AMBIGUOUS",
+        "CONFLICTED",
+        "STALE",
+        "NOT_APPLICABLE"
+      ]
+    },
+    "status_scope": {
+      "type": "string"
+    },
+    "evidence_ids": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "pattern": "^EV-[0-9]{4}$"
+      }
+    },
+    "notes": {
+      "type": "string"
+    },
+    "x_extensions": {
+      "type": "object"
+    },
+    "ownership_share": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "share_status": {
+      "type": "string",
+      "enum": [
+        "VERIFIED_SHARE",
+        "SOLE_INVESTOR_PRESUMPTION",
+        "SINGLE_ASSET_CONDUIT_PRESUMPTION",
+        "SHARE_UNAVAILABLE",
+        "SHARE_CONFLICTED"
+      ]
+    },
+    "share_evidence_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

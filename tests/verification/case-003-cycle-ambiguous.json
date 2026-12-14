@@ -1,0 +1,555 @@
+{
+  "dossier_id": "FLT-2026-0003",
+  "skill_version": "1.1.0",
+  "as_of_date": "2026-12-12",
+  "summary": {
+    "total": 16,
+    "pass": 11,
+    "fail": 4,
+    "partial": 0,
+    "not_verifiable": 1,
+    "conflict": 0,
+    "gate": "FAILED",
+    "rounds": [
+      {
+        "round_no": 2,
+        "executor": "deterministic-validator",
+        "status": "FAILED",
+        "new_failures": 4,
+        "resolved": 0,
+        "notes": "脚本独立验证轮（R2）；R1 生成自检与 R3 复核由人工/模型轮次填写"
+      }
+    ],
+    "converged": false
+  },
+  "coverage": {
+    "denominator_basis": "DISCLOSED_PORTFOLIO",
+    "disclosure_scope": "FULL_PORTFOLIO",
+    "coverage_label": "FULL_PORTFOLIO",
+    "total_accountable": 500000000.0,
+    "penetrated_amount": 100000000.0,
+    "unpenetrable_amount": 400000000.0,
+    "undisclosed_amount": 0.0,
+    "identified_amount": 500000000.0,
+    "identified_ratio": 1.0,
+    "penetrated_ratio": 0.2,
+    "unpenetrable_ratio": 0.8,
+    "undisclosed_ratio": 0.0,
+    "residual_undisclosed": 0.0,
+    "unassigned_amount": 200000000.0,
+    "unknown_paths": 0,
+    "calculation_notes": "由 calculate/coverage 复算；无终点路径（循环、载体断链）的未归属差额保守计入无法穿透；前十大类披露的残差计入未披露。",
+    "calculated_at": "2026-12-12"
+  },
+  "verifications": [
+    {
+      "verification_id": "VR-0001",
+      "check_code": "V01",
+      "target_type": "PRODUCT",
+      "target_id": "PRD-0001",
+      "result": "PASS",
+      "method": "登记编码/管理人/成立日交叉核对，名称相似度分列",
+      "evidence_read": [
+        "EV-0001"
+      ],
+      "claimed_value": null,
+      "recomputed_value": null,
+      "findings": [],
+      "performed_by": {
+        "platform": "local-script",
+        "model": "deterministic-validator",
+        "run_id": "RUN-0001",
+        "independent": true
+      },
+      "performed_at": "2026-12-12T00:00:00+08:00",
+      "notes": ""
+    },
+    {
+      "verification_id": "VR-0002",
+      "check_code": "V02",
+      "target_type": "PRODUCT",
+      "target_id": "PRD-0001",
+      "result": "PASS",
+      "method": "报告期、发布日、访问日三链核对；以 as_of_date 计算时效",
+      "evidence_read": [
+        "EV-0001",
+        "EV-0002",
+        "EV-0003",
+        "EV-0004",
+        "EV-0005",
+        "EV-0006"
+      ],
+      "claimed_value": null,
+      "recomputed_value": null,
+      "findings": [],
+      "performed_by": {
+        "platform": "local-script",
+        "model": "deterministic-validator",
+        "run_id": "RUN-0001",
+        "independent": true
+      },
+      "performed_at": "2026-12-12T00:00:00+08:00",
+      "notes": ""
+    },
+    {
+      "verification_id": "VR-0003",
+      "check_code": "V03",
+      "target_type": "DOSSIER",
+      "target_id": "FLT-2026-0003",
+      "result": "PASS",
+      "method": "资产原始名称在证据原文中归一化子串定位",
+      "evidence_read": [
+        "EV-0002"
+      ],
+      "claimed_value": null,
+      "recomputed_value": null,
+      "findings": [],
+      "performed_by": {
+        "platform": "local-script",
+        "model": "deterministic-validator",
+        "run_id": "RUN-0001",
+        "independent": true
+      },
+      "performed_at": "2026-12-12T00:00:00+08:00",
+      "notes": ""
+    },
+    {
+      "verification_id": "VR-0004",
+      "check_code": "V04",
+      "target_type": "DOSSIER",
+      "target_id": "FLT-2026-0003",
+      "result": "PASS",
+      "method": "金额单位换算、外币折算、逐项与合计复算",
+      "evidence_read": [
+        "EV-0001",
+        "EV-0002",
+        "EV-0003",
+        "EV-0004",
+        "EV-0005",
+        "EV-0006"
+      ],
+      "claimed_value": null,
+      "recomputed_value": null,
+      "findings": [],
+      "performed_by": {
+        "platform": "local-script",
+        "model": "deterministic-validator",
+        "run_id": "RUN-0001",
+        "independent": true
+      },
+      "performed_at": "2026-12-12T00:00:00+08:00",
+      "notes": ""
+    },
+    {
+      "verification_id": "VR-0005",
+      "check_code": "V05",
+      "target_type": "DOSSIER",
+      "target_id": "FLT-2026-0003",
+      "result": "PASS",
+      "method": "披露比例与 金额/分母 独立重算，误差 ≤0.5pp",
+      "evidence_read": [
+        "EV-0001",
+        "EV-0002",
+        "EV-0003",
+        "EV-0004",
+        "EV-0005",
+        "EV-0006"
+      ],
+      "claimed_value": null,
+      "recomputed_value": null,
+      "findings": [],
+      "performed_by": {
+        "platform": "local-script",
+        "model": "deterministic-validator",
+        "run_id": "RUN-0001",
+        "independent": true
+      },
+      "performed_at": "2026-12-12T00:00:00+08:00",
+      "notes": ""
+    },
+    {
+      "verification_id": "VR-0006",
+      "check_code": "V06",
+      "target_type": "DOSSIER",
+      "target_id": "FLT-2026-0003",
+      "result": "PASS",
+      "method": "债券代码格式、ISIN 校验位、OCR 易错字符、原文核对",
+      "evidence_read": [],
+      "claimed_value": null,
+      "recomputed_value": null,
+      "findings": [],
+      "performed_by": {
+        "platform": "local-script",
+        "model": "deterministic-validator",
+        "run_id": "RUN-0001",
+        "independent": true
+      },
+      "performed_at": "2026-12-12T00:00:00+08:00",
+      "notes": ""
+    },
+    {
+      "verification_id": "VR-0007",
+      "check_code": "V07",
+      "target_type": "DOSSIER",
+      "target_id": "FLT-2026-0003",
+      "result": "FAIL",
+      "method": "发行人/担保人分离核对，关系与主体名称一致",
+      "evidence_read": [
+        "EV-0006"
+      ],
+      "claimed_value": null,
+      "recomputed_value": null,
+      "findings": [
+        {
+          "code": "F010",
+          "severity": "ERROR",
+          "message": "发行人存在多个候选（AMBIGUOUS）：某市城市建设投资集团有限公司",
+          "target_type": "ENTITY",
+          "target_id": "ENT-0001",
+          "location": "status",
+          "check": "V07"
+        }
+      ],
+      "performed_by": {
+        "platform": "local-script",
+        "model": "deterministic-validator",
+        "run_id": "RUN-0001",
+        "independent": true
+      },
+      "performed_at": "2026-12-12T00:00:00+08:00",
+      "notes": ""
+    },
+    {
+      "verification_id": "VR-0008",
+      "check_code": "V08",
+      "target_type": "RISK",
+      "target_id": "risks",
+      "result": "FAIL",
+      "method": "城投四维证据计数（D1–D4），每维 ≥E2",
+      "evidence_read": [
+        "EV-0005"
+      ],
+      "claimed_value": null,
+      "recomputed_value": null,
+      "findings": [
+        {
+          "code": "F018",
+          "severity": "ERROR",
+          "message": "城投认定证据不足：满足维度 0 个，含核心维度=False",
+          "target_type": "RISK",
+          "target_id": "RSK-0001",
+          "location": "classification_dimensions",
+          "check": "V08"
+        }
+      ],
+      "performed_by": {
+        "platform": "local-script",
+        "model": "deterministic-validator",
+        "run_id": "RUN-0001",
+        "independent": true
+      },
+      "performed_at": "2026-12-12T00:00:00+08:00",
+      "notes": ""
+    },
+    {
+      "verification_id": "VR-0009",
+      "check_code": "V09",
+      "target_type": "RISK",
+      "target_id": "risks",
+      "result": "PASS",
+      "method": "房地产主营构成/行业分类证据核对",
+      "evidence_read": [],
+      "claimed_value": null,
+      "recomputed_value": null,
+      "findings": [],
+      "performed_by": {
+        "platform": "local-script",
+        "model": "deterministic-validator",
+        "run_id": "RUN-0001",
+        "independent": true
+      },
+      "performed_at": "2026-12-12T00:00:00+08:00",
+      "notes": ""
+    },
+    {
+      "verification_id": "VR-0010",
+      "check_code": "V10",
+      "target_type": "DOSSIER",
+      "target_id": "FLT-2026-0003",
+      "result": "FAIL",
+      "method": "节点—关系闭合、载体状态、环检测、深度上限",
+      "evidence_read": [
+        "EV-0003",
+        "EV-0004"
+      ],
+      "claimed_value": null,
+      "recomputed_value": null,
+      "findings": [
+        {
+          "code": "F006",
+          "severity": "ERROR",
+          "message": "检测到循环引用：PRD-0001 → AST-0001 → AST-0002 → AST-0001",
+          "target_type": "DOSSIER",
+          "target_id": "FLT-2026-0003",
+          "location": "relationships",
+          "check": "V10"
+        }
+      ],
+      "performed_by": {
+        "platform": "local-script",
+        "model": "deterministic-validator",
+        "run_id": "RUN-0001",
+        "independent": true
+      },
+      "performed_at": "2026-12-12T00:00:00+08:00",
+      "notes": ""
+    },
+    {
+      "verification_id": "VR-0011",
+      "check_code": "V11",
+      "target_type": "DOSSIER",
+      "target_id": "FLT-2026-0003",
+      "result": "PASS",
+      "method": "canonical_key 跨层/同层重复检测与多路径核算",
+      "evidence_read": [
+        "EV-0001",
+        "EV-0002",
+        "EV-0003",
+        "EV-0004",
+        "EV-0005",
+        "EV-0006"
+      ],
+      "claimed_value": null,
+      "recomputed_value": null,
+      "findings": [],
+      "performed_by": {
+        "platform": "local-script",
+        "model": "deterministic-validator",
+        "run_id": "RUN-0001",
+        "independent": true
+      },
+      "performed_at": "2026-12-12T00:00:00+08:00",
+      "notes": ""
+    },
+    {
+      "verification_id": "VR-0012",
+      "check_code": "V12",
+      "target_type": "DOSSIER",
+      "target_id": "FLT-2026-0003",
+      "result": "FAIL",
+      "method": "证据引用、充分性矩阵、页码与归档齐全性",
+      "evidence_read": [
+        "EV-0001",
+        "EV-0002",
+        "EV-0003",
+        "EV-0004",
+        "EV-0005",
+        "EV-0006"
+      ],
+      "claimed_value": null,
+      "recomputed_value": null,
+      "findings": [
+        {
+          "code": "F015",
+          "severity": "ERROR",
+          "message": "证据等级 E4 不足以支撑 CHENGTOU_CLASSIFICATION",
+          "target_type": "EVIDENCE",
+          "target_id": "EV-0005",
+          "location": "evidence_level",
+          "check": "V12"
+        },
+        {
+          "code": "F015",
+          "severity": "ERROR",
+          "message": "E4 证据不得单独支撑 CHENGTOU_CLASSIFICATION",
+          "target_type": "EVIDENCE",
+          "target_id": "EV-0005",
+          "location": "evidence_level",
+          "check": "V12"
+        },
+        {
+          "code": "F015",
+          "severity": "ERROR",
+          "message": "证据等级 E4 不足以支撑 ISSUER_IDENTITY",
+          "target_type": "EVIDENCE",
+          "target_id": "EV-0006",
+          "location": "evidence_level",
+          "check": "V12"
+        }
+      ],
+      "performed_by": {
+        "platform": "local-script",
+        "model": "deterministic-validator",
+        "run_id": "RUN-0001",
+        "independent": true
+      },
+      "performed_at": "2026-12-12T00:00:00+08:00",
+      "notes": ""
+    },
+    {
+      "verification_id": "VR-0013",
+      "check_code": "V13",
+      "target_type": "DOSSIER",
+      "target_id": "FLT-2026-0003",
+      "result": "PASS",
+      "method": "缺口登记完整性、分区恒等式",
+      "evidence_read": [
+        "EV-0001",
+        "EV-0002",
+        "EV-0003",
+        "EV-0004",
+        "EV-0005",
+        "EV-0006"
+      ],
+      "claimed_value": null,
+      "recomputed_value": null,
+      "findings": [],
+      "performed_by": {
+        "platform": "local-script",
+        "model": "deterministic-validator",
+        "run_id": "RUN-0001",
+        "independent": true
+      },
+      "performed_at": "2026-12-12T00:00:00+08:00",
+      "notes": ""
+    },
+    {
+      "verification_id": "VR-0014",
+      "check_code": "V14",
+      "target_type": "COVERAGE",
+      "target_id": "coverage",
+      "result": "PASS",
+      "method": "分母口径、比率复算、前十大分母禁令、跨期混算",
+      "evidence_read": [
+        "EV-0001",
+        "EV-0002",
+        "EV-0003",
+        "EV-0004",
+        "EV-0005",
+        "EV-0006"
+      ],
+      "claimed_value": null,
+      "recomputed_value": null,
+      "findings": [],
+      "performed_by": {
+        "platform": "local-script",
+        "model": "deterministic-validator",
+        "run_id": "RUN-0001",
+        "independent": true
+      },
+      "performed_at": "2026-12-12T00:00:00+08:00",
+      "notes": ""
+    },
+    {
+      "verification_id": "VR-0015",
+      "check_code": "V15",
+      "target_type": "DOSSIER",
+      "target_id": "FLT-2026-0003",
+      "result": "PASS",
+      "method": "归档 SHA-256 重算与清单完整性",
+      "evidence_read": [
+        "EV-0001",
+        "EV-0002",
+        "EV-0003",
+        "EV-0004",
+        "EV-0005",
+        "EV-0006"
+      ],
+      "claimed_value": null,
+      "recomputed_value": null,
+      "findings": [],
+      "performed_by": {
+        "platform": "local-script",
+        "model": "deterministic-validator",
+        "run_id": "RUN-0001",
+        "independent": true
+      },
+      "performed_at": "2026-12-12T00:00:00+08:00",
+      "notes": ""
+    },
+    {
+      "verification_id": "VR-0016",
+      "check_code": "V16",
+      "target_type": "DOSSIER",
+      "target_id": "FLT-2026-0003",
+      "result": "NOT_VERIFIABLE",
+      "method": "跨期快照对齐、单位/口径一致、变动复算",
+      "evidence_read": [
+        "EV-0001",
+        "EV-0002",
+        "EV-0003",
+        "EV-0004",
+        "EV-0005",
+        "EV-0006"
+      ],
+      "claimed_value": null,
+      "recomputed_value": null,
+      "findings": [],
+      "performed_by": {
+        "platform": "local-script",
+        "model": "deterministic-validator",
+        "run_id": "RUN-0001",
+        "independent": true
+      },
+      "performed_at": "2026-12-12T00:00:00+08:00",
+      "notes": ""
+    }
+  ],
+  "findings": [
+    {
+      "code": "F010",
+      "severity": "ERROR",
+      "message": "发行人存在多个候选（AMBIGUOUS）：某市城市建设投资集团有限公司",
+      "target_type": "ENTITY",
+      "target_id": "ENT-0001",
+      "location": "status",
+      "check": "V07"
+    },
+    {
+      "code": "F018",
+      "severity": "ERROR",
+      "message": "城投认定证据不足：满足维度 0 个，含核心维度=False",
+      "target_type": "RISK",
+      "target_id": "RSK-0001",
+      "location": "classification_dimensions",
+      "check": "V08"
+    },
+    {
+      "code": "F006",
+      "severity": "ERROR",
+      "message": "检测到循环引用：PRD-0001 → AST-0001 → AST-0002 → AST-0001",
+      "target_type": "DOSSIER",
+      "target_id": "FLT-2026-0003",
+      "location": "relationships",
+      "check": "V10"
+    },
+    {
+      "code": "F015",
+      "severity": "ERROR",
+      "message": "证据等级 E4 不足以支撑 CHENGTOU_CLASSIFICATION",
+      "target_type": "EVIDENCE",
+      "target_id": "EV-0005",
+      "location": "evidence_level",
+      "check": "V12"
+    },
+    {
+      "code": "F015",
+      "severity": "ERROR",
+      "message": "E4 证据不得单独支撑 CHENGTOU_CLASSIFICATION",
+      "target_type": "EVIDENCE",
+      "target_id": "EV-0005",
+      "location": "evidence_level",
+      "check": "V12"
+    },
+    {
+      "code": "F015",
+      "severity": "ERROR",
+      "message": "证据等级 E4 不足以支撑 ISSUER_IDENTITY",
+      "target_type": "EVIDENCE",
+      "target_id": "EV-0006",
+      "location": "evidence_level",
+      "check": "V12"
+    }
+  ],
+  "structure_findings": []
+}

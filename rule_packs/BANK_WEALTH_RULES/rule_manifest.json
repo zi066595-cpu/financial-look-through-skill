@@ -1,0 +1,83 @@
+{
+  "rule_pack_id": "BANK_WEALTH_RULES",
+  "rule_pack_version": "1.2.2",
+  "coverage_id": "C01",
+  "display_name": "银行理财产品规则包（C01）",
+  "rule_pack_status": "RULE_COMPLETE",
+  "applicable_product_types": [
+    "BANK_WEALTH",
+    "BANK_WEALTH_MANAGEMENT",
+    "FIXED_INCOME_WEALTH",
+    "EQUITY_WEALTH",
+    "HYBRID_WEALTH",
+    "CASH_MANAGEMENT_WEALTH",
+    "CLOSED_END_WEALTH",
+    "OPEN_END_WEALTH",
+    "MINIMUM_HOLDING_WEALTH"
+  ],
+  "applicable_node_types": [
+    "PRODUCT"
+  ],
+  "excluded_product_types": [],
+  "dependencies": [
+    "UNIFIED_ASSET_MODEL",
+    "CORE_VERIFIER"
+  ],
+  "mandatory_sections": [
+    "身份与法律形式",
+    "分类证据",
+    "官方来源",
+    "必检文件",
+    "资产提取",
+    "载体与嵌套识别",
+    "递归穿透",
+    "金额币种估值日份额",
+    "发行人/债务人/担保人",
+    "风险属性与资产类型分离",
+    "缺失与无法穿透",
+    "证据引用与标准输出"
+  ],
+  "retrieval_strategy": {
+    "official_sources": [
+      "中国理财网（登记编码与产品状态查询，权威主源）",
+      "产品管理人官网“产品信息披露/净值公告”栏目",
+      "代销机构（银行）官网理财产品信息页（只作镜像，需与主源一致）",
+      "中国货币网/上海清算所（当理财直接持有债券、需核债券主档时）"
+    ],
+    "expected_documents": [
+      "产品说明书 / 销售文件（含《产品基本类型》《投资范围》《投资比例》《估值方法》）",
+      "季度报告（§投资组合：资产配置比例表 + 前十项/全部投资资产明细）",
+      "半年度报告、年度报告（含关联交易、杠杆、非标明细）",
+      "净值公告与成立/到期公告（用于确认报告期与存续状态）",
+      "托管协议（份额与费用口径争议时）"
+    ],
+    "must_prepare_plan_before_search": true
+  },
+  "extraction_strategy": "先抄“报告期末资产配置”比例表（现金/债券/非标/基金/其他），再抄“前十项投资资产”逐笔表；两表口径不同，不得相加。 非标资产按“融资客户 + 项目名称 + 剩余本金 + 到期日”四要素提取；只给融资客户不给项目的，记为 `PROJECT_NOT_DISCLOSED`。 债券按“债券名称/代码 + 面值 + 市值 + 占净值比”提取；只给类别合计的，进 `category_assets` 而非 `assets`。 注意“穿透前/穿透后”两套表：穿透后表是管理人自算结果，可作对照，不得直接当作底层资产证据。",
+  "lookthrough_strategy": "进入载体后必须重新判定其法律形式（信托/公募基金/券商资管/保险资管/理财），并加载对应规则包，禁止沿用 BANK_WEALTH 规则。 信托层能取得的公开资料通常只有成立公告与管理报告摘要；份额（受益人比例）一般不可得，此时路径止于 `identified_unresolved`。 载体份额不可得时，不得用“理财持有该信托 100%”这类推定；只有合同/公告明确写“唯一受益人”才可记 100%。 多层时逐层记录 `routing_trace`，每层标注 `reidentified_type` 与 `stop_reason`。",
+  "validation_rules": [
+    "V01",
+    "V02",
+    "V10",
+    "V17",
+    "V18",
+    "V20",
+    "V21",
+    "V24",
+    "V25"
+  ],
+  "supported_data_types": [
+    "amount_detail",
+    "view_type",
+    "share_status",
+    "category_asset",
+    "evidence"
+  ],
+  "known_limitations": [
+    "私募理财产品无公开定期报告，穿透通常止于分类层",
+    "前十项持仓不得作为全组合分母",
+    "非标项目层面信息常缺失，只能到融资客户层"
+  ],
+  "compatibility_version": "1.2.2",
+  "implementation_notes": "AI-executed rules; 12 mandatory sections; no classifier dependency"
+}

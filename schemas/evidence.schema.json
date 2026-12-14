@@ -1,0 +1,346 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:flt:schema:evidence:1.1",
+  "title": "FLT Evidence",
+  "description": "一条可定位、可复核的原始证据。原文逐字引用，归档副本并用 SHA-256 保全。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "evidence_id",
+    "source_name",
+    "source_type",
+    "source_tier",
+    "publication_date",
+    "report_date",
+    "access_date",
+    "page_number",
+    "original_text",
+    "related_asset_id",
+    "supported_claim",
+    "claim_type",
+    "evidence_level",
+    "verification_status"
+  ],
+  "properties": {
+    "evidence_id": {
+      "type": "string",
+      "pattern": "^EV-[0-9]{4}$"
+    },
+    "source_name": {
+      "type": "string",
+      "minLength": 2
+    },
+    "source_type": {
+      "type": "string",
+      "enum": [
+        "REGULATOR_DISCLOSURE",
+        "ISSUER_DISCLOSURE",
+        "MANAGER_DISCLOSURE",
+        "EXCHANGE_FILING",
+        "FUND_PERIODIC_REPORT",
+        "BOND_PROSPECTUS",
+        "RATING_REPORT",
+        "AUDIT_REPORT",
+        "COMMERCIAL_DATABASE",
+        "NEWS_MEDIA",
+        "OTHER_WEB"
+      ]
+    },
+    "source_tier": {
+      "type": "string",
+      "enum": [
+        "P0",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ]
+    },
+    "source_url": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "source_locator": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "publication_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "report_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "access_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "page_number": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "table_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "original_text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 800
+    },
+    "translation": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "related_asset_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^(PRD|AST|ENT)-[0-9]{4}$"
+    },
+    "supported_claim": {
+      "type": "string",
+      "minLength": 4
+    },
+    "claim_type": {
+      "type": "string",
+      "enum": [
+        "PRODUCT_IDENTITY",
+        "PRODUCT_STRATEGY",
+        "HOLDING_AMOUNT",
+        "HOLDING_RATIO",
+        "BOND_IDENTITY",
+        "ISSUER_IDENTITY",
+        "GUARANTOR_RELATION",
+        "CHENGTOU_CLASSIFICATION",
+        "REAL_ESTATE_CLASSIFICATION",
+        "LOOK_THROUGH_RELATION",
+        "RISK_CONCLUSION",
+        "MARKET_CONTEXT",
+        "OTHER"
+      ]
+    },
+    "evidence_level": {
+      "type": "string",
+      "enum": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ]
+    },
+    "verification_status": {
+      "type": "string",
+      "enum": [
+        "UNVERIFIED",
+        "PASS",
+        "FAIL",
+        "PARTIAL",
+        "NOT_VERIFIABLE",
+        "CONFLICT"
+      ]
+    },
+    "link_status": {
+      "type": "string",
+      "enum": [
+        "LIVE",
+        "DEAD",
+        "UNKNOWN"
+      ]
+    },
+    "retrieved_by": {
+      "type": "string"
+    },
+    "archive": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "file_path",
+        "sha256",
+        "captured_at"
+      ],
+      "properties": {
+        "file_path": {
+          "type": "string"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "captured_at": {
+          "type": "string"
+        },
+        "mime_type": {
+          "type": "string"
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "date_notes": {
+      "type": "string"
+    },
+    "quote_is_verbatim": {
+      "type": "boolean"
+    },
+    "conflict_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "COLLECTED",
+        "ARCHIVED",
+        "VERIFIED",
+        "SUPERSEDED",
+        "VOIDED"
+      ]
+    },
+    "notes": {
+      "type": "string"
+    },
+    "x_extensions": {
+      "type": "object"
+    },
+    "related_asset_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "related_entity_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "evidence_status": {
+      "type": "string",
+      "enum": [
+        "EVIDENCE_VALID",
+        "EVIDENCE_MISSING",
+        "EVIDENCE_HASH_MISMATCH",
+        "EVIDENCE_POINTER_INVALID",
+        "EVIDENCE_CONTENT_MISMATCH",
+        "EVIDENCE_PERIOD_MISMATCH",
+        "EVIDENCE_ENTITY_MISMATCH",
+        "EVIDENCE_INSUFFICIENT",
+        "EVIDENCE_UNAVAILABLE"
+      ]
+    },
+    "publisher": {
+      "type": "string"
+    },
+    "section": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "reporting_period": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "entity_spans": {
+      "type": "object",
+      "description": "单文件多主体时，各实体/资产在该文件中的定位（行/段/小节）",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "publisher_role": {
+      "type": "string",
+      "enum": [
+        "ORIGINAL_PUBLISHER",
+        "DISCLOSURE_PLATFORM",
+        "ISSUER",
+        "MANAGER",
+        "RATING_AGENCY",
+        "REGULATOR",
+        "LEGAL_COUNSEL",
+        "MEDIA",
+        "DATABASE",
+        "THIRD_PARTY_MIRROR",
+        "LOCAL_ARCHIVE"
+      ],
+      "description": "发布主体角色：原始发布者、披露平台、发行人、管理人、评级机构、监管机构等"
+    },
+    "disclosure_platform": {
+      "type": "string",
+      "description": "承载该文件的披露/代销平台（与发布主体分开登记）"
+    },
+    "archive_status": {
+      "type": "string",
+      "enum": [
+        "ARCHIVED_SHA256",
+        "NOT_ARCHIVED_EXCERPT_ONLY"
+      ],
+      "description": "本地归档状态；无本地文件时只能称原文摘录，不得称已归档"
+    },
+    "claims": {
+      "type": "array",
+      "description": "逐 claim 映射：一条证据支持多个主体时，各自对应的原文范围",
+      "items": {
+        "type": "object",
+        "properties": {
+          "claim_id": {
+            "type": "string"
+          },
+          "entity_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "asset_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source_span": {
+            "type": "string"
+          },
+          "statement": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "claim_id",
+          "source_span",
+          "statement"
+        ]
+      }
+    }
+  }
+}

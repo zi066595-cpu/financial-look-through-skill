@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:flt:schema:etf_profile:1.2",
+  "title": "FLT ETF Profile",
+  "description": "严格区分 ETF 实际持仓、指数成份股、PCF、现金替代和指数理论权重。",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "etf_code": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "manager_name": {
+      "type": "string"
+    },
+    "tracked_index": {
+      "type": "string"
+    },
+    "index_provider": {
+      "type": "string"
+    },
+    "replication_method": {
+      "type": "string",
+      "enum": [
+        "PHYSICAL_FULL",
+        "PHYSICAL_SAMPLING",
+        "SYNTHETIC",
+        "UNKNOWN"
+      ]
+    },
+    "actual_holdings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    "index_constituents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    "pcf": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": true
+    },
+    "pcf_date": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "cash_substitution": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    "creation_unit": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "tracking_error": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "feeder_relationship": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": true
+    },
+    "holding_report_date": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

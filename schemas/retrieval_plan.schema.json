@@ -1,0 +1,182 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:flt:schema:retrieval_plan:1.2",
+  "title": "FLT Retrieval Plan",
+  "description": "检索前形成的应披露资料清单与检索记录；区分无结果、访问失败和资料不存在。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "plan_id",
+    "product_identity",
+    "expected_disclosures",
+    "official_sources",
+    "target_report_periods",
+    "carriers_to_lookthrough",
+    "expected_underlying_types",
+    "searches",
+    "failures",
+    "incomplete_items",
+    "unresolved_items",
+    "prepared_at",
+    "prepared_before_search"
+  ],
+  "properties": {
+    "plan_id": {
+      "type": "string",
+      "pattern": "^RP-[0-9]{4}$"
+    },
+    "product_identity": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "expected_disclosures": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "official_sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "url_or_channel",
+          "source_type"
+        ]
+      }
+    },
+    "target_report_periods": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "carriers_to_lookthrough": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "expected_underlying_types": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "searches": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "search_id",
+          "source",
+          "query",
+          "status",
+          "accessed_at"
+        ],
+        "properties": {
+          "search_id": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "query": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "FOUND",
+              "NO_RESULT",
+              "FAILED",
+              "BLOCKED",
+              "NOT_APPLICABLE"
+            ]
+          },
+          "accessed_at": {
+            "type": "string"
+          },
+          "evidence_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "error": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "result_summary": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "failures": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "FAILED",
+              "BLOCKED"
+            ]
+          },
+          "error": {
+            "type": "string"
+          },
+          "attempted_at": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "incomplete_items": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "unresolved_items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "item": {
+            "type": "string"
+          },
+          "target_id": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "prepared_at": {
+      "type": "string"
+    },
+    "prepared_before_search": {
+      "type": "boolean"
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "rule_pack_id": "PRIVATE_FUND_RULES",
+  "rule_pack_version": "1.2.2",
+  "coverage_id": "C12",
+  "display_name": "私募基金规则包（C12）",
+  "rule_pack_status": "RULE_PARTIAL",
+  "applicable_product_types": [
+    "PRIVATE_FUND",
+    "PRIVATE_EQUITY",
+    "PRIVATE_SECURITIES",
+    "VENTURE_CAPITAL"
+  ],
+  "applicable_node_types": [
+    "PRODUCT",
+    "CARRIER"
+  ],
+  "excluded_product_types": [],
+  "dependencies": [
+    "UNIFIED_ASSET_MODEL",
+    "CORE_VERIFIER"
+  ],
+  "mandatory_sections": [
+    "身份与法律形式",
+    "分类证据",
+    "官方来源",
+    "必检文件",
+    "资产提取",
+    "载体与嵌套识别",
+    "递归穿透",
+    "金额币种估值日份额",
+    "发行人/债务人/担保人",
+    "风险属性与资产类型分离",
+    "缺失与无法穿透",
+    "证据引用与标准输出"
+  ],
+  "retrieval_strategy": {
+    "official_sources": [
+      "中国证券投资基金业协会（信息公示）",
+      "管理人官网/公众号（合规范围内信息）",
+      "被投企业公告（若私募为上市公司股东，需披露）",
+      "上市公司公告/招股书（穿透股东时出现私募）"
+    ],
+    "expected_documents": [
+      "协会备案公示页",
+      "基金合同/合伙协议（通常不可得）",
+      "审计报告/估值报告（不可得）",
+      "被投上市公司的股东披露公告（可得时最有价值）"
+    ],
+    "must_prepare_plan_before_search": true
+  },
+  "extraction_strategy": "只提取可核实的字段：管理人、备案编码、成立日、基金类型、托管人。 若私募作为上市公司股东出现，可从上市公司公告取得持股数与比例。 不得从“规模 XX 亿”推断具体项目。",
+  "lookthrough_strategy": "穿透通常止于“基金→备案信息”或“基金→上市公司股东披露”。 SPV 层若能从工商/上市公司公告确认，可继续到项目公司。 其余情况一律 `IDENTIFICATION_ONLY`，不得推测。",
+  "validation_rules": [
+    "V01",
+    "V02",
+    "V10",
+    "V17",
+    "V18",
+    "V20",
+    "V21",
+    "V24",
+    "V25"
+  ],
+  "supported_data_types": [
+    "amount_detail",
+    "view_type",
+    "share_status",
+    "category_asset",
+    "evidence"
+  ],
+  "known_limitations": [
+    "法定非公开披露，穿透能力天然受限（RULE_PARTIAL 原因）",
+    "规模/持仓多来自第三方估算，不可作为确定性金额",
+    "禁止使用非公开渠道"
+  ],
+  "compatibility_version": "1.2.2",
+  "implementation_notes": "AI-executed rules; 12 mandatory sections; no classifier dependency"
+}

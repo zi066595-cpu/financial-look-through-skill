@@ -1,0 +1,77 @@
+{
+  "rule_pack_id": "MONEY_MARKET_FUND_RULES",
+  "rule_pack_version": "1.2.2",
+  "coverage_id": "C05",
+  "display_name": "货币市场基金规则包（C05）",
+  "rule_pack_status": "RULE_COMPLETE",
+  "applicable_product_types": [
+    "MONEY_MARKET_FUND",
+    "MMF",
+    "CASH_MANAGEMENT_FUND"
+  ],
+  "applicable_node_types": [
+    "PRODUCT",
+    "FUND"
+  ],
+  "excluded_product_types": [],
+  "dependencies": [
+    "UNIFIED_ASSET_MODEL",
+    "CORE_VERIFIER"
+  ],
+  "mandatory_sections": [
+    "身份与法律形式",
+    "分类证据",
+    "官方来源",
+    "必检文件",
+    "资产提取",
+    "载体与嵌套识别",
+    "递归穿透",
+    "金额币种估值日份额",
+    "发行人/债务人/担保人",
+    "风险属性与资产类型分离",
+    "缺失与无法穿透",
+    "证据引用与标准输出"
+  ],
+  "retrieval_strategy": {
+    "official_sources": [
+      "中国证监会基金电子披露网站",
+      "基金管理人官网（季报、七日年化、万份收益公告）",
+      "中国货币网（同业存单发行与估值）",
+      "上海清算所（回购、存单登记信息）"
+    ],
+    "expected_documents": [
+      "基金合同、招募说明书",
+      "季度报告（资产组合、债券品种分类、前十大持仓/正回购情况）",
+      "半年度/年度报告（全部持仓、剩余期限分布、偏离度）",
+      "影子定价偏离度公告（如有）"
+    ],
+    "must_prepare_plan_before_search": true
+  },
+  "extraction_strategy": "四条主线：买入返售（回购）、银行存款、同业存单、短期融资券/短债；逐项抄金额与占总资产比。 货基“债券”科目内部还要按品种拆（同业存单/短融/国债/政金债）；季报可能只给品种合计，此时进类别层。 买入返售的对手方与质押券通常不披露，不得推测交易对手。 银行存款要区分活期/定期/协议存款（若披露），定期存款期限影响流动性判断。",
+  "lookthrough_strategy": "货基穿透深度通常止于“品种 + 交易对手类别”，无逐笔债务人。 同业存单发行人可按发行银行归集（若披露具体存单），形成银行信用敞口。 不得把回购的质押券当作自有资产重复计量。",
+  "validation_rules": [
+    "V01",
+    "V02",
+    "V10",
+    "V17",
+    "V18",
+    "V20",
+    "V21",
+    "V24",
+    "V25"
+  ],
+  "supported_data_types": [
+    "amount_detail",
+    "view_type",
+    "share_status",
+    "category_asset",
+    "evidence"
+  ],
+  "known_limitations": [
+    "无逐笔债务人，穿透止于品种/发行人层",
+    "回购对手方通常不披露",
+    "摊余成本与影子定价双口径需显式标注"
+  ],
+  "compatibility_version": "1.2.2",
+  "implementation_notes": "AI-executed rules; 12 mandatory sections; no classifier dependency"
+}

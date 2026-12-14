@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:flt:schema:fund_profile:1.2",
+  "title": "FLT Public Fund Profile",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "fund_code": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "fund_name": {
+      "type": "string"
+    },
+    "manager_name": {
+      "type": "string"
+    },
+    "custodian_name": {
+      "type": "string"
+    },
+    "fund_type": {
+      "type": "string"
+    },
+    "legal_documents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    "nav": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "nav_date": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "units": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "asset_allocation": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    "top10_stocks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    "top5_bonds": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    "holding_disclosure_level": {
+      "type": "string"
+    },
+    "lookthrough_limits": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

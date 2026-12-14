@@ -1,0 +1,8 @@
+FLT FIXTURE EVIDENCE (SYNTHETIC, NOT REAL DATA)
+evidence_id: EV-0015
+source_name: 信托贷款合同摘要（虚构）
+source_type: ISSUER_DISCLOSURE
+report_date: 2026-09-30
+page_number: 附件1
+---
+某信托贷款B 本金 1.20 亿元，期限 24 个月；合同摘要未披露借款人名称，公开资料亦未披露债务人。

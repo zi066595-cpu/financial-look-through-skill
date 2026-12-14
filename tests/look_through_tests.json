@@ -1,0 +1,58 @@
+{
+  "suite": "look_through",
+  "version": "1.1.0",
+  "description": "穿透计算：载体折算、循环检测、前十大分母禁令、覆盖率分区恒等式、多路径识别。",
+  "cases": [
+    {
+      "id": "case-001-nested",
+      "file": "fixtures/case-001-nested-trust.json",
+      "purpose": "信托→基金两层嵌套，覆盖率 0.86，全节点合计 17 亿 vs 叶子 10 亿，验证载体折算与重复警示。",
+      "assertions": {
+        "gate": "PASSED",
+        "results": {"V04": "PASS", "V10": "PASS", "V11": "PASS", "V13": "PASS", "V14": "PASS"},
+        "codes_absent": ["F002", "F004", "F005", "F006"],
+        "coverage": {
+          "total_accountable": 1000000000,
+          "penetrated_amount": 860000000,
+          "unpenetrable_amount": 120000000,
+          "undisclosed_amount": 20000000
+        }
+      }
+    },
+    {
+      "id": "case-002-top10",
+      "file": "fixtures/case-002-top10-only.json",
+      "purpose": "季报只披露前十大，却用 4 亿披露合计作全组合分母并声明 90% 穿透；V14 必须报 F004 与 F003。",
+      "assertions": {
+        "gate": "FAILED",
+        "results": {"V13": "PASS", "V14": "FAIL", "V16": "NOT_VERIFIABLE"},
+        "codes_present": ["F004", "F003"],
+        "code_counts": {"F003": 4, "F004": 1},
+        "codes_absent": ["F005", "F006"],
+        "coverage": {
+          "total_accountable": 2000000000,
+          "penetrated_ratio": 0.18,
+          "undisclosed_ratio": 0.82
+        }
+      }
+    },
+    {
+      "id": "case-003-cycle",
+      "file": "fixtures/case-003-cycle-ambiguous.json",
+      "purpose": "信托与资管计划互相持有形成循环；V10 必须报 F006，循环金额 2 亿元保守计入无法穿透，分区仍闭合。",
+      "assertions": {
+        "gate": "FAILED",
+        "results": {"V10": "FAIL", "V13": "PASS", "V14": "PASS"},
+        "codes_present": ["F006", "F010", "F018"],
+        "code_counts": {"F006": 1, "F010": 1, "F018": 1},
+        "codes_absent": ["F002"],
+        "coverage": {
+          "total_accountable": 500000000,
+          "penetrated_ratio": 0.2,
+          "unpenetrable_ratio": 0.8,
+          "undisclosed_ratio": 0.0
+        }
+      }
+    }
+  ]
+}

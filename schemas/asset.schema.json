@@ -1,0 +1,562 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:flt:schema:asset:1.2.1",
+  "title": "FLT Asset Holding",
+  "description": "一笔持仓；金额、视图、份额状态与资产关系分离。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "asset_id",
+    "asset_name_raw",
+    "asset_class",
+    "node_type",
+    "amount",
+    "amount_unit",
+    "currency",
+    "report_date",
+    "source_evidence_id",
+    "page_number",
+    "extraction_method",
+    "look_through_status",
+    "verification_status",
+    "evidence_ids"
+  ],
+  "properties": {
+    "asset_id": {
+      "type": "string",
+      "pattern": "^AST-[0-9]{4}$"
+    },
+    "asset_name_raw": {
+      "type": "string",
+      "minLength": 1
+    },
+    "asset_name_standard": {
+      "type": "string"
+    },
+    "asset_class": {
+      "type": "string",
+      "enum": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A99",
+        "B01",
+        "B02",
+        "B03",
+        "B04",
+        "B05",
+        "B06",
+        "B07",
+        "B08",
+        "B09",
+        "B10",
+        "B99",
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C99",
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "D05",
+        "D06",
+        "D07",
+        "D08",
+        "D99",
+        "E01",
+        "E02",
+        "E03",
+        "E04",
+        "E05",
+        "E06",
+        "E07",
+        "E08",
+        "E99",
+        "F01",
+        "F02",
+        "F03",
+        "F04",
+        "F99",
+        "G01",
+        "G02",
+        "G03",
+        "G99",
+        "H00",
+        "H01",
+        "H99"
+      ]
+    },
+    "node_type": {
+      "type": "string",
+      "enum": [
+        "PRODUCT",
+        "TRUST",
+        "FUND",
+        "AMC",
+        "BOND",
+        "ISSUER",
+        "DEBTOR",
+        "ENTITY",
+        "DEPOSIT",
+        "CASH",
+        "OTHER",
+        "UNKNOWN",
+        "ETF",
+        "INDEX",
+        "REIT",
+        "CATEGORY",
+        "ASSET_POOL",
+        "SPV",
+        "FUND_MANAGER",
+        "CUSTODIAN",
+        "RESIDUAL_AGGREGATE",
+        "UNKNOWN_ISSUER_AGGREGATE"
+      ]
+    },
+    "parent_product_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "issuer_name": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "issuer_entity_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^ENT-[0-9]{4}$"
+    },
+    "guarantor_name": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "guarantor_entity_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^ENT-[0-9]{4}$"
+    },
+    "carrier_net_assets": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "issuer_sector": {
+      "type": "string",
+      "enum": [
+        "LOCAL_GOVERNMENT",
+        "GOVERNMENT_FINANCING_PLATFORM",
+        "REAL_ESTATE",
+        "FINANCIAL_INSTITUTION",
+        "INDUSTRIAL_CORPORATE",
+        "UTILITY_INFRASTRUCTURE",
+        "SOVEREIGN_SUPRANATIONAL",
+        "OTHER",
+        "UNKNOWN"
+      ]
+    },
+    "issuer_sector_status": {
+      "type": "string",
+      "enum": [
+        "CONFIRMED",
+        "PROBABLE",
+        "SUSPECTED",
+        "UNKNOWN"
+      ]
+    },
+    "bond_code": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "bond_code_type": {
+      "type": "string",
+      "enum": [
+        "ISIN",
+        "CN_EXCHANGE",
+        "CN_INTERBANK",
+        "CUSIP",
+        "OTHER",
+        "NONE"
+      ]
+    },
+    "rating": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "rating_agency": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "rating_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "region_code": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "industry_code": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "maturity_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "amount": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "amount_unit": {
+      "type": "string",
+      "enum": [
+        "YUAN",
+        "WAN_YUAN",
+        "YI_YUAN"
+      ]
+    },
+    "currency": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$"
+    },
+    "fx_rate_to_cny": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "exclusiveMinimum": 0
+    },
+    "fx_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "amount_normalized_cny": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "ratio": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "ratio_basis": {
+      "type": "string",
+      "enum": [
+        "NET_ASSETS",
+        "TOTAL_ASSETS",
+        "PORTFOLIO_DISCLOSED",
+        "UNKNOWN"
+      ]
+    },
+    "report_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "disclosure_scope": {
+      "type": "string",
+      "enum": [
+        "FULL_PORTFOLIO",
+        "TOP10",
+        "TOP5",
+        "PARTIAL",
+        "AGGREGATE_ONLY",
+        "UNKNOWN"
+      ]
+    },
+    "source_evidence_id": {
+      "type": "string",
+      "pattern": "^EV-[0-9]{4}$"
+    },
+    "page_number": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "table_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "extraction_method": {
+      "type": "string",
+      "enum": [
+        "PDF_TEXT",
+        "PDF_TABLE",
+        "OCR",
+        "DOCX_TABLE",
+        "XLSX",
+        "HTML_TABLE",
+        "MANUAL_ENTRY"
+      ]
+    },
+    "extraction_confidence": {
+      "type": "string",
+      "enum": [
+        "HIGH",
+        "MEDIUM",
+        "LOW"
+      ]
+    },
+    "look_through_status": {
+      "type": "string",
+      "enum": [
+        "NOT_STARTED",
+        "IDENTIFIED",
+        "PARTIAL",
+        "FULL",
+        "UNDISCLOSED",
+        "UNAVAILABLE",
+        "AMBIGUOUS",
+        "CONFLICTED",
+        "STALE",
+        "NOT_APPLICABLE"
+      ]
+    },
+    "status_scope": {
+      "type": "string"
+    },
+    "verification_status": {
+      "type": "string",
+      "enum": [
+        "UNVERIFIED",
+        "PASS",
+        "FAIL",
+        "PARTIAL",
+        "NOT_VERIFIABLE",
+        "CONFLICT"
+      ]
+    },
+    "canonical_key": {
+      "type": "string"
+    },
+    "canonical_key_version": {
+      "type": "string"
+    },
+    "risk_flags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^R[0-9]{2}$"
+      }
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "notes": {
+      "type": "string"
+    },
+    "evidence_ids": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "pattern": "^EV-[0-9]{4}$"
+      }
+    },
+    "x_extensions": {
+      "type": "object"
+    },
+    "amount_detail": {
+      "$ref": "amount.schema.json"
+    },
+    "view_type": {
+      "type": "string",
+      "enum": [
+        "DIRECT_HOLDINGS",
+        "PRE_LOOKTHROUGH",
+        "POST_LOOKTHROUGH",
+        "AGGREGATED_HOLDINGS",
+        "CATEGORY_AGGREGATION",
+        "HISTORICAL_SNAPSHOT"
+      ]
+    },
+    "share_status": {
+      "type": "string",
+      "enum": [
+        "VERIFIED_SHARE",
+        "SOLE_INVESTOR_PRESUMPTION",
+        "SINGLE_ASSET_CONDUIT_PRESUMPTION",
+        "SHARE_UNAVAILABLE",
+        "SHARE_CONFLICTED"
+      ]
+    },
+    "share_scope": {
+      "type": "string",
+      "description": "v1.2.1：顶层直接持有与嵌套载体份额语义分离；只有 NESTED_CARRIER 需要份额证明",
+      "enum": [
+        "TOP_LEVEL_DIRECT",
+        "NESTED_CARRIER",
+        "NOT_APPLICABLE"
+      ]
+    },
+    "disclosure_scope_detail": {
+      "type": "string",
+      "description": "资产级披露范围；产品级范围仍用 product.disclosure_scope，两者不得混用",
+      "enum": [
+        "FULL_DETAIL",
+        "CATEGORY_AGGREGATE",
+        "TOP_N_DETAIL",
+        "PARTIAL_DETAIL",
+        "OVERLAPPING_DISCLOSURE",
+        "OVERLAP_UNRESOLVED",
+        "UNKNOWN"
+      ]
+    },
+    "risk_attributes": {
+      "type": "array",
+      "description": "风险属性线索（不等同资产类别）；需 risk_attribute_basis 支持",
+      "items": {
+        "type": "string"
+      }
+    },
+    "risk_attribute_basis": {
+      "type": "string",
+      "description": "风险属性认定依据；ASSET_CLASS_ONLY 不得作为确认依据",
+      "enum": [
+        "ISSUER_EVIDENCE",
+        "DISCLOSURE_TEXT",
+        "INDEX_MEMBERSHIP_DISCLOSED",
+        "ASSET_CLASS_ONLY",
+        "NONE"
+      ]
+    },
+    "parent_ownership_share": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "underlying_asset_allocation": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "carrier_total_assets": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "share_evidence_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "share_presumption": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "subject_identified": {
+      "type": "boolean"
+    },
+    "economic_exposure_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "multi_path_group_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "freshness_status": {
+      "type": "string",
+      "enum": [
+        "CURRENT",
+        "RECENT",
+        "AGING",
+        "STALE",
+        "SUPERSEDED",
+        "UNKNOWN_FRESHNESS"
+      ]
+    },
+    "bond_master_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "fund_profile": {
+      "$ref": "fund_profile.schema.json"
+    },
+    "etf_profile": {
+      "$ref": "etf_profile.schema.json"
+    },
+    "holding_status": {
+      "type": "string",
+      "enum": [
+        "DISCLOSED_REFERENCE_ONLY",
+        "HOLDING_STATUS_UNCONFIRMED",
+        "CONFIRMED_HOLDING",
+        "FORMER_HOLDING",
+        "HOLDING_STATUS_UNKNOWN"
+      ]
+    },
+    "holding_status_basis": {
+      "type": "string"
+    },
+    "holding_status_evidence_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

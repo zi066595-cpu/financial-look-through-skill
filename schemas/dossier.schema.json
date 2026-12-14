@@ -1,0 +1,865 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:flt:schema:dossier:1.2.1",
+  "title": "FLT Dossier",
+  "description": "跨平台调查档案，唯一事实源。平台私有扩展只能放在 x_extensions；迁移信息只能放在 x_migration。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "dossier_id",
+    "schema_version",
+    "skill_version",
+    "subject_product_id",
+    "mode",
+    "as_of_date",
+    "producer",
+    "products",
+    "entities",
+    "assets",
+    "relationships",
+    "evidence",
+    "risks",
+    "verifications",
+    "verification_summary",
+    "coverage",
+    "gaps",
+    "history",
+    "runs",
+    "capabilities",
+    "limitations"
+  ],
+  "properties": {
+    "dossier_id": {
+      "type": "string",
+      "pattern": "^FLT-[0-9]{4}-[0-9]{4}$"
+    },
+    "schema_version": {
+      "type": "string"
+    },
+    "skill_version": {
+      "type": "string"
+    },
+    "subject_product_id": {
+      "type": "string",
+      "pattern": "^PRD-[0-9]{4}$"
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "L1",
+        "L2",
+        "L3"
+      ]
+    },
+    "as_of_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "producer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "platform",
+        "model",
+        "run_id"
+      ],
+      "properties": {
+        "platform": {
+          "type": "string"
+        },
+        "model": {
+          "type": "string"
+        },
+        "run_id": {
+          "type": "string",
+          "pattern": "^RUN-[0-9]{4}$"
+        }
+      }
+    },
+    "products": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "product.schema.json"
+      }
+    },
+    "entities": {
+      "type": "array",
+      "items": {
+        "$ref": "entity.schema.json"
+      }
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "$ref": "asset.schema.json"
+      }
+    },
+    "relationships": {
+      "type": "array",
+      "items": {
+        "$ref": "relationship.schema.json"
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "evidence.schema.json"
+      }
+    },
+    "risks": {
+      "type": "array",
+      "items": {
+        "$ref": "risk.schema.json"
+      }
+    },
+    "verifications": {
+      "type": "array",
+      "items": {
+        "$ref": "verification.schema.json"
+      }
+    },
+    "verification_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "total",
+        "pass",
+        "fail",
+        "partial",
+        "not_verifiable",
+        "conflict",
+        "gate",
+        "rounds"
+      ],
+      "properties": {
+        "total": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "pass": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "fail": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "partial": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "not_verifiable": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "conflict": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "gate": {
+          "type": "string",
+          "enum": [
+            "PASSED",
+            "FAILED",
+            "NOT_CONVERGED",
+            "PENDING"
+          ]
+        },
+        "rounds": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "round_no",
+              "executor",
+              "status"
+            ],
+            "properties": {
+              "round_no": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 3
+              },
+              "executor": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "PASSED",
+                  "FAILED",
+                  "PARTIAL"
+                ]
+              },
+              "new_failures": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "resolved": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "notes": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "converged": {
+          "type": "boolean"
+        },
+        "sampling": {
+          "type": "object"
+        }
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "denominator_basis",
+        "disclosure_scope",
+        "total_accountable",
+        "penetrated_amount",
+        "unpenetrable_amount",
+        "undisclosed_amount",
+        "identified_amount",
+        "identified_ratio",
+        "penetrated_ratio",
+        "unpenetrable_ratio",
+        "undisclosed_ratio"
+      ],
+      "properties": {
+        "denominator_basis": {
+          "type": "string",
+          "enum": [
+            "DISCLOSED_PORTFOLIO",
+            "PRODUCT_NET_ASSETS",
+            "PRODUCT_TOTAL_ASSETS",
+            "NOT_COMPUTABLE"
+          ]
+        },
+        "disclosure_scope": {
+          "type": "string",
+          "enum": [
+            "FULL_PORTFOLIO",
+            "TOP10",
+            "TOP5",
+            "PARTIAL",
+            "AGGREGATE_ONLY",
+            "CATEGORY_AGGREGATE",
+            "CATEGORY_ONLY",
+            "UNKNOWN"
+          ]
+        },
+        "coverage_label": {
+          "type": "string",
+          "enum": [
+            "FULL_PORTFOLIO",
+            "COVERAGE_OF_NET_ASSETS",
+            "COVERAGE_OF_TOTAL_ASSETS",
+            "COVERAGE_OF_LEVERAGED_PORTFOLIO",
+            "FULL_PORTFOLIO_UNKNOWN_AMOUNT",
+            "OVERLAP_UNRESOLVED",
+            "DOUBLE_COUNT_DETECTED",
+            "NOT_COMPUTABLE"
+          ]
+        },
+        "known_amount": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "已核算金额合计（逐笔 + 类别，去重后）"
+        },
+        "identified_unresolved_amount": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "unidentified_amount": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "category_level_amount": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "category_undisclosed_amount": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "v1.2.1：类别级 UNDISCLOSED 金额，必须计入 undisclosed 分区"
+        },
+        "category_bucket_amounts": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number"
+          }
+        },
+        "itemized_amount": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "identified_unresolved_ratio": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "unidentified_ratio": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "unknown_top_level_count": {
+          "type": "integer"
+        },
+        "unknown_category_count": {
+          "type": "integer"
+        },
+        "partition_semantics": {
+          "type": "string"
+        },
+        "leverage": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "v1.2.1：净资产/总资产/总负债/总敞口/杠杆比例分离记录"
+        },
+        "overlap": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "v1.2.1：类别汇总与逐笔明细的重叠关系与重复计量标记"
+        },
+        "total_accountable": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "penetrated_amount": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "unpenetrable_amount": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "undisclosed_amount": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "identified_amount": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "identified_ratio": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "penetrated_ratio": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "unpenetrable_ratio": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "undisclosed_ratio": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "calculation_notes": {
+          "type": "string"
+        },
+        "calculated_at": {
+          "type": "string"
+        },
+        "residual_undisclosed": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "unassigned_amount": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "unknown_paths": {
+          "type": "integer"
+        },
+        "denominator_status": {
+          "type": [
+            "string",
+            "number",
+            "array",
+            "boolean",
+            "null"
+          ]
+        },
+        "closure_status": {
+          "type": [
+            "string",
+            "number",
+            "array",
+            "boolean",
+            "null"
+          ]
+        },
+        "closure_evidential_value": {
+          "type": [
+            "string",
+            "number",
+            "array",
+            "boolean",
+            "null"
+          ]
+        },
+        "partition_eligible_total": {
+          "type": [
+            "string",
+            "number",
+            "array",
+            "boolean",
+            "null"
+          ]
+        },
+        "partition_excluded": {
+          "type": [
+            "string",
+            "number",
+            "array",
+            "boolean",
+            "null"
+          ]
+        },
+        "partition_excluded_amount": {
+          "type": [
+            "string",
+            "number",
+            "array",
+            "boolean",
+            "null"
+          ]
+        },
+        "residual_semantics": {
+          "type": "string"
+        },
+        "residual_amount_status": {
+          "type": "string"
+        },
+        "residual_note": {
+          "type": "string"
+        },
+        "undisclosed_composition": {
+          "type": "object"
+        },
+        "bucket_semantics": {
+          "type": "object"
+        },
+        "bucket_amount_status": {
+          "type": "object"
+        },
+        "partition_denominator_inherits_estimate": {
+          "type": "boolean"
+        },
+        "status_dimensions": {
+          "type": "object"
+        }
+      }
+    },
+    "gaps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "gap_id",
+          "scope",
+          "target_id",
+          "description",
+          "reason_code",
+          "status"
+        ],
+        "properties": {
+          "gap_id": {
+            "type": "string",
+            "pattern": "^GAP-[0-9]{4}$"
+          },
+          "scope": {
+            "type": "string",
+            "enum": [
+              "ASSET",
+              "PRODUCT",
+              "ENTITY",
+              "RELATIONSHIP",
+              "EVIDENCE",
+              "COVERAGE",
+              "CAPABILITY"
+            ]
+          },
+          "target_id": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "amount": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "ratio": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 1
+          },
+          "reason_code": {
+            "type": "string",
+            "enum": [
+              "UNDISCLOSED",
+              "UNAVAILABLE",
+              "AMBIGUOUS",
+              "CONFLICTED",
+              "NOT_COMPUTABLE",
+              "DEPTH_LIMIT",
+              "PATH_LIMIT",
+              "STALE",
+              "IDENTITY_UNCONFIRMED",
+              "CAPABILITY_GAP"
+            ]
+          },
+          "attempted_paths": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "OPEN",
+              "RESOLVED",
+              "ACCEPTED"
+            ]
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "report_date",
+          "source"
+        ],
+        "properties": {
+          "report_date": {
+            "type": "string",
+            "format": "date"
+          },
+          "source": {
+            "type": "string"
+          },
+          "net_assets": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "positions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "canonical_key",
+                "asset_name"
+              ],
+              "properties": {
+                "canonical_key": {
+                  "type": "string"
+                },
+                "asset_name": {
+                  "type": "string"
+                },
+                "amount": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "ratio": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                }
+              }
+            }
+          },
+          "coverage": {
+            "type": "object"
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "runs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "run_id",
+          "platform",
+          "model",
+          "skill_version",
+          "mode",
+          "started_at",
+          "operator",
+          "changes"
+        ],
+        "properties": {
+          "run_id": {
+            "type": "string",
+            "pattern": "^RUN-[0-9]{4}$"
+          },
+          "platform": {
+            "type": "string"
+          },
+          "model": {
+            "type": "string"
+          },
+          "skill_version": {
+            "type": "string"
+          },
+          "schema_version": {
+            "type": "string"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "L1",
+              "L2",
+              "L3"
+            ]
+          },
+          "started_at": {
+            "type": "string"
+          },
+          "ended_at": {
+            "type": "string"
+          },
+          "operator": {
+            "type": "string",
+            "enum": [
+              "generate",
+              "verify",
+              "review",
+              "migrate"
+            ]
+          },
+          "changes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "verification_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "capabilities": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "web_search",
+        "url_read",
+        "pdf_text",
+        "ocr",
+        "code_exec",
+        "file_write"
+      ],
+      "properties": {
+        "web_search": {
+          "type": "boolean"
+        },
+        "url_read": {
+          "type": "boolean"
+        },
+        "pdf_text": {
+          "type": "boolean"
+        },
+        "ocr": {
+          "type": "boolean"
+        },
+        "code_exec": {
+          "type": "boolean"
+        },
+        "file_write": {
+          "type": "boolean"
+        },
+        "missing": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "x_extensions": {
+      "type": "object"
+    },
+    "x_migration": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "v1.2.1：历史档案迁移元数据（来源版本、迁移时间、前后哈希、待确认/无法迁移清单）"
+    },
+    "product_classification": {
+      "$ref": "product_classification.schema.json"
+    },
+    "routing_trace": {
+      "type": "array",
+      "items": {
+        "$ref": "routing_trace.schema.json"
+      }
+    },
+    "retrieval_plan": {
+      "$ref": "retrieval_plan.schema.json"
+    },
+    "bond_masters": {
+      "type": "array",
+      "items": {
+        "$ref": "bond_master.schema.json"
+      }
+    },
+    "category_assets": {
+      "type": "array",
+      "items": {
+        "$ref": "category_asset.schema.json"
+      }
+    },
+    "fund_profile": {
+      "$ref": "fund_profile.schema.json"
+    },
+    "etf_profile": {
+      "$ref": "etf_profile.schema.json"
+    },
+    "exposure_view": {
+      "type": "string",
+      "enum": [
+        "POST_LOOKTHROUGH",
+        "AGGREGATED_HOLDINGS"
+      ]
+    },
+    "cross_platform": {
+      "$ref": "cross_platform.schema.json"
+    },
+    "deliverables": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "path"
+        ],
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        }
+      }
+    },
+    "dossier_revision": {
+      "type": "string"
+    }
+  }
+}

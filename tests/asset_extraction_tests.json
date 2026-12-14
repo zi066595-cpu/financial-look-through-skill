@@ -1,0 +1,47 @@
+{
+  "suite": "asset_extraction",
+  "version": "1.1.0",
+  "description": "资产抽取：名称可定位、债券代码可核对、金额单位标准化、OCR 易错字符识别。",
+  "cases": [
+    {
+      "id": "case-004-amount-and-ocr",
+      "file": "fixtures/case-004-data-quality.json",
+      "purpose": "金额单位错误触发 F001；债券代码含字母 O 触发两条 F012；重复行触发 F005。",
+      "assertions": {
+        "gate": "FAILED",
+        "results": {"V04": "FAIL", "V05": "FAIL", "V06": "FAIL", "V11": "FAIL"},
+        "codes_present": ["F001", "F003", "F005", "F012"],
+        "code_counts": {"F001": 2, "F012": 2, "F005": 1},
+        "codes_absent": ["F006", "F008"],
+        "coverage": {
+          "total_accountable": 300000000,
+          "penetrated_ratio": 0.3333,
+          "unpenetrable_ratio": 0.6667,
+          "undisclosed_ratio": 0.0
+        }
+      }
+    },
+    {
+      "id": "case-005-fabricated-holding",
+      "file": "fixtures/case-005-identity-and-fabrication.json",
+      "purpose": "资产名称与代码均不在任何证据原文中，触发 F011 与 F012，阻断“编造持仓”。",
+      "assertions": {
+        "gate": "FAILED",
+        "results": {"V03": "FAIL", "V06": "FAIL"},
+        "codes_present": ["F011", "F012"],
+        "code_counts": {"F011": 1, "F012": 1},
+        "codes_absent": ["F001"]
+      }
+    },
+    {
+      "id": "case-001-clean-extraction",
+      "file": "fixtures/case-001-nested-trust.json",
+      "purpose": "全部资产名称、代码、金额均可在证据原文定位，抽取类检查全部通过。",
+      "assertions": {
+        "gate": "PASSED",
+        "results": {"V03": "PASS", "V04": "PASS", "V05": "PASS", "V06": "PASS"},
+        "codes_absent": ["F001", "F005", "F011", "F012"]
+      }
+    }
+  ]
+}

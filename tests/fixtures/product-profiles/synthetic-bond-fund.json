@@ -1,0 +1,89 @@
+{
+  "dossier_id": "SYN-BOND-001",
+  "schema_version": "1.2.0",
+  "data_quality_flag": "SYNTHETIC_CONTRACT_FIXTURE_NOT_REAL",
+  "as_of_date": "2026-12-12",
+  "subject_product_id": "PRD-SYN-BOND-001",
+  "producer": {
+    "platform": "SYNTHETIC",
+    "model": "CONTRACT_TEST"
+  },
+  "products": [
+    {
+      "product_id": "PRD-SYN-BOND-001",
+      "product_name": "合成债券型基金",
+      "product_type": "BOND_FUND",
+      "report_date": "2026-09-30",
+      "net_assets": 1000000000,
+      "disclosure_scope": "FULL_PORTFOLIO",
+      "freshness_status": "CURRENT"
+    }
+  ],
+  "product_classification": {
+    "product_type_l1": "PUBLIC_MUTUAL_FUND",
+    "product_type_l2": "BOND_FUND",
+    "classification_status": "CONFIRMED",
+    "classification_confidence": 0.9,
+    "classification_evidence": [
+      "EV-SYN-1"
+    ],
+    "classification_basis": "合成夹具，仅测试规则"
+  },
+  "assets": [],
+  "fund_profile": {
+    "fund_code": "110001",
+    "manager": "合成基金管理人",
+    "custodian": "合成托管人",
+    "nav": 1000000000,
+    "units": 400000000,
+    "holding_disclosure_level": "TOP10",
+    "asset_allocation": [
+      {
+        "name": "债券",
+        "amount": 850000000,
+        "ratio": 0.85
+      },
+      {
+        "name": "现金",
+        "amount": 140000000,
+        "ratio": 0.14
+      }
+    ],
+    "top10_stocks": [],
+    "top5_bonds": [
+      {
+        "code": "102600001",
+        "name": "合成城投债",
+        "amount": 200000000,
+        "ratio": 0.2
+      },
+      {
+        "code": "102600002",
+        "name": "合成公司债",
+        "amount": 150000000,
+        "ratio": 0.15
+      },
+      {
+        "code": "102600003",
+        "name": "合成中期票据",
+        "amount": 100000000,
+        "ratio": 0.1
+      },
+      {
+        "code": "102600004",
+        "name": "合成短融",
+        "amount": 80000000,
+        "ratio": 0.08
+      },
+      {
+        "code": "102600005",
+        "name": "合成金融债",
+        "amount": 70000000,
+        "ratio": 0.07
+      }
+    ],
+    "report_date": "2026-09-30",
+    "source_id": "EV-SYN-1",
+    "evidence_id": "EV-SYN-1"
+  }
+}

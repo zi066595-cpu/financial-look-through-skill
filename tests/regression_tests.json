@@ -1,0 +1,74 @@
+{
+  "suite": "regression",
+  "version": "1.1.0",
+  "description": "五案例全量回归：锁定每个案例的门禁、检查结果与覆盖率快照，防止规则改动引入漂移。",
+  "cases": [
+    {
+      "id": "case-001",
+      "file": "fixtures/case-001-nested-trust.json",
+      "purpose": "干净的两层嵌套档案应全绿并收敛。",
+      "assertions": {
+        "gate": "PASSED",
+        "results": {
+          "V01": "PASS", "V02": "PASS", "V03": "PASS", "V04": "PASS",
+          "V05": "PASS", "V06": "PASS", "V07": "PASS", "V08": "PASS",
+          "V09": "PASS", "V10": "PASS", "V11": "PASS", "V12": "PASS",
+          "V13": "PASS", "V14": "PASS", "V15": "PASS", "V16": "PASS"
+        },
+        "codes_absent": ["F001", "F002", "F003", "F004", "F005", "F006", "F009", "F010", "F011", "F012", "F013", "F015", "F016", "F017", "F018"],
+        "coverage": {
+          "identified_ratio": 0.98, "penetrated_ratio": 0.86,
+          "unpenetrable_ratio": 0.12, "undisclosed_ratio": 0.02
+        }
+      }
+    },
+    {
+      "id": "case-002",
+      "file": "fixtures/case-002-top10-only.json",
+      "purpose": "部分披露误用披露合计作分母，V14 必须拦截。",
+      "assertions": {
+        "gate": "FAILED",
+        "results": {"V14": "FAIL", "V16": "NOT_VERIFIABLE"},
+        "codes_present": ["F003", "F004"],
+        "code_counts": {"F003": 4, "F004": 1}
+      }
+    },
+    {
+      "id": "case-003",
+      "file": "fixtures/case-003-cycle-ambiguous.json",
+      "purpose": "循环、发行人歧义、弱证据，四类缺陷同时出现。",
+      "assertions": {
+        "gate": "FAILED",
+        "results": {"V07": "FAIL", "V08": "FAIL", "V10": "FAIL", "V12": "FAIL", "V13": "PASS"},
+        "codes_present": ["F006", "F010", "F015", "F018"],
+        "code_counts": {"F006": 1, "F010": 1, "F015": 3, "F018": 1}
+      }
+    },
+    {
+      "id": "case-004",
+      "file": "fixtures/case-004-data-quality.json",
+      "purpose": "过期报告、单位错误、OCR 代码、重复行、担保人断链、弱证据、坏哈希。",
+      "assertions": {
+        "gate": "FAILED",
+        "results": {"V02": "PARTIAL", "V04": "FAIL", "V06": "FAIL", "V11": "FAIL", "V15": "FAIL"},
+        "codes_present": ["F001", "F003", "F005", "F009", "F012", "F013", "F015", "F016", "F017", "F018"],
+        "code_counts": {"F001": 2, "F012": 2, "F015": 4}
+      }
+    },
+    {
+      "id": "case-005",
+      "file": "fixtures/case-005-identity-and-fabrication.json",
+      "purpose": "同系列产品分列、同一债券多名称同码、疑似编造持仓。",
+      "assertions": {
+        "gate": "FAILED",
+        "results": {"V01": "PASS", "V03": "FAIL", "V06": "FAIL"},
+        "codes_present": ["F010", "F011", "F012"],
+        "code_counts": {"F010": 1, "F011": 1, "F012": 1},
+        "coverage": {
+          "total_accountable": 300000000, "identified_ratio": 0.3333,
+          "penetrated_ratio": 0.2667, "unpenetrable_ratio": 0.0667, "undisclosed_ratio": 0.6667
+        }
+      }
+    }
+  ]
+}

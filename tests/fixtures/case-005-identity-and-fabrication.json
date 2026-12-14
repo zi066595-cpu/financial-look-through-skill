@@ -1,0 +1,806 @@
+{
+  "dossier_id": "FLT-2026-0005",
+  "schema_version": "1.1.0",
+  "skill_version": "1.1.0",
+  "subject_product_id": "PRD-0001",
+  "mode": "L1",
+  "as_of_date": "2026-12-12",
+  "producer": {
+    "platform": "fixture",
+    "model": "synthetic-case-generator",
+    "run_id": "RUN-0001"
+  },
+  "products": [
+    {
+      "product_id": "PRD-0001",
+      "product_name": "某银行稳健增利A",
+      "product_type": "BANK_WEALTH",
+      "fund_strategy": "NOT_APPLICABLE",
+      "manager_name": "某银行资产管理部",
+      "issuer_name": "某银行股份有限公司",
+      "registration_code": "TEST-Z2026000005A",
+      "code_type": "WEALTH_REGISTRATION",
+      "risk_level_raw": "R2（中低风险）",
+      "risk_level_standard": "R2",
+      "inception_date": "2025-03-01",
+      "maturity_date": null,
+      "operation_mode": "OPEN_ENDED",
+      "investment_strategy": "债券与信托配置。",
+      "report_date": "2026-09-30",
+      "publication_date": "2026-11-05",
+      "net_assets": 300000000,
+      "total_assets": 305000000,
+      "currency": "CNY",
+      "disclosure_scope": "PARTIAL",
+      "identity_confidence": "CONFIRMED",
+      "identity_checks": [
+        {
+          "check": "登记编码",
+          "result": "PASS",
+          "evidence_ids": [
+            "EV-0001"
+          ],
+          "notes": ""
+        }
+      ],
+      "evidence_ids": [
+        "EV-0001",
+        "EV-0002"
+      ],
+      "notes": "与稳健增利B名称高度相似但为不同产品。",
+      "x_extensions": {}
+    },
+    {
+      "product_id": "PRD-0002",
+      "product_name": "某银行稳健增利B",
+      "product_type": "BANK_WEALTH",
+      "fund_strategy": "NOT_APPLICABLE",
+      "manager_name": "某银行资产管理部",
+      "issuer_name": "某银行股份有限公司",
+      "registration_code": "TEST-Z2026000005B",
+      "code_type": "WEALTH_REGISTRATION",
+      "risk_level_raw": "R3（中风险）",
+      "risk_level_standard": "R3",
+      "inception_date": "2025-09-01",
+      "maturity_date": null,
+      "operation_mode": "OPEN_ENDED",
+      "investment_strategy": "权益与债券混合。",
+      "report_date": "2026-09-30",
+      "publication_date": "2026-11-05",
+      "net_assets": 500000000,
+      "total_assets": 510000000,
+      "currency": "CNY",
+      "disclosure_scope": "PARTIAL",
+      "identity_confidence": "CONFIRMED",
+      "identity_checks": [
+        {
+          "check": "登记编码",
+          "result": "PASS",
+          "evidence_ids": [],
+          "notes": ""
+        }
+      ],
+      "evidence_ids": [],
+      "notes": "同系列不同产品，禁止与本产品合并。",
+      "x_extensions": {}
+    }
+  ],
+  "entities": [
+    {
+      "entity_id": "ENT-0001",
+      "name": "某市城市建设投资集团有限公司",
+      "entity_type": "ISSUER",
+      "unified_social_credit_code": null,
+      "issuer_sector": "GOVERNMENT_FINANCING_PLATFORM",
+      "issuer_sector_status": "CONFIRMED",
+      "region_code": "CN-4401",
+      "industry_code": "INFRA_CONSTRUCTION",
+      "parent_entity_id": null,
+      "status": "IDENTIFIED",
+      "evidence_ids": [
+        "EV-0003",
+        "EV-0004"
+      ],
+      "notes": "",
+      "x_extensions": {}
+    }
+  ],
+  "assets": [
+    {
+      "asset_id": "AST-0001",
+      "asset_name_raw": "某城投债（简称A）",
+      "asset_class": "B07",
+      "node_type": "BOND",
+      "parent_product_id": "PRD-0001",
+      "issuer_name": "某市城市建设投资集团有限公司",
+      "issuer_entity_id": "ENT-0001",
+      "guarantor_name": null,
+      "guarantor_entity_id": null,
+      "carrier_net_assets": null,
+      "issuer_sector": "GOVERNMENT_FINANCING_PLATFORM",
+      "issuer_sector_status": "CONFIRMED",
+      "bond_code": "102600001",
+      "bond_code_type": "CN_INTERBANK",
+      "rating": "AA",
+      "rating_agency": "某评级机构",
+      "rating_date": "2026-06-30",
+      "region_code": "CN-4401",
+      "industry_code": "INFRA_CONSTRUCTION",
+      "maturity_date": "2029-09-30",
+      "amount": 40000000,
+      "amount_unit": "YUAN",
+      "currency": "CNY",
+      "fx_rate_to_cny": null,
+      "fx_date": null,
+      "amount_normalized_cny": 40000000,
+      "ratio": 0.1333,
+      "ratio_basis": "NET_ASSETS",
+      "report_date": "2026-09-30",
+      "disclosure_scope": "PARTIAL",
+      "source_evidence_id": "EV-0002",
+      "page_number": "5",
+      "table_ref": "表1 第1行",
+      "extraction_method": "PDF_TABLE",
+      "extraction_confidence": "HIGH",
+      "look_through_status": "FULL",
+      "status_scope": "直接持仓",
+      "verification_status": "PASS",
+      "canonical_key": "BOND:102600001",
+      "canonical_key_version": "1.1",
+      "risk_flags": [
+        "R01"
+      ],
+      "tags": [],
+      "notes": "同一债券的简称写法。",
+      "evidence_ids": [
+        "EV-0002",
+        "EV-0003",
+        "EV-0004"
+      ],
+      "x_extensions": {}
+    },
+    {
+      "asset_id": "AST-0002",
+      "asset_name_raw": "稳利1号集合资金信托计划",
+      "asset_class": "D02",
+      "node_type": "TRUST",
+      "parent_product_id": "PRD-0001",
+      "issuer_name": "某信托有限公司",
+      "issuer_entity_id": null,
+      "guarantor_name": null,
+      "guarantor_entity_id": null,
+      "carrier_net_assets": 30000000,
+      "issuer_sector": "UNKNOWN",
+      "issuer_sector_status": "UNKNOWN",
+      "bond_code": null,
+      "bond_code_type": "NONE",
+      "rating": null,
+      "rating_agency": null,
+      "rating_date": null,
+      "region_code": null,
+      "industry_code": null,
+      "maturity_date": null,
+      "amount": 30000000,
+      "amount_unit": "YUAN",
+      "currency": "CNY",
+      "fx_rate_to_cny": null,
+      "fx_date": null,
+      "amount_normalized_cny": 30000000,
+      "ratio": 0.1,
+      "ratio_basis": "NET_ASSETS",
+      "report_date": "2026-09-30",
+      "disclosure_scope": "FULL_PORTFOLIO",
+      "source_evidence_id": "EV-0002",
+      "page_number": "5",
+      "table_ref": "表1 第2行",
+      "extraction_method": "PDF_TABLE",
+      "extraction_confidence": "HIGH",
+      "look_through_status": "FULL",
+      "status_scope": "持有单只债券",
+      "verification_status": "PASS",
+      "canonical_key": "D02:稳利1号集合资金信托计划",
+      "canonical_key_version": "1.1",
+      "risk_flags": [],
+      "tags": [],
+      "notes": "",
+      "evidence_ids": [
+        "EV-0002",
+        "EV-0003"
+      ],
+      "x_extensions": {}
+    },
+    {
+      "asset_id": "AST-0003",
+      "asset_name_raw": "某市城投建设债券A（全称）",
+      "asset_class": "B07",
+      "node_type": "BOND",
+      "parent_product_id": "AST-0002",
+      "issuer_name": "某市城市建设投资集团有限公司",
+      "issuer_entity_id": "ENT-0001",
+      "guarantor_name": null,
+      "guarantor_entity_id": null,
+      "carrier_net_assets": null,
+      "issuer_sector": "GOVERNMENT_FINANCING_PLATFORM",
+      "issuer_sector_status": "CONFIRMED",
+      "bond_code": "102600001",
+      "bond_code_type": "CN_INTERBANK",
+      "rating": "AA",
+      "rating_agency": "某评级机构",
+      "rating_date": "2026-06-30",
+      "region_code": "CN-4401",
+      "industry_code": "INFRA_CONSTRUCTION",
+      "maturity_date": "2029-09-30",
+      "amount": 30000000,
+      "amount_unit": "YUAN",
+      "currency": "CNY",
+      "fx_rate_to_cny": null,
+      "fx_date": null,
+      "amount_normalized_cny": 30000000,
+      "ratio": 1.0,
+      "ratio_basis": "CARRIER_NET_ASSETS",
+      "report_date": "2026-09-30",
+      "disclosure_scope": "FULL_PORTFOLIO",
+      "source_evidence_id": "EV-0003",
+      "page_number": "8",
+      "table_ref": "表2 第1行",
+      "extraction_method": "PDF_TABLE",
+      "extraction_confidence": "HIGH",
+      "look_through_status": "FULL",
+      "status_scope": "信托全称写法",
+      "verification_status": "PASS",
+      "canonical_key": "BOND:102600001",
+      "canonical_key_version": "1.1",
+      "risk_flags": [
+        "R01"
+      ],
+      "tags": [],
+      "notes": "与 AST-0001 为同一债券的不同名称写法，形成多路径。",
+      "evidence_ids": [
+        "EV-0003",
+        "EV-0004"
+      ],
+      "x_extensions": {}
+    },
+    {
+      "asset_id": "AST-0004",
+      "asset_name_raw": "某虚构高收益债",
+      "asset_class": "B07",
+      "node_type": "BOND",
+      "parent_product_id": "PRD-0001",
+      "issuer_name": null,
+      "issuer_entity_id": null,
+      "guarantor_name": null,
+      "guarantor_entity_id": null,
+      "carrier_net_assets": null,
+      "issuer_sector": "UNKNOWN",
+      "issuer_sector_status": "UNKNOWN",
+      "bond_code": "102600099",
+      "bond_code_type": "CN_INTERBANK",
+      "rating": null,
+      "rating_agency": null,
+      "rating_date": null,
+      "region_code": null,
+      "industry_code": null,
+      "maturity_date": null,
+      "amount": 20000000,
+      "amount_unit": "YUAN",
+      "currency": "CNY",
+      "fx_rate_to_cny": null,
+      "fx_date": null,
+      "amount_normalized_cny": 20000000,
+      "ratio": 0.0667,
+      "ratio_basis": "NET_ASSETS",
+      "report_date": "2026-09-30",
+      "disclosure_scope": "PARTIAL",
+      "source_evidence_id": "EV-0002",
+      "page_number": "5",
+      "table_ref": "表1 第3行",
+      "extraction_method": "MODEL_INFERENCE",
+      "extraction_confidence": "LOW",
+      "look_through_status": "UNDISCLOSED",
+      "status_scope": "原文无法定位",
+      "verification_status": "FAIL",
+      "canonical_key": "BOND:102600099",
+      "canonical_key_version": "1.1",
+      "risk_flags": [],
+      "tags": [],
+      "notes": "疑似编造持仓。",
+      "evidence_ids": [
+        "EV-0002"
+      ],
+      "x_extensions": {}
+    },
+    {
+      "asset_id": "AST-0005",
+      "asset_name_raw": "银行存款",
+      "asset_class": "A01",
+      "node_type": "DEPOSIT",
+      "parent_product_id": "PRD-0001",
+      "issuer_name": "某银行股份有限公司",
+      "issuer_entity_id": null,
+      "guarantor_name": null,
+      "guarantor_entity_id": null,
+      "carrier_net_assets": null,
+      "issuer_sector": "FINANCIAL_INSTITUTION",
+      "issuer_sector_status": "CONFIRMED",
+      "bond_code": null,
+      "bond_code_type": "NONE",
+      "rating": null,
+      "rating_agency": null,
+      "rating_date": null,
+      "region_code": null,
+      "industry_code": null,
+      "maturity_date": null,
+      "amount": 10000000,
+      "amount_unit": "YUAN",
+      "currency": "CNY",
+      "fx_rate_to_cny": null,
+      "fx_date": null,
+      "amount_normalized_cny": 10000000,
+      "ratio": 0.0333,
+      "ratio_basis": "NET_ASSETS",
+      "report_date": "2026-09-30",
+      "disclosure_scope": "PARTIAL",
+      "source_evidence_id": "EV-0002",
+      "page_number": "5",
+      "table_ref": "表1 第4行",
+      "extraction_method": "PDF_TABLE",
+      "extraction_confidence": "HIGH",
+      "look_through_status": "NOT_APPLICABLE",
+      "status_scope": "现金类",
+      "verification_status": "PASS",
+      "canonical_key": "A01:银行存款",
+      "canonical_key_version": "1.1",
+      "risk_flags": [],
+      "tags": [],
+      "notes": "",
+      "evidence_ids": [
+        "EV-0002"
+      ],
+      "x_extensions": {}
+    }
+  ],
+  "relationships": [
+    {
+      "relationship_id": "REL-0001",
+      "relation_type": "INVESTS_IN",
+      "from_node": "PRD-0001",
+      "to_node": "AST-0001",
+      "from_node_type": "PRODUCT",
+      "to_node_type": "BOND",
+      "amount": 40000000,
+      "amount_unit": "YUAN",
+      "ratio": 0.1333,
+      "ratio_basis": "NET_ASSETS",
+      "report_date": "2026-09-30",
+      "status": "FULL",
+      "status_scope": "",
+      "evidence_ids": [
+        "EV-0002"
+      ],
+      "notes": "",
+      "x_extensions": {}
+    },
+    {
+      "relationship_id": "REL-0002",
+      "relation_type": "INVESTS_IN",
+      "from_node": "PRD-0001",
+      "to_node": "AST-0002",
+      "from_node_type": "PRODUCT",
+      "to_node_type": "TRUST",
+      "amount": 30000000,
+      "amount_unit": "YUAN",
+      "ratio": 0.1,
+      "ratio_basis": "NET_ASSETS",
+      "report_date": "2026-09-30",
+      "status": "FULL",
+      "status_scope": "",
+      "evidence_ids": [
+        "EV-0002"
+      ],
+      "notes": "",
+      "x_extensions": {}
+    },
+    {
+      "relationship_id": "REL-0003",
+      "relation_type": "INVESTS_IN",
+      "from_node": "PRD-0001",
+      "to_node": "AST-0004",
+      "from_node_type": "PRODUCT",
+      "to_node_type": "BOND",
+      "amount": 20000000,
+      "amount_unit": "YUAN",
+      "ratio": 0.0667,
+      "ratio_basis": "NET_ASSETS",
+      "report_date": "2026-09-30",
+      "status": "UNDISCLOSED",
+      "status_scope": "原文无此持仓",
+      "evidence_ids": [
+        "EV-0002"
+      ],
+      "notes": "",
+      "x_extensions": {}
+    },
+    {
+      "relationship_id": "REL-0004",
+      "relation_type": "INVESTS_IN",
+      "from_node": "PRD-0001",
+      "to_node": "AST-0005",
+      "from_node_type": "PRODUCT",
+      "to_node_type": "DEPOSIT",
+      "amount": 10000000,
+      "amount_unit": "YUAN",
+      "ratio": 0.0333,
+      "ratio_basis": "NET_ASSETS",
+      "report_date": "2026-09-30",
+      "status": "NOT_APPLICABLE",
+      "status_scope": "现金",
+      "evidence_ids": [
+        "EV-0002"
+      ],
+      "notes": "",
+      "x_extensions": {}
+    },
+    {
+      "relationship_id": "REL-0005",
+      "relation_type": "INVESTS_IN",
+      "from_node": "AST-0002",
+      "to_node": "AST-0003",
+      "from_node_type": "TRUST",
+      "to_node_type": "BOND",
+      "amount": 30000000,
+      "amount_unit": "YUAN",
+      "ratio": 1.0,
+      "ratio_basis": "CARRIER_NET_ASSETS",
+      "report_date": "2026-09-30",
+      "status": "FULL",
+      "status_scope": "信托全部净资产",
+      "evidence_ids": [
+        "EV-0003"
+      ],
+      "notes": "",
+      "x_extensions": {}
+    },
+    {
+      "relationship_id": "REL-0006",
+      "relation_type": "ISSUED_BY",
+      "from_node": "AST-0001",
+      "to_node": "ENT-0001",
+      "from_node_type": "BOND",
+      "to_node_type": "ISSUER",
+      "amount": null,
+      "amount_unit": "YUAN",
+      "ratio": null,
+      "ratio_basis": "UNKNOWN",
+      "report_date": "2026-09-30",
+      "status": "IDENTIFIED",
+      "evidence_ids": [
+        "EV-0003"
+      ],
+      "notes": "",
+      "x_extensions": {}
+    },
+    {
+      "relationship_id": "REL-0007",
+      "relation_type": "ISSUED_BY",
+      "from_node": "AST-0003",
+      "to_node": "ENT-0001",
+      "from_node_type": "BOND",
+      "to_node_type": "ISSUER",
+      "amount": null,
+      "amount_unit": "YUAN",
+      "ratio": null,
+      "ratio_basis": "UNKNOWN",
+      "report_date": "2026-09-30",
+      "status": "IDENTIFIED",
+      "evidence_ids": [
+        "EV-0003"
+      ],
+      "notes": "",
+      "x_extensions": {}
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "EV-0001",
+      "source_name": "稳健增利A产品说明书（虚构）",
+      "source_type": "ISSUER_DISCLOSURE",
+      "source_tier": "P1",
+      "source_url": "https://example.com/flt/case-005/EV-0001",
+      "source_locator": "fixture://case-005/EV-0001",
+      "publication_date": "2025-03-01",
+      "report_date": null,
+      "access_date": "2026-12-10",
+      "page_number": "封面",
+      "table_ref": null,
+      "original_text": "产品名称：某银行稳健增利A；登记编码：TEST-Z2026000005A。",
+      "translation": null,
+      "related_asset_id": "PRD-0001",
+      "supported_claim": "产品名称与登记编码",
+      "claim_type": "PRODUCT_IDENTITY",
+      "evidence_level": "E1",
+      "verification_status": "PASS",
+      "link_status": "LIVE",
+      "retrieved_by": "RUN-0001",
+      "archive": {
+        "file_path": "evidence/case-005-identity-and-fabrication/EV-0001.txt",
+        "sha256": "a8880ca3f32427f765de5576e651da9a1204aa966c5044d74d5d2dc2f4457d76",
+        "captured_at": "2026-12-10T10:00:00+08:00",
+        "mime_type": "text/plain",
+        "bytes": 272
+      },
+      "date_notes": "",
+      "quote_is_verbatim": true,
+      "conflict_ids": [],
+      "status": "ARCHIVED",
+      "notes": "虚构",
+      "x_extensions": {}
+    },
+    {
+      "evidence_id": "EV-0002",
+      "source_name": "稳健增利A 2026Q3季报（虚构）",
+      "source_type": "ISSUER_DISCLOSURE",
+      "source_tier": "P1",
+      "source_url": "https://example.com/flt/case-005/EV-0002",
+      "source_locator": "fixture://case-005/EV-0002",
+      "publication_date": "2026-11-05",
+      "report_date": "2026-09-30",
+      "access_date": "2026-12-10",
+      "page_number": "5",
+      "table_ref": "表1",
+      "original_text": "持仓：某城投债（简称A）（102600001）0.40 亿元；稳利1号集合资金信托计划 0.30 亿元；银行存款 0.10 亿元。产品净资产 3.00 亿元。",
+      "translation": null,
+      "related_asset_id": "PRD-0001",
+      "supported_claim": "直接持仓与净资产",
+      "claim_type": "HOLDING_AMOUNT",
+      "evidence_level": "E2",
+      "verification_status": "PASS",
+      "link_status": "LIVE",
+      "retrieved_by": "RUN-0001",
+      "archive": {
+        "file_path": "evidence/case-005-identity-and-fabrication/EV-0002.txt",
+        "sha256": "c6bbfd14637bab0c54e3bb3806c7b32111bf533a959904f7063384e64bc6348f",
+        "captured_at": "2026-12-10T10:00:00+08:00",
+        "mime_type": "text/plain",
+        "bytes": 365
+      },
+      "date_notes": "",
+      "quote_is_verbatim": true,
+      "conflict_ids": [],
+      "status": "ARCHIVED",
+      "notes": "原文没有“某虚构高收益债”。",
+      "x_extensions": {}
+    },
+    {
+      "evidence_id": "EV-0003",
+      "source_name": "稳利1号信托计划2026Q3管理报告（虚构）",
+      "source_type": "ISSUER_DISCLOSURE",
+      "source_tier": "P1",
+      "source_url": "https://example.com/flt/case-005/EV-0003",
+      "source_locator": "fixture://case-005/EV-0003",
+      "publication_date": "2026-10-25",
+      "report_date": "2026-09-30",
+      "access_date": "2026-12-10",
+      "page_number": "8",
+      "table_ref": "表2",
+      "original_text": "稳利1号集合资金信托计划净资产 0.30 亿元，全部持有某市城投建设债券A（全称）（102600001），金额 0.30 亿元。",
+      "translation": null,
+      "related_asset_id": "AST-0002",
+      "supported_claim": "信托净资产与底层债券全称",
+      "claim_type": "HOLDING_AMOUNT",
+      "evidence_level": "E2",
+      "verification_status": "PASS",
+      "link_status": "LIVE",
+      "retrieved_by": "RUN-0001",
+      "archive": {
+        "file_path": "evidence/case-005-identity-and-fabrication/EV-0003.txt",
+        "sha256": "3cc6c31e90db2251923cd1f50995e6551ab0ce640c8c246708354cf088ae4b04",
+        "captured_at": "2026-12-10T10:00:00+08:00",
+        "mime_type": "text/plain",
+        "bytes": 356
+      },
+      "date_notes": "",
+      "quote_is_verbatim": true,
+      "conflict_ids": [],
+      "status": "ARCHIVED",
+      "notes": "",
+      "x_extensions": {}
+    },
+    {
+      "evidence_id": "EV-0004",
+      "source_name": "某市城投集团跟踪评级报告（虚构）",
+      "source_type": "RATING_REPORT",
+      "source_tier": "P3",
+      "source_url": "https://example.com/flt/case-005/EV-0004",
+      "source_locator": "fixture://case-005/EV-0004",
+      "publication_date": "2026-07-01",
+      "report_date": "2025-12-31",
+      "access_date": "2026-12-10",
+      "page_number": "8",
+      "table_ref": "表4",
+      "original_text": "某市国资委持股 100%；基础设施代建收入占营业收入 72%。",
+      "translation": null,
+      "related_asset_id": "ENT-0001",
+      "supported_claim": "城投认定股权与业务维度",
+      "claim_type": "CHENGTOU_CLASSIFICATION",
+      "evidence_level": "E2",
+      "verification_status": "PASS",
+      "link_status": "LIVE",
+      "retrieved_by": "RUN-0001",
+      "archive": {
+        "file_path": "evidence/case-005-identity-and-fabrication/EV-0004.txt",
+        "sha256": "3b907ab613f2f1b0fa3d19f0e593d7be0268f2801610f432c9c2038fe3f09e1d",
+        "captured_at": "2026-12-10T10:00:00+08:00",
+        "mime_type": "text/plain",
+        "bytes": 277
+      },
+      "date_notes": "",
+      "quote_is_verbatim": true,
+      "conflict_ids": [],
+      "status": "ARCHIVED",
+      "notes": "",
+      "x_extensions": {}
+    }
+  ],
+  "risks": [
+    {
+      "risk_id": "RSK-0001",
+      "category": "R01",
+      "title": "城投债券敞口（直接+信托穿透）",
+      "exposure_asset_ids": [
+        "AST-0001",
+        "AST-0003"
+      ],
+      "exposure_amount": 70000000,
+      "exposure_ratio": 0.2333,
+      "ratio_denominator": "NET_ASSETS",
+      "confidence": "CONFIRMED",
+      "classification_dimensions": [
+        {
+          "dimension": "D1",
+          "finding": "某市国资委持股 100%",
+          "met": true,
+          "evidence_ids": [
+            "EV-0004"
+          ]
+        },
+        {
+          "dimension": "D2",
+          "finding": "基础设施代建收入占 72%",
+          "met": true,
+          "evidence_ids": [
+            "EV-0004"
+          ]
+        }
+      ],
+      "evidence_ids": [
+        "EV-0003",
+        "EV-0004"
+      ],
+      "as_of_date": "2026-12-12",
+      "status": "OPEN",
+      "notes": "同一债券两条路径，金额不重复加总。",
+      "x_extensions": {}
+    }
+  ],
+  "verifications": [],
+  "verification_summary": {
+    "total": 0,
+    "pass": 0,
+    "fail": 0,
+    "partial": 0,
+    "not_verifiable": 0,
+    "conflict": 0,
+    "gate": "PENDING",
+    "rounds": [],
+    "converged": false
+  },
+  "coverage": {
+    "denominator_basis": "PRODUCT_NET_ASSETS",
+    "disclosure_scope": "PARTIAL",
+    "coverage_label": "COVERAGE_OF_NET_ASSETS",
+    "total_accountable": 300000000,
+    "penetrated_amount": 80000000,
+    "unpenetrable_amount": 20000000,
+    "undisclosed_amount": 200000000,
+    "identified_amount": 100000000,
+    "identified_ratio": 0.3333,
+    "penetrated_ratio": 0.2667,
+    "unpenetrable_ratio": 0.0667,
+    "undisclosed_ratio": 0.6667,
+    "calculation_notes": "同一债券两条路径均穿透；虚构债券计入无法穿透；其余 2 亿元未披露。",
+    "calculated_at": "2026-12-12"
+  },
+  "gaps": [
+    {
+      "gap_id": "GAP-0001",
+      "scope": "ASSET",
+      "target_id": "AST-0004",
+      "description": "资产名称与代码均无法在原文定位，疑似编造",
+      "amount": 20000000,
+      "ratio": 0.0667,
+      "reason_code": "UNDISCLOSED",
+      "attempted_paths": [
+        "季报",
+        "产品公告",
+        "托管行对账单"
+      ],
+      "status": "OPEN",
+      "evidence_ids": [
+        "EV-0002"
+      ]
+    },
+    {
+      "gap_id": "GAP-0002",
+      "scope": "PRODUCT",
+      "target_id": "PRD-0001",
+      "description": "季报未披露的其余资产",
+      "amount": 200000000,
+      "ratio": 0.6667,
+      "reason_code": "UNDISCLOSED",
+      "attempted_paths": [
+        "季报",
+        "半年报"
+      ],
+      "status": "OPEN",
+      "evidence_ids": [
+        "EV-0002"
+      ]
+    }
+  ],
+  "history": [
+    {
+      "report_date": "2026-06-30",
+      "source": "2026Q2 季报",
+      "net_assets": 295000000,
+      "positions": [
+        {
+          "canonical_key": "BOND:102600001",
+          "asset_name": "某城投债（简称A）",
+          "amount": 39000000,
+          "ratio": 0.1322
+        }
+      ],
+      "coverage": {
+        "penetrated_ratio": 0.26
+      },
+      "notes": ""
+    }
+  ],
+  "runs": [
+    {
+      "run_id": "RUN-0001",
+      "platform": "fixture",
+      "model": "synthetic-case-generator",
+      "skill_version": "1.1.0",
+      "schema_version": "1.1.0",
+      "mode": "L1",
+      "started_at": "2026-12-10T09:00:00+08:00",
+      "ended_at": "2026-12-10T09:20:00+08:00",
+      "operator": "generate",
+      "changes": [
+        "创建身份与名称案例"
+      ],
+      "verification_ids": [],
+      "notes": "教学用虚构案例"
+    }
+  ],
+  "capabilities": {
+    "web_search": true,
+    "url_read": true,
+    "pdf_text": true,
+    "ocr": false,
+    "code_exec": true,
+    "file_write": true,
+    "missing": [
+      "ocr"
+    ],
+    "notes": ""
+  },
+  "limitations": [
+    "同系列产品名称相似，需按登记编码分列。",
+    "存在无法定位的疑似编造持仓。",
+    "教学用虚构数据。"
+  ],
+  "x_extensions": {}
+}

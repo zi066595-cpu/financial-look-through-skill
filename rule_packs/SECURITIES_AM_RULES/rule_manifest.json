@@ -1,0 +1,79 @@
+{
+  "rule_pack_id": "SECURITIES_AM_RULES",
+  "rule_pack_version": "1.2.2",
+  "coverage_id": "C10",
+  "display_name": "券商资管计划规则包（C10）",
+  "rule_pack_status": "RULE_COMPLETE",
+  "applicable_product_types": [
+    "SECURITIES_AM",
+    "BROKER_AM_PLAN",
+    "COLLECTIVE_AM",
+    "SINGLE_AM"
+  ],
+  "applicable_node_types": [
+    "PRODUCT",
+    "CARRIER",
+    "AM_PLAN"
+  ],
+  "excluded_product_types": [],
+  "dependencies": [
+    "UNIFIED_ASSET_MODEL",
+    "CORE_VERIFIER"
+  ],
+  "mandatory_sections": [
+    "身份与法律形式",
+    "分类证据",
+    "官方来源",
+    "必检文件",
+    "资产提取",
+    "载体与嵌套识别",
+    "递归穿透",
+    "金额币种估值日份额",
+    "发行人/债务人/担保人",
+    "风险属性与资产类型分离",
+    "缺失与无法穿透",
+    "证据引用与标准输出"
+  ],
+  "retrieval_strategy": {
+    "official_sources": [
+      "管理人（证券公司/资管子公司）官网“集合计划信息披露”栏目",
+      "基金业协会（产品备案公示，信息有限）",
+      "代销机构/托管行网站（部分计划报告镜像）",
+      "交易所/中国债券信息网（其持有债券的主档）"
+    ],
+    "expected_documents": [
+      "资产管理合同、计划说明书、风险揭示书",
+      "季度资产管理报告（资产组合、前五名持仓、份额变动、费用）",
+      "年度资产管理报告（全部持仓、关联交易）",
+      "托管人报告（份额与净值核对）"
+    ],
+    "must_prepare_plan_before_search": true
+  },
+  "extraction_strategy": "抄“期末资产组合情况”全表（含占比），再抄“前五名持仓”（代码/名称/数量/市值/占净值比）。 注意“基金”科目：可能持有公募基金/ETF，构成第二层载体。 “资产支持证券投资”科目需按 ABS 分层规则处理。 “买入返售金融资产”可为负（会计调整），负值不得当资产加入合计。",
+  "lookthrough_strategy": "典型链：资管计划 → ETF → 成份债券 → 发行人/城投主体，逐层取证。 只有前五名持仓时，剩余部分只能进 `undisclosed`。 计划净值与份额需与托管数据对齐；份额不明时不给单位敞口。",
+  "validation_rules": [
+    "V01",
+    "V02",
+    "V10",
+    "V17",
+    "V18",
+    "V20",
+    "V21",
+    "V24",
+    "V25"
+  ],
+  "supported_data_types": [
+    "amount_detail",
+    "view_type",
+    "share_status",
+    "category_asset",
+    "evidence"
+  ],
+  "known_limitations": [
+    "单一资管计划基本无公开披露",
+    "前五名之外无明细",
+    "季报日期与债券估值日可能错位"
+  ],
+  "compatibility_version": "1.2.2",
+  "implementation_notes": "AI-executed rules; 12 mandatory sections; no classifier dependency"
+}

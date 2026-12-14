@@ -1,0 +1,8 @@
+FLT FIXTURE EVIDENCE (SYNTHETIC, NOT REAL DATA)
+evidence_id: EV-0005
+source_name: 某公募债券基金2026Q3季报（虚构）
+source_type: FUND_PERIODIC_REPORT
+report_date: 2026-09-30
+page_number: 8
+---
+本产品持有某公募债券型证券投资基金 2.00 亿元，占产品净资产 20.00%；该基金净资产 4.00 亿元，本产品持有份额比例 50.00%。

@@ -1,0 +1,8 @@
+FLT FIXTURE EVIDENCE (SYNTHETIC, NOT REAL DATA)
+evidence_id: EV-0010
+source_name: 某市城投建设债券A募集说明书（虚构）
+source_type: BOND_PROSPECTUS
+report_date: None
+page_number: 15
+---
+债券名称：某市城投建设债券A，代码 102600001；发行人：某市城市建设投资集团有限公司；实际控制人为某市国资委。

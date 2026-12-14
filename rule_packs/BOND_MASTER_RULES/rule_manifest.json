@@ -1,0 +1,82 @@
+{
+  "rule_pack_id": "BOND_MASTER_RULES",
+  "rule_pack_version": "1.2.2",
+  "coverage_id": "C16",
+  "display_name": "债券主档规则包（C16）",
+  "rule_pack_status": "RULE_COMPLETE",
+  "applicable_product_types": [
+    "BOND",
+    "CREDIT_BOND",
+    "NCD",
+    "PPN",
+    "MTN",
+    "CORPORATE_BOND"
+  ],
+  "applicable_node_types": [
+    "BOND",
+    "ASSET"
+  ],
+  "excluded_product_types": [],
+  "dependencies": [
+    "UNIFIED_ASSET_MODEL",
+    "CORE_VERIFIER"
+  ],
+  "mandatory_sections": [
+    "身份与法律形式",
+    "分类证据",
+    "官方来源",
+    "必检文件",
+    "资产提取",
+    "载体与嵌套识别",
+    "递归穿透",
+    "金额币种估值日份额",
+    "发行人/债务人/担保人",
+    "风险属性与资产类型分离",
+    "缺失与无法穿透",
+    "证据引用与标准输出"
+  ],
+  "retrieval_strategy": {
+    "official_sources": [
+      "中国债券信息网（发行、付息、兑付、评级）",
+      "上海清算所（登记、托管、付息）",
+      "上海/深圳证券交易所（公司债公告）",
+      "中国货币网（同业存单发行计划）",
+      "发行人官网/评级机构报告（主体属性）"
+    ],
+    "expected_documents": [
+      "发行公告、募集说明书",
+      "付息/兑付公告（含发行人抬头）",
+      "跟踪评级报告",
+      "持有人会议公告（重大事项）",
+      "担保函/增信文件（若有）"
+    ],
+    "must_prepare_plan_before_search": true
+  },
+  "extraction_strategy": "提取债券要素表：代码、简称、类型、发行量、期限、票面、起息/到期、付息频率、担保。 记录“面额”与“市值”两个口径，永远分列；面额=张数×100 元（多数情况）。 含权条款（回售/赎回/调整票面）必须记录，影响期限判断。 城投类债券要记录“募集资金用途”，用途是城投属性的辅助证据而非充分证据。",
+  "lookthrough_strategy": "债券节点止于发行人（+担保人），不需要再穿。 发行人若为持股平台/SPV，需要继续到实际经营主体。 同一发行人多只债券按发行人归集敞口，但逐笔保留。",
+  "validation_rules": [
+    "V01",
+    "V02",
+    "V10",
+    "V17",
+    "V18",
+    "V20",
+    "V21",
+    "V24",
+    "V25"
+  ],
+  "supported_data_types": [
+    "amount_detail",
+    "view_type",
+    "share_status",
+    "category_asset",
+    "evidence"
+  ],
+  "known_limitations": [
+    "部分债券（PPN、私募债）主档公开程度低",
+    "历史发行人与现发行人承继关系常不明确",
+    "面额/市值口径易混"
+  ],
+  "compatibility_version": "1.2.2",
+  "implementation_notes": "AI-executed rules; 12 mandatory sections; no classifier dependency"
+}

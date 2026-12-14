@@ -1,0 +1,8 @@
+FLT FIXTURE EVIDENCE (SYNTHETIC, NOT REAL DATA)
+evidence_id: EV-0003
+source_name: 某市城投集团债券募集说明书（虚构）
+source_type: BOND_PROSPECTUS
+report_date: None
+page_number: 12
+---
+某市城投建设债券A1（102610001）、A2（102610002）、A3（102610003）发行人均为某市城市建设投资集团有限公司；实际控制人为某市国资委，主营基础设施代建。

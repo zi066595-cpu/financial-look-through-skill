@@ -1,0 +1,8 @@
+FLT FIXTURE EVIDENCE (SYNTHETIC, NOT REAL DATA)
+evidence_id: EV-0008
+source_name: 某置业2025年年度报告（虚构）
+source_type: AUDIT_REPORT
+report_date: 2025-12-31
+page_number: 30
+---
+某置业发展有限公司房地产开发销售收入占营业收入 76%。

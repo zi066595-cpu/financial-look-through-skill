@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:flt:schema:product_classification:1.2",
+  "title": "FLT Product Type Classification",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "product_type_l1",
+    "product_type_l2",
+    "product_attributes",
+    "classification_status",
+    "classification_confidence",
+    "classification_evidence",
+    "classification_basis",
+    "classification_timestamp"
+  ],
+  "properties": {
+    "product_type_l1": {
+      "type": "string",
+      "enum": [
+        "BANK_WEALTH_MANAGEMENT",
+        "PUBLIC_MUTUAL_FUND",
+        "TRUST_PRODUCT",
+        "SECURITIES_ASSET_MANAGEMENT",
+        "INSURANCE_ASSET_MANAGEMENT",
+        "PRIVATE_FUND",
+        "REIT",
+        "BOND",
+        "STOCK",
+        "CASH_AND_DEPOSIT",
+        "STRUCTURED_PRODUCT",
+        "OTHER_FINANCIAL_PRODUCT"
+      ]
+    },
+    "product_type_l2": {
+      "type": "string"
+    },
+    "product_attributes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "classification_status": {
+      "type": "string",
+      "enum": [
+        "CONFIRMED",
+        "PROBABLE",
+        "AMBIGUOUS",
+        "CONFLICTED",
+        "UNAVAILABLE"
+      ]
+    },
+    "classification_confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "classification_evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "classification_basis": {
+      "type": "string"
+    },
+    "classification_timestamp": {
+      "type": "string"
+    },
+    "selected_rule_pack": {
+      "type": "string"
+    },
+    "classification_history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "rule_pack_id": "ETF_RULES",
+  "rule_pack_version": "1.2.2",
+  "coverage_id": "C06",
+  "display_name": "ETF 规则包（C06）",
+  "rule_pack_status": "RULE_COMPLETE",
+  "applicable_product_types": [
+    "ETF",
+    "EXCHANGE_TRADED_FUND",
+    "INDEX_ETF",
+    "BOND_ETF",
+    "CROSS_BORDER_ETF"
+  ],
+  "applicable_node_types": [
+    "PRODUCT",
+    "ETF"
+  ],
+  "excluded_product_types": [],
+  "dependencies": [
+    "UNIFIED_ASSET_MODEL",
+    "CORE_VERIFIER"
+  ],
+  "mandatory_sections": [
+    "身份与法律形式",
+    "分类证据",
+    "官方来源",
+    "必检文件",
+    "资产提取",
+    "载体与嵌套识别",
+    "递归穿透",
+    "金额币种估值日份额",
+    "发行人/债务人/担保人",
+    "风险属性与资产类型分离",
+    "缺失与无法穿透",
+    "证据引用与标准输出"
+  ],
+  "retrieval_strategy": {
+    "official_sources": [
+      "证券交易所（上市公告、PCF 申赎清单、定期报告）",
+      "基金管理人官网（季报/年报、PCF 文件）",
+      "中证指数/国证指数官网（指数编制方案与成份）",
+      "中国证监会基金电子披露网站"
+    ],
+    "expected_documents": [
+      "基金合同、招募说明书、上市公告书",
+      "季度报告（资产组合、前十名持仓/前五名债券）",
+      "半年度/年度报告（全部持仓、跟踪误差、抽样说明）",
+      "PCF（申购赎回清单，日频）——反映申赎组合，不等于全部持仓",
+      "指数编制方案与成份调整公告"
+    ],
+    "must_prepare_plan_before_search": true
+  },
+  "extraction_strategy": "先取资产组合（股票/债券/基金/现金），再取前十名持仓；债券 ETF 取前五名债券。 跨境 ETF 的境外持仓可能延迟披露或按托管行报表汇总，需标注披露时滞。 PCF 是“申赎篮子”，含现金替代与溢价设置，不能直接当持仓表；只能作交叉校验。 抽样复制的 ETF，其持仓与指数成份存在系统性偏离，必须披露偏离原因。",
+  "lookthrough_strategy": "ETF 的下一层是证券（股票/债券）；债券需进债券主档，股票需确认发行人。 债券 ETF 常只披露前五名债券，剩余进 `undisclosed`。 跨境 ETF 的境外持仓若只给国家/行业分布，止于类别层。",
+  "validation_rules": [
+    "V01",
+    "V02",
+    "V10",
+    "V17",
+    "V18",
+    "V20",
+    "V21",
+    "V24",
+    "V25"
+  ],
+  "supported_data_types": [
+    "amount_detail",
+    "view_type",
+    "share_status",
+    "category_asset",
+    "evidence"
+  ],
+  "known_limitations": [
+    "前五/前十之外无逐笔，残差不可精确拆分",
+    "PCF 与持仓是不同概念，易混用",
+    "跨境 ETF 披露存在时滞"
+  ],
+  "compatibility_version": "1.2.2",
+  "implementation_notes": "AI-executed rules; 12 mandatory sections; no classifier dependency"
+}

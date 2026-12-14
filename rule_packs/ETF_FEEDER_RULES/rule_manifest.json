@@ -1,0 +1,76 @@
+{
+  "rule_pack_id": "ETF_FEEDER_RULES",
+  "rule_pack_version": "1.2.2",
+  "coverage_id": "C07",
+  "display_name": "ETF 联接基金规则包（C07）",
+  "rule_pack_status": "RULE_COMPLETE",
+  "applicable_product_types": [
+    "ETF_FEEDER",
+    "FEEDER_FUND",
+    "ETF_LINK_FUND"
+  ],
+  "applicable_node_types": [
+    "PRODUCT",
+    "FEEDER"
+  ],
+  "excluded_product_types": [],
+  "dependencies": [
+    "UNIFIED_ASSET_MODEL",
+    "CORE_VERIFIER"
+  ],
+  "mandatory_sections": [
+    "身份与法律形式",
+    "分类证据",
+    "官方来源",
+    "必检文件",
+    "资产提取",
+    "载体与嵌套识别",
+    "递归穿透",
+    "金额币种估值日份额",
+    "发行人/债务人/担保人",
+    "风险属性与资产类型分离",
+    "缺失与无法穿透",
+    "证据引用与标准输出"
+  ],
+  "retrieval_strategy": {
+    "official_sources": [
+      "基金管理人官网定期报告",
+      "证券交易所（目标 ETF 的上市公告与定期报告）",
+      "中国证监会基金电子披露网站"
+    ],
+    "expected_documents": [
+      "联接基金合同、招募说明书（目标 ETF 条款）",
+      "联接基金季报（资产组合、期末投资目标基金明细、份额变动）",
+      "目标 ETF 季报/年报（实际持仓）",
+      "目标 ETF 的 PCF（如需核对申赎结构）"
+    ],
+    "must_prepare_plan_before_search": true
+  },
+  "extraction_strategy": "先取联接基金资产组合（基金投资/股票/债券/现金），再取“投资目标基金明细”一行（名称/类型/运作方式/管理人/公允价值/占净值比）。 联接基金可能直接持有少量成份股（替代部分申赎），这部分是独立资产，不得并入目标 ETF。 C 类份额与 A 类份额规模不同但投向相同，敞口按份额类别分别计算。",
+  "lookthrough_strategy": "两层结构固定：联接 → 目标 ETF → 成份证券。 进入目标 ETF 后必须有该 ETF 自身报告期的持仓证据；只有联接基金季报不够。 目标 ETF 持仓不可得时，止于 `IDENTIFICATION_ONLY`，不得用指数成份冒充。",
+  "validation_rules": [
+    "V01",
+    "V02",
+    "V10",
+    "V17",
+    "V18",
+    "V20",
+    "V21",
+    "V24",
+    "V25"
+  ],
+  "supported_data_types": [
+    "amount_detail",
+    "view_type",
+    "share_status",
+    "category_asset",
+    "evidence"
+  ],
+  "known_limitations": [
+    "两层结构极易重复计量",
+    "目标 ETF 持仓需另行取证",
+    "份额类别（A/C）规模差异影响敞口"
+  ],
+  "compatibility_version": "1.2.2",
+  "implementation_notes": "AI-executed rules; 12 mandatory sections; no classifier dependency"
+}

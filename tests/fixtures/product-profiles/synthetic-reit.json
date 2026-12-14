@@ -1,0 +1,43 @@
+{
+  "dossier_id": "SYN-REIT-001",
+  "schema_version": "1.2.0",
+  "data_quality_flag": "SYNTHETIC_CONTRACT_FIXTURE_NOT_REAL",
+  "as_of_date": "2026-12-12",
+  "subject_product_id": "PRD-SYN-REIT-001",
+  "producer": {
+    "platform": "SYNTHETIC",
+    "model": "CONTRACT_TEST"
+  },
+  "products": [
+    {
+      "product_id": "PRD-SYN-REIT-001",
+      "product_name": "合成基础设施REIT",
+      "product_type": "REIT_FUND",
+      "report_date": "2026-09-30",
+      "net_assets": 2000000000,
+      "disclosure_scope": "FULL_PORTFOLIO",
+      "freshness_status": "CURRENT"
+    }
+  ],
+  "product_classification": {
+    "product_type_l1": "PUBLIC_MUTUAL_FUND",
+    "product_type_l2": "REIT_FUND",
+    "classification_status": "CONFIRMED",
+    "classification_confidence": 0.9,
+    "classification_evidence": [
+      "EV-SYN-1"
+    ],
+    "classification_basis": "合成夹具，仅测试规则"
+  },
+  "assets": [],
+  "reit_profile": {
+    "fund_code": "508001",
+    "property_type": "产业园区",
+    "property_count": 2,
+    "valuation_amount": 2500000000,
+    "net_assets": 2000000000,
+    "occupancy_rate": 0.92,
+    "distribution_rate": 0.95,
+    "report_date": "2026-09-30"
+  }
+}

@@ -1,0 +1,8 @@
+FLT FIXTURE EVIDENCE (SYNTHETIC, NOT REAL DATA)
+evidence_id: EV-0006
+source_name: 发行人名称检索结果（虚构）
+source_type: OTHER_WEB
+report_date: None
+page_number: None
+---
+检索“某市城市建设投资集团有限公司”发现两个近似主体名称，公开资料未明确债券C的发行人，存在多个候选。

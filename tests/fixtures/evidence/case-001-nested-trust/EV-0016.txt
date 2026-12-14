@@ -1,0 +1,8 @@
+FLT FIXTURE EVIDENCE (SYNTHETIC, NOT REAL DATA)
+evidence_id: EV-0016
+source_name: 稳健增利1号2026-09-30净值公告（虚构）
+source_type: ISSUER_DISCLOSURE
+report_date: 2026-09-30
+page_number: 净值公告
+---
+截至 2026-09-30，稳健增利1号产品净资产为 10.00 亿元，总资产 10.10 亿元。

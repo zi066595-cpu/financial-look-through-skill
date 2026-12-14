@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.venv/
+venv/
+.eggs/
+*.egg-info/
+
+# 构建/复核产物（本机路径相关，不入库）
+PACKAGE-VERIFY.json
+reports/PACKAGE-VERIFY.json
+*.zip
+*.docx
+
+# 测试运行时生成的报告与冷重建产物（每次跑 tests 都会重写，不入库）
+tests/*-test-report.json
+tests/reports/
+
+# 编辑器与系统
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini

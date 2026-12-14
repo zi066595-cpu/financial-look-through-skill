@@ -1,0 +1,455 @@
+{
+ "index_version": "1.0.0",
+ "generated_at": "2026-12-13",
+ "generated_from": "rule_packs/*/rule_manifest.json",
+ "note": "规则包词表与加载入口。只登记包身份、路径、版本、状态、适用范围与依赖；不含分类、路由或风险判断逻辑。规则包由 AI 选择，程序只按 pack_id 加载。",
+ "pack_count": 17,
+ "packs": [
+  {
+   "pack_id": "ABS_RULES",
+   "path": "rule_packs/ABS_RULES",
+   "rules_file": "rule_packs/ABS_RULES/RULES.md",
+   "manifest": "rule_packs/ABS_RULES/rule_manifest.json",
+   "version": "1.2.2",
+   "status": "RULE_COMPLETE",
+   "coverage_id": "C15",
+   "display_name": "ABS/结构化产品规则包（C15）",
+   "applies_to": [
+    "ABS",
+    "ASSET_BACKED_SECURITY",
+    "STRUCTURED_PRODUCT",
+    "NPL_ABS",
+    "ABN"
+   ],
+   "node_types": [
+    "PRODUCT",
+    "ABS",
+    "TRANCHE"
+   ],
+   "dependencies": [
+    "UNIFIED_ASSET_MODEL",
+    "CORE_VERIFIER"
+   ],
+   "rules_sha256": "fe47c997fea013453cf75132ed65c5ccc8be2c6b8dc7ad66b68170ae01b208ae",
+   "rules_bytes": 4767
+  },
+  {
+   "pack_id": "BANK_WEALTH_RULES",
+   "path": "rule_packs/BANK_WEALTH_RULES",
+   "rules_file": "rule_packs/BANK_WEALTH_RULES/RULES.md",
+   "manifest": "rule_packs/BANK_WEALTH_RULES/rule_manifest.json",
+   "version": "1.2.2",
+   "status": "RULE_COMPLETE",
+   "coverage_id": "C01",
+   "display_name": "银行理财产品规则包（C01）",
+   "applies_to": [
+    "BANK_WEALTH",
+    "BANK_WEALTH_MANAGEMENT",
+    "FIXED_INCOME_WEALTH",
+    "EQUITY_WEALTH",
+    "HYBRID_WEALTH",
+    "CASH_MANAGEMENT_WEALTH",
+    "CLOSED_END_WEALTH",
+    "OPEN_END_WEALTH",
+    "MINIMUM_HOLDING_WEALTH"
+   ],
+   "node_types": [
+    "PRODUCT"
+   ],
+   "dependencies": [
+    "UNIFIED_ASSET_MODEL",
+    "CORE_VERIFIER"
+   ],
+   "rules_sha256": "f461c87ef69313249cc2f74fcfb702fad56de50e9f876b2ef41a06c8e87f30ab",
+   "rules_bytes": 7052
+  },
+  {
+   "pack_id": "BOND_FUND_RULES",
+   "path": "rule_packs/BOND_FUND_RULES",
+   "rules_file": "rule_packs/BOND_FUND_RULES/RULES.md",
+   "manifest": "rule_packs/BOND_FUND_RULES/rule_manifest.json",
+   "version": "1.2.2",
+   "status": "RULE_COMPLETE",
+   "coverage_id": "C04",
+   "display_name": "公募债券基金规则包（C04）",
+   "applies_to": [
+    "PUBLIC_BOND_FUND",
+    "BOND_FUND",
+    "SHORT_BOND_FUND",
+    "PURE_BOND_FUND"
+   ],
+   "node_types": [
+    "PRODUCT",
+    "FUND"
+   ],
+   "dependencies": [
+    "UNIFIED_ASSET_MODEL",
+    "CORE_VERIFIER"
+   ],
+   "rules_sha256": "d8d0ce9af2048db1298d015ac2f04ab198c574994a06063fb8a466f08e1d26bc",
+   "rules_bytes": 4732
+  },
+  {
+   "pack_id": "BOND_MASTER_RULES",
+   "path": "rule_packs/BOND_MASTER_RULES",
+   "rules_file": "rule_packs/BOND_MASTER_RULES/RULES.md",
+   "manifest": "rule_packs/BOND_MASTER_RULES/rule_manifest.json",
+   "version": "1.2.2",
+   "status": "RULE_COMPLETE",
+   "coverage_id": "C16",
+   "display_name": "债券主档规则包（C16）",
+   "applies_to": [
+    "BOND",
+    "CREDIT_BOND",
+    "NCD",
+    "PPN",
+    "MTN",
+    "CORPORATE_BOND"
+   ],
+   "node_types": [
+    "BOND",
+    "ASSET"
+   ],
+   "dependencies": [
+    "UNIFIED_ASSET_MODEL",
+    "CORE_VERIFIER"
+   ],
+   "rules_sha256": "8b3f8f83cb867adce5d833f4179dc87055959e31f6d905e3df82a232d2b7b9ee",
+   "rules_bytes": 4167
+  },
+  {
+   "pack_id": "ETF_FEEDER_RULES",
+   "path": "rule_packs/ETF_FEEDER_RULES",
+   "rules_file": "rule_packs/ETF_FEEDER_RULES/RULES.md",
+   "manifest": "rule_packs/ETF_FEEDER_RULES/rule_manifest.json",
+   "version": "1.2.2",
+   "status": "RULE_COMPLETE",
+   "coverage_id": "C07",
+   "display_name": "ETF 联接基金规则包（C07）",
+   "applies_to": [
+    "ETF_FEEDER",
+    "FEEDER_FUND",
+    "ETF_LINK_FUND"
+   ],
+   "node_types": [
+    "PRODUCT",
+    "FEEDER"
+   ],
+   "dependencies": [
+    "UNIFIED_ASSET_MODEL",
+    "CORE_VERIFIER"
+   ],
+   "rules_sha256": "ad678347788ac46ed33a2c6996f3069c1da11c28ec613d36bf9d9323d5a84ec2",
+   "rules_bytes": 4128
+  },
+  {
+   "pack_id": "ETF_RULES",
+   "path": "rule_packs/ETF_RULES",
+   "rules_file": "rule_packs/ETF_RULES/RULES.md",
+   "manifest": "rule_packs/ETF_RULES/rule_manifest.json",
+   "version": "1.2.2",
+   "status": "RULE_COMPLETE",
+   "coverage_id": "C06",
+   "display_name": "ETF 规则包（C06）",
+   "applies_to": [
+    "ETF",
+    "EXCHANGE_TRADED_FUND",
+    "INDEX_ETF",
+    "BOND_ETF",
+    "CROSS_BORDER_ETF"
+   ],
+   "node_types": [
+    "PRODUCT",
+    "ETF"
+   ],
+   "dependencies": [
+    "UNIFIED_ASSET_MODEL",
+    "CORE_VERIFIER"
+   ],
+   "rules_sha256": "85ebcfcfb4715f8dc84274c80f501b2a2213f61d84ac9dfbfdbab461752a14a2",
+   "rules_bytes": 4245
+  },
+  {
+   "pack_id": "FOF_RULES",
+   "path": "rule_packs/FOF_RULES",
+   "rules_file": "rule_packs/FOF_RULES/RULES.md",
+   "manifest": "rule_packs/FOF_RULES/rule_manifest.json",
+   "version": "1.2.2",
+   "status": "RULE_COMPLETE",
+   "coverage_id": "C08",
+   "display_name": "基金中基金（FOF）规则包（C08）",
+   "applies_to": [
+    "FOF",
+    "FUND_OF_FUNDS",
+    "TARGET_DATE_FUND",
+    "TARGET_RISK_FUND"
+   ],
+   "node_types": [
+    "PRODUCT",
+    "FOF"
+   ],
+   "dependencies": [
+    "UNIFIED_ASSET_MODEL",
+    "CORE_VERIFIER"
+   ],
+   "rules_sha256": "73c7cd8f51d8721ceb6ddf6c7c51a456d3d7ddb12f7f278e15a74f4f352eb577",
+   "rules_bytes": 4841
+  },
+  {
+   "pack_id": "GENERIC_RULES",
+   "path": "rule_packs/GENERIC_RULES",
+   "rules_file": "rule_packs/GENERIC_RULES/RULES.md",
+   "manifest": "rule_packs/GENERIC_RULES/rule_manifest.json",
+   "version": "1.2.2",
+   "status": "RULE_COMPLETE",
+   "coverage_id": "GEN",
+   "display_name": "通用兜底规则包（未知/新型结构）",
+   "applies_to": [
+    "UNKNOWN",
+    "OTHER",
+    "EMERGING_STRUCTURE"
+   ],
+   "node_types": [
+    "PRODUCT",
+    "CARRIER",
+    "ASSET"
+   ],
+   "dependencies": [
+    "UNIFIED_ASSET_MODEL",
+    "CORE_VERIFIER"
+   ],
+   "rules_sha256": "8d2935d059657a2a975a33997dcd01ba9021b123e7c9be0a4074b45af10e8f02",
+   "rules_bytes": 3573
+  },
+  {
+   "pack_id": "INSURANCE_AM_RULES",
+   "path": "rule_packs/INSURANCE_AM_RULES",
+   "rules_file": "rule_packs/INSURANCE_AM_RULES/RULES.md",
+   "manifest": "rule_packs/INSURANCE_AM_RULES/rule_manifest.json",
+   "version": "1.2.2",
+   "status": "RULE_PARTIAL",
+   "coverage_id": "C11",
+   "display_name": "保险资管产品规则包（C11）",
+   "applies_to": [
+    "INSURANCE_AM",
+    "INSURANCE_ASSET_PLAN",
+    "DEBT_INVESTMENT_PLAN",
+    "EQUITY_INVESTMENT_PLAN"
+   ],
+   "node_types": [
+    "PRODUCT",
+    "CARRIER",
+    "AM_PLAN"
+   ],
+   "dependencies": [
+    "UNIFIED_ASSET_MODEL",
+    "CORE_VERIFIER"
+   ],
+   "rules_sha256": "ba9f5e58b15e5cb40de66bf7c5c510d720eb5a96cb4ea3bcd6d064912d915308",
+   "rules_bytes": 3885
+  },
+  {
+   "pack_id": "ISSUER_ANALYSIS_RULES",
+   "path": "rule_packs/ISSUER_ANALYSIS_RULES",
+   "rules_file": "rule_packs/ISSUER_ANALYSIS_RULES/RULES.md",
+   "manifest": "rule_packs/ISSUER_ANALYSIS_RULES/rule_manifest.json",
+   "version": "1.2.2",
+   "status": "RULE_COMPLETE",
+   "coverage_id": "C16",
+   "display_name": "发行人/债务人主体分析规则包（配套 C16 等）",
+   "applies_to": [
+    "ISSUER",
+    "OBLIGOR",
+    "GUARANTOR"
+   ],
+   "node_types": [
+    "ENTITY"
+   ],
+   "dependencies": [
+    "UNIFIED_ASSET_MODEL",
+    "CORE_VERIFIER"
+   ],
+   "rules_sha256": "c2442e1297284abfccd30cf5890f59768d487bccb0f80657b2d01fa2e8f101ac",
+   "rules_bytes": 3603
+  },
+  {
+   "pack_id": "MONEY_MARKET_FUND_RULES",
+   "path": "rule_packs/MONEY_MARKET_FUND_RULES",
+   "rules_file": "rule_packs/MONEY_MARKET_FUND_RULES/RULES.md",
+   "manifest": "rule_packs/MONEY_MARKET_FUND_RULES/rule_manifest.json",
+   "version": "1.2.2",
+   "status": "RULE_COMPLETE",
+   "coverage_id": "C05",
+   "display_name": "货币市场基金规则包（C05）",
+   "applies_to": [
+    "MONEY_MARKET_FUND",
+    "MMF",
+    "CASH_MANAGEMENT_FUND"
+   ],
+   "node_types": [
+    "PRODUCT",
+    "FUND"
+   ],
+   "dependencies": [
+    "UNIFIED_ASSET_MODEL",
+    "CORE_VERIFIER"
+   ],
+   "rules_sha256": "f7eafc46b20f548cfa740eef75207a48a9329ef385d44a9a3624261d228488ae",
+   "rules_bytes": 4392
+  },
+  {
+   "pack_id": "PRIVATE_FUND_RULES",
+   "path": "rule_packs/PRIVATE_FUND_RULES",
+   "rules_file": "rule_packs/PRIVATE_FUND_RULES/RULES.md",
+   "manifest": "rule_packs/PRIVATE_FUND_RULES/rule_manifest.json",
+   "version": "1.2.2",
+   "status": "RULE_PARTIAL",
+   "coverage_id": "C12",
+   "display_name": "私募基金规则包（C12）",
+   "applies_to": [
+    "PRIVATE_FUND",
+    "PRIVATE_EQUITY",
+    "PRIVATE_SECURITIES",
+    "VENTURE_CAPITAL"
+   ],
+   "node_types": [
+    "PRODUCT",
+    "CARRIER"
+   ],
+   "dependencies": [
+    "UNIFIED_ASSET_MODEL",
+    "CORE_VERIFIER"
+   ],
+   "rules_sha256": "5c6efffefca5a93ca2b893970456fd2f4410b5b60e1534bd8b47760130ac4810",
+   "rules_bytes": 3584
+  },
+  {
+   "pack_id": "PUBLIC_FUND_RULES",
+   "path": "rule_packs/PUBLIC_FUND_RULES",
+   "rules_file": "rule_packs/PUBLIC_FUND_RULES/RULES.md",
+   "manifest": "rule_packs/PUBLIC_FUND_RULES/rule_manifest.json",
+   "version": "1.2.2",
+   "status": "RULE_COMPLETE",
+   "coverage_id": "C02,C03",
+   "display_name": "公募基金规则包（C02 股票 / C03 混合）",
+   "applies_to": [
+    "PUBLIC_EQUITY_FUND",
+    "PUBLIC_HYBRID_FUND",
+    "PUBLIC_FUND"
+   ],
+   "node_types": [
+    "PRODUCT",
+    "FUND"
+   ],
+   "dependencies": [
+    "UNIFIED_ASSET_MODEL",
+    "CORE_VERIFIER"
+   ],
+   "rules_sha256": "8860c36e144bfd64e86b8393172171592a02c1270b2dd4c250e2b8e8170d22c6",
+   "rules_bytes": 5190
+  },
+  {
+   "pack_id": "QDII_RULES",
+   "path": "rule_packs/QDII_RULES",
+   "rules_file": "rule_packs/QDII_RULES/RULES.md",
+   "manifest": "rule_packs/QDII_RULES/rule_manifest.json",
+   "version": "1.2.2",
+   "status": "RULE_PARTIAL",
+   "coverage_id": "C14",
+   "display_name": "QDII/跨境投资规则包（C14）",
+   "applies_to": [
+    "QDII",
+    "CROSS_BORDER_FUND",
+    "RQFII"
+   ],
+   "node_types": [
+    "PRODUCT",
+    "FUND"
+   ],
+   "dependencies": [
+    "UNIFIED_ASSET_MODEL",
+    "CORE_VERIFIER"
+   ],
+   "rules_sha256": "d54116210cc4fdf4b9e7522ca48f115e3d61616fb825bf101d5d3b79542527fb",
+   "rules_bytes": 3364
+  },
+  {
+   "pack_id": "REIT_RULES",
+   "path": "rule_packs/REIT_RULES",
+   "rules_file": "rule_packs/REIT_RULES/RULES.md",
+   "manifest": "rule_packs/REIT_RULES/rule_manifest.json",
+   "version": "1.2.2",
+   "status": "RULE_COMPLETE",
+   "coverage_id": "C13",
+   "display_name": "公募 REITs 规则包（C13）",
+   "applies_to": [
+    "PUBLIC_REIT",
+    "REIT",
+    "INFRASTRUCTURE_REIT"
+   ],
+   "node_types": [
+    "PRODUCT",
+    "REIT"
+   ],
+   "dependencies": [
+    "UNIFIED_ASSET_MODEL",
+    "CORE_VERIFIER"
+   ],
+   "rules_sha256": "1953b146adf7cf764e80cff308472099e2ddcb7b634b5daed0754ac391f950f0",
+   "rules_bytes": 4568
+  },
+  {
+   "pack_id": "SECURITIES_AM_RULES",
+   "path": "rule_packs/SECURITIES_AM_RULES",
+   "rules_file": "rule_packs/SECURITIES_AM_RULES/RULES.md",
+   "manifest": "rule_packs/SECURITIES_AM_RULES/rule_manifest.json",
+   "version": "1.2.2",
+   "status": "RULE_COMPLETE",
+   "coverage_id": "C10",
+   "display_name": "券商资管计划规则包（C10）",
+   "applies_to": [
+    "SECURITIES_AM",
+    "BROKER_AM_PLAN",
+    "COLLECTIVE_AM",
+    "SINGLE_AM"
+   ],
+   "node_types": [
+    "PRODUCT",
+    "CARRIER",
+    "AM_PLAN"
+   ],
+   "dependencies": [
+    "UNIFIED_ASSET_MODEL",
+    "CORE_VERIFIER"
+   ],
+   "rules_sha256": "0361b0a1bb4d3cabc4341af7a4daa333e47c94be914f0a70d975f02a7afc0eaa",
+   "rules_bytes": 5146
+  },
+  {
+   "pack_id": "TRUST_RULES",
+   "path": "rule_packs/TRUST_RULES",
+   "rules_file": "rule_packs/TRUST_RULES/RULES.md",
+   "manifest": "rule_packs/TRUST_RULES/rule_manifest.json",
+   "version": "1.2.2",
+   "status": "RULE_PARTIAL",
+   "coverage_id": "C09",
+   "display_name": "信托计划规则包（C09）",
+   "applies_to": [
+    "TRUST_PLAN",
+    "TRUST_PRODUCT",
+    "COLLECTIVE_TRUST",
+    "SINGLE_TRUST"
+   ],
+   "node_types": [
+    "TRUST",
+    "CARRIER"
+   ],
+   "dependencies": [
+    "UNIFIED_ASSET_MODEL",
+    "CORE_VERIFIER"
+   ],
+   "rules_sha256": "8e752196a736f12bba253a5e4e58a5b9c277bcef3f057b146f10ea7b12d05442",
+   "rules_bytes": 4971
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+FLT FIXTURE EVIDENCE (SYNTHETIC, NOT REAL DATA)
+evidence_id: EV-0002
+source_name: 稳健增利1号2026年三季度报告（虚构）
+source_type: ISSUER_DISCLOSURE
+report_date: 2026-09-30
+page_number: 2
+---
+本产品以固定收益类资产为主，通过信托计划与公募基金进行组合投资；报告期 2026-09-30，产品净资产 10.00 亿元。

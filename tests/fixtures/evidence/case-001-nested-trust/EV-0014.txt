@@ -1,0 +1,8 @@
+FLT FIXTURE EVIDENCE (SYNTHETIC, NOT REAL DATA)
+evidence_id: EV-0014
+source_name: 国债与政策性金融债发行信息（虚构汇编）
+source_type: EXCHANGE_FILING
+report_date: None
+page_number: 1
+---
+记账式国债（102600004）发行人为财政部；某政策性金融债（102600005）发行人为某政策性银行。

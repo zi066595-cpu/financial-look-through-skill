@@ -1,0 +1,8 @@
+FLT FIXTURE EVIDENCE (SYNTHETIC, NOT REAL DATA)
+evidence_id: EV-0001
+source_name: 某银行稳健增利1号产品说明书（虚构）
+source_type: ISSUER_DISCLOSURE
+report_date: None
+page_number: 封面
+---
+产品名称：某银行稳健增利1号净值型理财产品；产品登记编码：TEST-Z2026000001；管理人：某银行资产管理部；发行机构：某银行股份有限公司；风险等级：R3（中风险）。

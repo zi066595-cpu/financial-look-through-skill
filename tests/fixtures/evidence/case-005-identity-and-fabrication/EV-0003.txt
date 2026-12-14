@@ -1,0 +1,8 @@
+FLT FIXTURE EVIDENCE (SYNTHETIC, NOT REAL DATA)
+evidence_id: EV-0003
+source_name: 稳利1号信托计划2026Q3管理报告（虚构）
+source_type: ISSUER_DISCLOSURE
+report_date: 2026-09-30
+page_number: 8
+---
+稳利1号集合资金信托计划净资产 0.30 亿元，全部持有某市城投建设债券A（全称）（102600001），金额 0.30 亿元。

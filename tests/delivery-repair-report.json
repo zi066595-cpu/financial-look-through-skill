@@ -1,0 +1,531 @@
+{
+  "suite": "FLT v1.2.1 delivery repair regression",
+  "generated_at": "2026-12-12",
+  "total_checks": 87,
+  "passed": 87,
+  "failed": 0,
+  "checks": [
+    {
+      "check": "R01",
+      "target": "SKILL.md 无强制分类脚本前置",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "R01",
+      "target": "SKILL.md 声明 AI 主导分类",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "R01",
+      "target": "SKILL.md 声明动态再识别",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "R05",
+      "target": "REAL-ETF-511220-2026Q3/存在",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "R05",
+      "target": "REAL-ETF-511220-2026Q3/无同名嵌套",
+      "result": "PASS",
+      "detail": "产品目录下不应再出现同名目录"
+    },
+    {
+      "check": "R05",
+      "target": "REAL-ETF-511220-2026Q3/01_原始资料",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "R05",
+      "target": "REAL-ETF-511220-2026Q3/02_结构化持仓",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "R05",
+      "target": "REAL-ETF-511220-2026Q3/03_证据索引",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "R05",
+      "target": "REAL-ETF-511220-2026Q3/04_调查报告",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "R05",
+      "target": "REAL-ETF-511220-2026Q3/05_验证记录",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "R05",
+      "target": "REAL-ETF-511220-2026Q3/MANIFEST.json",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "R05",
+      "target": "REAL-ETF-511220-2026Q3/MANIFEST 路径可解析",
+      "result": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "R05",
+      "target": "REAL-ETF-511220-2026Q3/dossier 证据路径可解析",
+      "result": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "R02",
+      "target": "REAL-ETF-511220-2026Q3/archive_status 合法",
+      "result": "PASS",
+      "detail": "['EXCERPT_ARCHIVED']"
+    },
+    {
+      "check": "R02",
+      "target": "REAL-ETF-511220-2026Q3/URL 非空",
+      "result": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "R02",
+      "target": "REAL-ETF-511220-2026Q3/摘录不冒充原件",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "R02",
+      "target": "REAL-ETF-511220-2026Q3/summary 计数一致",
+      "result": "PASS",
+      "detail": "{\"evidence_count\": 7, \"original_archived\": 0, \"excerpt_archived\": 7, \"url_only\": 0, \"access_failed\": 0, \"not_available\": 0, \"pending_retrieval\": 0, \"note\": \"只有原件真实落盘才计 ORIGINAL_ARCHIVED；TXT 摘录一律 EXCERPT_ARCHIVED，摘录哈希不得冒充原件哈希。\"}"
+    },
+    {
+      "check": "R02",
+      "target": "REAL-ETF-511220-2026Q3/evidence_index 归档字段",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "R02",
+      "target": "REAL-ETF-511220-2026Q3/evidence_index 覆盖全部证据",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "R06",
+      "target": "REAL-ETF-511220-2026Q3/products 事实不变",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "R06",
+      "target": "REAL-ETF-511220-2026Q3/assets 事实不变",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "R06",
+      "target": "REAL-ETF-511220-2026Q3/cats 事实不变",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "R06",
+      "target": "REAL-ETF-511220-2026Q3/risks 事实不变",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "R06",
+      "target": "REAL-ETF-511220-2026Q3/coverage 事实不变",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "R05",
+      "target": "REAL-BOND-217022-2026Q3/存在",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "R05",
+      "target": "REAL-BOND-217022-2026Q3/无同名嵌套",
+      "result": "PASS",
+      "detail": "产品目录下不应再出现同名目录"
+    },
+    {
+      "check": "R05",
+      "target": "REAL-BOND-217022-2026Q3/01_原始资料",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "R05",
+      "target": "REAL-BOND-217022-2026Q3/02_结构化持仓",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "R05",
+      "target": "REAL-BOND-217022-2026Q3/03_证据索引",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "R05",
+      "target": "REAL-BOND-217022-2026Q3/04_调查报告",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "R05",
+      "target": "REAL-BOND-217022-2026Q3/05_验证记录",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "R05",
+      "target": "REAL-BOND-217022-2026Q3/MANIFEST.json",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "R05",
+      "target": "REAL-BOND-217022-2026Q3/MANIFEST 路径可解析",
+      "result": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "R05",
+      "target": "REAL-BOND-217022-2026Q3/dossier 证据路径可解析",
+      "result": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "R02",
+      "target": "REAL-BOND-217022-2026Q3/archive_status 合法",
+      "result": "PASS",
+      "detail": "['EXCERPT_ARCHIVED']"
+    },
+    {
+      "check": "R02",
+      "target": "REAL-BOND-217022-2026Q3/URL 非空",
+      "result": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "R02",
+      "target": "REAL-BOND-217022-2026Q3/摘录不冒充原件",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "R02",
+      "target": "REAL-BOND-217022-2026Q3/summary 计数一致",
+      "result": "PASS",
+      "detail": "{\"evidence_count\": 6, \"original_archived\": 0, \"excerpt_archived\": 6, \"url_only\": 0, \"access_failed\": 0, \"not_available\": 0, \"pending_retrieval\": 0, \"note\": \"只有原件真实落盘才计 ORIGINAL_ARCHIVED；TXT 摘录一律 EXCERPT_ARCHIVED，摘录哈希不得冒充原件哈希。\"}"
+    },
+    {
+      "check": "R02",
+      "target": "REAL-BOND-217022-2026Q3/evidence_index 归档字段",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "R02",
+      "target": "REAL-BOND-217022-2026Q3/evidence_index 覆盖全部证据",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "R06",
+      "target": "REAL-BOND-217022-2026Q3/products 事实不变",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "R06",
+      "target": "REAL-BOND-217022-2026Q3/assets 事实不变",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "R06",
+      "target": "REAL-BOND-217022-2026Q3/cats 事实不变",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "R06",
+      "target": "REAL-BOND-217022-2026Q3/risks 事实不变",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "R06",
+      "target": "REAL-BOND-217022-2026Q3/coverage 事实不变",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "R05",
+      "target": "REAL-BANKWEALTH-XINGYIN139-2026Q2/存在",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "R05",
+      "target": "REAL-BANKWEALTH-XINGYIN139-2026Q2/无同名嵌套",
+      "result": "PASS",
+      "detail": "产品目录下不应再出现同名目录"
+    },
+    {
+      "check": "R05",
+      "target": "REAL-BANKWEALTH-XINGYIN139-2026Q2/01_原始资料",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "R05",
+      "target": "REAL-BANKWEALTH-XINGYIN139-2026Q2/02_结构化持仓",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "R05",
+      "target": "REAL-BANKWEALTH-XINGYIN139-2026Q2/03_证据索引",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "R05",
+      "target": "REAL-BANKWEALTH-XINGYIN139-2026Q2/04_调查报告",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "R05",
+      "target": "REAL-BANKWEALTH-XINGYIN139-2026Q2/05_验证记录",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "R05",
+      "target": "REAL-BANKWEALTH-XINGYIN139-2026Q2/MANIFEST.json",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "R05",
+      "target": "REAL-BANKWEALTH-XINGYIN139-2026Q2/MANIFEST 路径可解析",
+      "result": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "R05",
+      "target": "REAL-BANKWEALTH-XINGYIN139-2026Q2/dossier 证据路径可解析",
+      "result": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "R02",
+      "target": "REAL-BANKWEALTH-XINGYIN139-2026Q2/archive_status 合法",
+      "result": "PASS",
+      "detail": "['EXCERPT_ARCHIVED']"
+    },
+    {
+      "check": "R02",
+      "target": "REAL-BANKWEALTH-XINGYIN139-2026Q2/URL 非空",
+      "result": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "R02",
+      "target": "REAL-BANKWEALTH-XINGYIN139-2026Q2/摘录不冒充原件",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "R02",
+      "target": "REAL-BANKWEALTH-XINGYIN139-2026Q2/summary 计数一致",
+      "result": "PASS",
+      "detail": "{\"evidence_count\": 8, \"original_archived\": 0, \"excerpt_archived\": 8, \"url_only\": 0, \"access_failed\": 0, \"not_available\": 0, \"pending_retrieval\": 0, \"note\": \"只有原件真实落盘才计 ORIGINAL_ARCHIVED；TXT 摘录一律 EXCERPT_ARCHIVED，摘录哈希不得冒充原件哈希。\"}"
+    },
+    {
+      "check": "R02",
+      "target": "REAL-BANKWEALTH-XINGYIN139-2026Q2/evidence_index 归档字段",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "R02",
+      "target": "REAL-BANKWEALTH-XINGYIN139-2026Q2/evidence_index 覆盖全部证据",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "R06",
+      "target": "REAL-BANKWEALTH-XINGYIN139-2026Q2/products 事实不变",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "R06",
+      "target": "REAL-BANKWEALTH-XINGYIN139-2026Q2/assets 事实不变",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "R06",
+      "target": "REAL-BANKWEALTH-XINGYIN139-2026Q2/cats 事实不变",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "R06",
+      "target": "REAL-BANKWEALTH-XINGYIN139-2026Q2/risks 事实不变",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "R06",
+      "target": "REAL-BANKWEALTH-XINGYIN139-2026Q2/coverage 事实不变",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "R05",
+      "target": "REAL-BANKWEALTH-YJ3-2026Q3/存在",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "R05",
+      "target": "REAL-BANKWEALTH-YJ3-2026Q3/无同名嵌套",
+      "result": "PASS",
+      "detail": "产品目录下不应再出现同名目录"
+    },
+    {
+      "check": "R05",
+      "target": "REAL-BANKWEALTH-YJ3-2026Q3/01_原始资料",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "R05",
+      "target": "REAL-BANKWEALTH-YJ3-2026Q3/02_结构化持仓",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "R05",
+      "target": "REAL-BANKWEALTH-YJ3-2026Q3/03_证据索引",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "R05",
+      "target": "REAL-BANKWEALTH-YJ3-2026Q3/04_调查报告",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "R05",
+      "target": "REAL-BANKWEALTH-YJ3-2026Q3/05_验证记录",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "R05",
+      "target": "REAL-BANKWEALTH-YJ3-2026Q3/MANIFEST.json",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "R05",
+      "target": "REAL-BANKWEALTH-YJ3-2026Q3/MANIFEST 路径可解析",
+      "result": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "R05",
+      "target": "REAL-BANKWEALTH-YJ3-2026Q3/dossier 证据路径可解析",
+      "result": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "R02",
+      "target": "REAL-BANKWEALTH-YJ3-2026Q3/archive_status 合法",
+      "result": "PASS",
+      "detail": "['EXCERPT_ARCHIVED']"
+    },
+    {
+      "check": "R02",
+      "target": "REAL-BANKWEALTH-YJ3-2026Q3/URL 非空",
+      "result": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "R02",
+      "target": "REAL-BANKWEALTH-YJ3-2026Q3/摘录不冒充原件",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "R02",
+      "target": "REAL-BANKWEALTH-YJ3-2026Q3/summary 计数一致",
+      "result": "PASS",
+      "detail": "{\"evidence_count\": 6, \"original_archived\": 0, \"excerpt_archived\": 6, \"url_only\": 0, \"access_failed\": 0, \"not_available\": 0, \"pending_retrieval\": 0, \"note\": \"只有原件真实落盘才计 ORIGINAL_ARCHIVED；TXT 摘录一律 EXCERPT_ARCHIVED，摘录哈希不得冒充原件哈希。\"}"
+    },
+    {
+      "check": "R02",
+      "target": "REAL-BANKWEALTH-YJ3-2026Q3/evidence_index 归档字段",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "R02",
+      "target": "REAL-BANKWEALTH-YJ3-2026Q3/evidence_index 覆盖全部证据",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "R06",
+      "target": "REAL-BANKWEALTH-YJ3-2026Q3/products 事实不变",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "R06",
+      "target": "REAL-BANKWEALTH-YJ3-2026Q3/assets 事实不变",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "R06",
+      "target": "REAL-BANKWEALTH-YJ3-2026Q3/cats 事实不变",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "R06",
+      "target": "REAL-BANKWEALTH-YJ3-2026Q3/risks 事实不变",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "R06",
+      "target": "REAL-BANKWEALTH-YJ3-2026Q3/coverage 事实不变",
+      "result": "PASS",
+      "detail": ""
+    }
+  ]
+}

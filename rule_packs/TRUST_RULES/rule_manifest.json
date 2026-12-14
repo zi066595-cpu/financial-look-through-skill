@@ -1,0 +1,79 @@
+{
+  "rule_pack_id": "TRUST_RULES",
+  "rule_pack_version": "1.2.2",
+  "coverage_id": "C09",
+  "display_name": "信托计划规则包（C09）",
+  "rule_pack_status": "RULE_PARTIAL",
+  "applicable_product_types": [
+    "TRUST_PLAN",
+    "TRUST_PRODUCT",
+    "COLLECTIVE_TRUST",
+    "SINGLE_TRUST"
+  ],
+  "applicable_node_types": [
+    "TRUST",
+    "CARRIER"
+  ],
+  "excluded_product_types": [],
+  "dependencies": [
+    "UNIFIED_ASSET_MODEL",
+    "CORE_VERIFIER"
+  ],
+  "mandatory_sections": [
+    "身份与法律形式",
+    "分类证据",
+    "官方来源",
+    "必检文件",
+    "资产提取",
+    "载体与嵌套识别",
+    "递归穿透",
+    "金额币种估值日份额",
+    "发行人/债务人/担保人",
+    "风险属性与资产类型分离",
+    "缺失与无法穿透",
+    "证据引用与标准输出"
+  ],
+  "retrieval_strategy": {
+    "official_sources": [
+      "信托公司官网（产品成立/管理/清算报告公告）",
+      "中国信托登记有限责任公司（信登，产品登记信息，公开程度有限）",
+      "中国货币网/上清所（信托受益权转让、信托贷款相关披露）",
+      "上层产品（理财/资管）季报中的载体行（只证明存在，不证明结构）"
+    ],
+    "expected_documents": [
+      "信托合同 / 信托计划说明书",
+      "成立公告、成立报告",
+      "季度/半年度管理报告（信托财产管理、运用与处分情况）",
+      "清算报告（已终止项目）",
+      "信托贷款合同要素（通常不公开，需以管理报告替代）"
+    ],
+    "must_prepare_plan_before_search": true
+  },
+  "extraction_strategy": "从管理报告提取“信托财产总额、信托资产组合（贷款/债券/股权/存款）、融资客户、担保方式”。 融资客户与项目公司要分开：融资客户是债务人，项目公司是用款/抵押主体。 信托贷款要提取：剩余本金、利率、到期日、担保人；缺一不可推断。 若只知上层产品持有该信托，必须同时记录“上层持有金额”与“信托财产总额”，两者不是同一数。",
+  "lookthrough_strategy": "进入信托后，其持有的债券/基金/资管计划都要重新分类。 单一份额不可得时：不得假定“上层持有该信托 100%”，除非合同/公告明确“唯一受益人”。 份额不可得的路径止于 `identified_unresolved`，金额=上层持有金额，不再向下折算。 信托贷款到债务人是“一层到终点”，但债务人主体属性仍需证据。",
+  "validation_rules": [
+    "V01",
+    "V02",
+    "V10",
+    "V17",
+    "V18",
+    "V20",
+    "V21",
+    "V24",
+    "V25"
+  ],
+  "supported_data_types": [
+    "amount_detail",
+    "view_type",
+    "share_status",
+    "category_asset",
+    "evidence"
+  ],
+  "known_limitations": [
+    "公开披露显著不足，多数节点止于识别层（RULE_PARTIAL 的原因）",
+    "份额/受益人比例通常不可得",
+    "信托贷款要素不公开，无法逐笔勾稽"
+  ],
+  "compatibility_version": "1.2.2",
+  "implementation_notes": "AI-executed rules; 12 mandatory sections; no classifier dependency"
+}

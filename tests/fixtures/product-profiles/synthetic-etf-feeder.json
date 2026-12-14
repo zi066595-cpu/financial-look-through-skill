@@ -1,0 +1,103 @@
+{
+  "dossier_id": "SYN-ETF-FEEDER-001",
+  "schema_version": "1.2.0",
+  "data_quality_flag": "SYNTHETIC_CONTRACT_FIXTURE_NOT_REAL",
+  "as_of_date": "2026-12-12",
+  "subject_product_id": "PRD-SYN-ETF-FEEDER-001",
+  "producer": {
+    "platform": "SYNTHETIC",
+    "model": "CONTRACT_TEST"
+  },
+  "products": [
+    {
+      "product_id": "PRD-SYN-ETF-FEEDER-001",
+      "product_name": "合成ETF联接基金",
+      "product_type": "ETF_FEEDER_FUND",
+      "report_date": "2026-09-30",
+      "net_assets": 1000000000,
+      "disclosure_scope": "FULL_PORTFOLIO",
+      "freshness_status": "CURRENT"
+    }
+  ],
+  "product_classification": {
+    "product_type_l1": "PUBLIC_MUTUAL_FUND",
+    "product_type_l2": "ETF_FEEDER_FUND",
+    "classification_status": "CONFIRMED",
+    "classification_confidence": 0.9,
+    "classification_evidence": [
+      "EV-SYN-1"
+    ],
+    "classification_basis": "合成夹具，仅测试规则"
+  },
+  "assets": [
+    {
+      "asset_id": "AST-TARGET-ETF",
+      "node_type": "ETF",
+      "fund_code": "510300",
+      "asset_name": "合成目标ETF",
+      "amount": 450000000,
+      "etf_profile": {
+        "fund_code": "510300",
+        "tracked_index": "沪深300",
+        "replication_method": "FULL_REPLICATION",
+        "holding_report_date": "2026-09-30",
+        "pcf_date": "2026-10-08",
+        "actual_holdings": [
+          {
+            "code": "600001",
+            "name": "成份1",
+            "weight": 0.2
+          }
+        ],
+        "index_constituents": [
+          {
+            "code": "600001",
+            "name": "成份1",
+            "weight": 0.2
+          }
+        ],
+        "pcf": [
+          {
+            "code": "600001",
+            "name": "成份1",
+            "weight": 0.2
+          }
+        ],
+        "cash_substitution": []
+      }
+    }
+  ],
+  "fund_profile": {
+    "fund_code": "510003",
+    "manager": "合成基金管理人",
+    "custodian": "合成托管人",
+    "nav": 500000000,
+    "units": 400000000,
+    "holding_disclosure_level": "TOP10",
+    "asset_allocation": [
+      {
+        "name": "目标ETF",
+        "amount": 450000000,
+        "ratio": 0.9
+      },
+      {
+        "name": "现金",
+        "amount": 40000000,
+        "ratio": 0.08
+      }
+    ],
+    "top10_stocks": [],
+    "top5_bonds": [],
+    "report_date": "2026-09-30",
+    "source_id": "EV-SYN-1",
+    "evidence_id": "EV-SYN-1"
+  },
+  "etf_profile": {
+    "feeder_relationship": {
+      "target_etf": "AST-TARGET-ETF",
+      "holding_ratio": 0.9
+    },
+    "pcf_date": null,
+    "holding_report_date": "2026-09-30"
+  }
+}

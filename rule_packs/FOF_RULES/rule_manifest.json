@@ -1,0 +1,78 @@
+{
+  "rule_pack_id": "FOF_RULES",
+  "rule_pack_version": "1.2.2",
+  "coverage_id": "C08",
+  "display_name": "基金中基金（FOF）规则包（C08）",
+  "rule_pack_status": "RULE_COMPLETE",
+  "applicable_product_types": [
+    "FOF",
+    "FUND_OF_FUNDS",
+    "TARGET_DATE_FUND",
+    "TARGET_RISK_FUND"
+  ],
+  "applicable_node_types": [
+    "PRODUCT",
+    "FOF"
+  ],
+  "excluded_product_types": [],
+  "dependencies": [
+    "UNIFIED_ASSET_MODEL",
+    "CORE_VERIFIER"
+  ],
+  "mandatory_sections": [
+    "身份与法律形式",
+    "分类证据",
+    "官方来源",
+    "必检文件",
+    "资产提取",
+    "载体与嵌套识别",
+    "递归穿透",
+    "金额币种估值日份额",
+    "发行人/债务人/担保人",
+    "风险属性与资产类型分离",
+    "缺失与无法穿透",
+    "证据引用与标准输出"
+  ],
+  "retrieval_strategy": {
+    "official_sources": [
+      "基金管理人官网定期报告",
+      "中国证监会基金电子披露网站",
+      "被投基金各自的定期报告（穿透必需）",
+      "交易所网站（被投 LOF/ETF 的持仓）"
+    ],
+    "expected_documents": [
+      "FOF 基金合同、招募说明书（含被投基金范围与限制）",
+      "FOF 季报（资产组合、前十名基金明细、债券明细）",
+      "FOF 半年报/年报（全部基金持仓）",
+      "被投基金的季报/年报（逐层向下）"
+    ],
+    "must_prepare_plan_before_search": true
+  },
+  "extraction_strategy": "抄“基金投资”科目金额与占净值比，再抄前十名基金（代码/名称/运作方式/份额/公允价值/占净值比/是否关联方）。 注意“是否属于管理人及关联方所管理”一栏：关联方基金需在报告中单列，影响独立性与集中度。 被投基金份额（份）与 FOF 持有份额是同一数量；被投基金净值需以其自身报告期净值计算，不得用 FOF 报告期混算。 FOF 持有的债券/股票明细（如“重仓债券”）是直接资产，需与基金投资分开。",
+  "lookthrough_strategy": "穿透标准是“到达证券/债券/存款等最终资产，或被投基金披露边界”。 只拿到前十名基金（如覆盖 38%）时，剩余（如 54%）只能进 `undisclosed`，不得按前十名比例外推。 每层都必须有该层自己的报告期；FOF 与被投基金报告期不一致时，标注 `PERIOD_MISALIGNED`。 多层嵌套时用路径记录：`FOF→基金A→ETF→证券`，逐层写 `routing_trace`。",
+  "validation_rules": [
+    "V01",
+    "V02",
+    "V10",
+    "V17",
+    "V18",
+    "V20",
+    "V21",
+    "V24",
+    "V25"
+  ],
+  "supported_data_types": [
+    "amount_detail",
+    "view_type",
+    "share_status",
+    "category_asset",
+    "evidence"
+  ],
+  "known_limitations": [
+    "前十名之外无明细，覆盖率通常不足 50%",
+    "被投基金报告期易与 FOF 错位",
+    "嵌套 FOF 需检测环"
+  ],
+  "compatibility_version": "1.2.2",
+  "implementation_notes": "AI-executed rules; 12 mandatory sections; no classifier dependency"
+}

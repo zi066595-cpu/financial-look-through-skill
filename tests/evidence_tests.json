@@ -1,0 +1,40 @@
+{
+  "suite": "evidence",
+  "version": "1.1.0",
+  "description": "证据规则：等级与结论匹配、页码与归档、链接失效、哈希校验、城投认定证据门槛。",
+  "cases": [
+    {
+      "id": "case-004-bad-evidence",
+      "file": "fixtures/case-004-data-quality.json",
+      "purpose": "E3 单独支撑持仓、E4 单独支撑城投、缺页码、链接失效、哈希不符，分别触发 F015/F016/F017。",
+      "assertions": {
+        "gate": "FAILED",
+        "results": {"V12": "FAIL", "V15": "FAIL", "V08": "FAIL"},
+        "codes_present": ["F015", "F016", "F017", "F018"],
+        "code_counts": {"F015": 4, "F016": 1, "F017": 1, "F018": 1},
+        "codes_absent": ["F020"]
+      }
+    },
+    {
+      "id": "case-003-weak-classification",
+      "file": "fixtures/case-003-cycle-ambiguous.json",
+      "purpose": "城投认定仅 1 个维度且证据为 E4，V08 报 F018，V12 至少三条 F015。",
+      "assertions": {
+        "gate": "FAILED",
+        "results": {"V08": "FAIL", "V12": "FAIL"},
+        "codes_present": ["F015", "F018"],
+        "code_counts": {"F015": 3, "F018": 1}
+      }
+    },
+    {
+      "id": "case-001-evidence-complete",
+      "file": "fixtures/case-001-nested-trust.json",
+      "purpose": "15 条证据全部归档且哈希一致，证据类检查全部通过。",
+      "assertions": {
+        "gate": "PASSED",
+        "results": {"V12": "PASS", "V15": "PASS"},
+        "codes_absent": ["F015", "F016", "F017"]
+      }
+    }
+  ]
+}

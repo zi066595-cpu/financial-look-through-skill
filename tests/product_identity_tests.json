@@ -1,0 +1,36 @@
+{
+  "suite": "product_identity",
+  "version": "1.1.0",
+  "description": "产品身份锁定：登记编码、名称相似度、同系列分列、禁止合并。",
+  "cases": [
+    {
+      "id": "case-005-similar-names",
+      "file": "fixtures/case-005-identity-and-fabrication.json",
+      "purpose": "两个产品名称相似度极高但登记编码不同，必须分列且给出 F010 警告，不得合并。",
+      "assertions": {
+        "gate": "FAILED",
+        "results": {"V01": "PASS", "V03": "FAIL", "V06": "FAIL"},
+        "codes_present": ["F010", "F011", "F012"],
+        "code_counts": {"F010": 1, "F011": 1, "F012": 1},
+        "codes_absent": ["F004", "F006", "F017"],
+        "coverage": {
+          "total_accountable": 300000000,
+          "penetrated_ratio": 0.2667,
+          "unpenetrable_ratio": 0.0667,
+          "undisclosed_ratio": 0.6667
+        }
+      }
+    },
+    {
+      "id": "case-001-single-product",
+      "file": "fixtures/case-001-nested-trust.json",
+      "purpose": "单一产品、编码唯一，身份校验全部通过。",
+      "assertions": {
+        "gate": "PASSED",
+        "results": {"V01": "PASS", "V14": "PASS", "V15": "PASS"},
+        "codes_absent": ["F010", "F011"],
+        "coverage": {"identified_ratio": 0.98, "penetrated_ratio": 0.86}
+      }
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+FLT FIXTURE EVIDENCE (SYNTHETIC, NOT REAL DATA)
+evidence_id: EV-0003
+source_name: 稳健1号信托计划2026Q3管理报告（虚构）
+source_type: ISSUER_DISCLOSURE
+report_date: 2026-09-30
+page_number: 12
+---
+本产品持有稳盈1号集合资金信托计划 3.00 亿元，占产品净资产 30.00%；该信托计划净资产 3.00 亿元。

@@ -1,0 +1,8 @@
+FLT FIXTURE EVIDENCE (SYNTHETIC, NOT REAL DATA)
+evidence_id: EV-0005
+source_name: 某财经媒体关于当地城投平台的报道（虚构）
+source_type: NEWS_MEDIA
+report_date: None
+page_number: None
+---
+据报道，某市城市建设投资集团有限公司为当地重要的城投平台。

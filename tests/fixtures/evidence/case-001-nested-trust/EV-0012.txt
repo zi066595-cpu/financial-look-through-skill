@@ -1,0 +1,8 @@
+FLT FIXTURE EVIDENCE (SYNTHETIC, NOT REAL DATA)
+evidence_id: EV-0012
+source_name: 某置业发展有限公司2025年年度报告（虚构）
+source_type: AUDIT_REPORT
+report_date: 2025-12-31
+page_number: 31
+---
+某置业发展有限公司 2025 年房地产开发销售收入 16.4 亿元，占营业收入 82%；物业管理收入占 12%。

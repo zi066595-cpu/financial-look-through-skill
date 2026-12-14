@@ -1,0 +1,2 @@
+evidence_id,source_name,source_type,source_tier,evidence_level,publication_date,report_date,access_date,page_number,table_ref,related_asset_id,supported_claim,claim_type,link_status,archive_file,sha256_prefix,verification_status
+EV-0001,示例产品说明书,ISSUER_DISCLOSURE,P1,E1,2026-10-20,2026-09-30,2026-12-12,12,表3,PRD-0001,产品名称与登记编码,PRODUCT_IDENTITY,LIVE,evidence/EV-0001_prospectus.pdf,000000000000,UNVERIFIED

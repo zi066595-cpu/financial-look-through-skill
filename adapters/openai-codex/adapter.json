@@ -1,0 +1,62 @@
+{
+  "adapter_id": "openai-codex",
+  "platform": "OpenAI Codex（CLI / IDE 扩展 / Codex app）+ OpenAI API Skills",
+  "skill_name": "financial-look-through",
+  "skill_version": "1.2.2",
+  "adapter_schema": "2.0",
+  "support_mode": "NATIVE_SKILL_DIRECTORY",
+  "install_channel": "~/.codex/skills/<name> 或 ./.codex/skills/<name>；API 用 POST /v1/skills 上传",
+  "entrypoint": "financial-look-through/SKILL.md",
+  "entrypoint_relative_to_package_root": true,
+  "package_root_layout": [
+    "financial-look-through/SKILL.md",
+    "financial-look-through/references/",
+    "financial-look-through/rule_packs/",
+    "financial-look-through/schemas/",
+    "financial-look-through/templates/",
+    "financial-look-through/scripts/",
+    "financial-look-through/coverage_matrix/",
+    "financial-look-through/examples/"
+  ],
+  "load_order": [
+    "financial-look-through/SKILL.md",
+    "financial-look-through/references/product-routing.md",
+    "financial-look-through/rule_packs/<pack>/RULES.md",
+    "financial-look-through/references/evidence-rules.md",
+    "financial-look-through/references/look-through-rules.md",
+    "financial-look-through/references/verification-rules.md",
+    "financial-look-through/schemas/dossier.schema.json"
+  ],
+  "rule_source": "single-authoritative-source",
+  "rule_divergence_policy": "平台包不得修改金融规则；如需格式转换，必须记录源/目标 SHA256 与转换规则",
+  "tool_mapping": {
+    "web_search": "Codex 联网",
+    "url_read": "本地/远程读取",
+    "pdf_text": "本地 PDF 工具",
+    "code_exec": "shell + python3",
+    "file_write": "仓库或容器文件系统",
+    "structured_output": "JSON 文件 + schema 校验"
+  },
+  "capabilities": {
+    "code_execution": true,
+    "web_access": true,
+    "file_system": "local repo / container_auto"
+  },
+  "degradation_path": "容器无网络时只核查本地材料，报告声明 web_search=false。",
+  "limitations": [
+    "skill 发现依赖 name/description，描述过长会被截断，须保持触发语明确。",
+    "API 挂载（container_auto）时脚本在容器内运行，路径以解压后的 skill 目录为准。"
+  ],
+  "official_docs_checked": [
+    "https://developers.openai.com/codex/skills（Agent Skills – Codex）",
+    "https://platform.openai.com/docs/guides/skills（Skills in OpenAI API）"
+  ],
+  "platform_verification_level": {
+    "V1_SKILL_RECOGNITION": "INSTALLATION_NOT_VERIFIED",
+    "V2_RULE_LOADING": "INSTALLATION_NOT_VERIFIED",
+    "V3_TOOL_EXECUTION": "INSTALLATION_NOT_VERIFIED",
+    "V4_FINANCIAL_INVESTIGATION": "INSTALLATION_NOT_VERIFIED",
+    "level_semantics": "PLATFORM_VERIFICATION_LEVEL（V1–V4），与 INVESTIGATION_LEVEL（L1–L3）无关",
+    "evidence": "本轮无该平台账号与运行环境，未做真实导入；仅完成包结构与入口静态校验。"
+  }
+}

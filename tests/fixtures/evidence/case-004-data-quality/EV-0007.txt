@@ -1,0 +1,8 @@
+FLT FIXTURE EVIDENCE (SYNTHETIC, NOT REAL DATA)
+evidence_id: EV-0007
+source_name: 托管行持仓对账单（虚构）
+source_type: CUSTODIAN_STATEMENT
+report_date: 2025-06-30
+page_number: 2
+---
+某置业房地产债券持仓 0.05 亿元，与季报披露的 0.50 亿元不一致。

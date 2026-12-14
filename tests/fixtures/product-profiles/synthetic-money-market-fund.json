@@ -1,0 +1,63 @@
+{
+  "dossier_id": "SYN-MMF-001",
+  "schema_version": "1.2.0",
+  "data_quality_flag": "SYNTHETIC_CONTRACT_FIXTURE_NOT_REAL",
+  "as_of_date": "2026-12-12",
+  "subject_product_id": "PRD-SYN-MMF-001",
+  "producer": {
+    "platform": "SYNTHETIC",
+    "model": "CONTRACT_TEST"
+  },
+  "products": [
+    {
+      "product_id": "PRD-SYN-MMF-001",
+      "product_name": "合成货币市场基金",
+      "product_type": "MONEY_MARKET_FUND",
+      "report_date": "2026-09-30",
+      "net_assets": 1000000000,
+      "disclosure_scope": "FULL_PORTFOLIO",
+      "freshness_status": "CURRENT"
+    }
+  ],
+  "product_classification": {
+    "product_type_l1": "PUBLIC_MUTUAL_FUND",
+    "product_type_l2": "MONEY_MARKET_FUND",
+    "classification_status": "CONFIRMED",
+    "classification_confidence": 0.9,
+    "classification_evidence": [
+      "EV-SYN-1"
+    ],
+    "classification_basis": "合成夹具，仅测试规则"
+  },
+  "assets": [],
+  "fund_profile": {
+    "fund_code": "000002",
+    "manager": "合成基金管理人",
+    "custodian": "合成托管人",
+    "nav": 1000000000,
+    "units": 1000000000,
+    "holding_disclosure_level": "TOP10",
+    "asset_allocation": [
+      {
+        "name": "银行存款",
+        "amount": 600000000,
+        "ratio": 0.6
+      },
+      {
+        "name": "同业存单",
+        "amount": 250000000,
+        "ratio": 0.25
+      },
+      {
+        "name": "债券",
+        "amount": 140000000,
+        "ratio": 0.14
+      }
+    ],
+    "top10_stocks": [],
+    "top5_bonds": [],
+    "report_date": "2026-09-30",
+    "source_id": "EV-SYN-1",
+    "evidence_id": "EV-SYN-1"
+  }
+}

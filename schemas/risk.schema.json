@@ -1,0 +1,215 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:flt:schema:risk:1.2.1",
+  "title": "FLT Risk",
+  "description": "经证据核验的风险结论。风险发现（线索）与风险结论分离，只有 CONFIRMED 可进主报告。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "risk_id",
+    "category",
+    "title",
+    "exposure_asset_ids",
+    "exposure_amount",
+    "confidence",
+    "evidence_ids",
+    "as_of_date",
+    "status"
+  ],
+  "properties": {
+    "risk_id": {
+      "type": "string",
+      "pattern": "^RSK-[0-9]{4}$"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06",
+        "R07",
+        "R08",
+        "R09",
+        "R10",
+        "R11",
+        "R12"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 4
+    },
+    "exposure_asset_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^AST-[0-9]{4}$"
+      }
+    },
+    "category_asset_ids": {
+      "type": "array",
+      "description": "v1.2.1：类别级资产也可作为风险暴露对象；与 exposure_asset_ids 混用时视为重复计量",
+      "items": {
+        "type": "string",
+        "pattern": "^CAT-[0-9]{4}$"
+      }
+    },
+    "unquantified_reason": {
+      "type": "string",
+      "description": "confidence_status=UNQUANTIFIED_AMOUNT 时必须说明无法折算的原因"
+    },
+    "risk_attributes": {
+      "type": "array",
+      "description": "风险属性（与资产类别分离），如 LGFV_EXPOSURE",
+      "items": {
+        "type": "string"
+      }
+    },
+    "exclusion_basis": {
+      "type": "string",
+      "description": "confidence=EXCLUDED 时的排除依据"
+    },
+    "exposure_confirmed": {
+      "type": "boolean",
+      "description": "仅类别级引用时不得为 true"
+    },
+    "exposure_amount": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "exposure_ratio": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "ratio_denominator": {
+      "type": "string",
+      "enum": [
+        "IDENTIFIED_AMOUNT",
+        "NET_ASSETS",
+        "TOTAL_ASSETS",
+        "UNKNOWN"
+      ]
+    },
+    "confidence": {
+      "type": "string",
+      "enum": [
+        "CONFIRMED",
+        "PROBABLE",
+        "SUSPECTED",
+        "UNCONFIRMED",
+        "UNKNOWN",
+        "EXCLUDED"
+      ]
+    },
+    "classification_dimensions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "dimension",
+          "finding",
+          "met",
+          "evidence_ids"
+        ],
+        "properties": {
+          "dimension": {
+            "type": "string",
+            "enum": [
+              "D1",
+              "D2",
+              "D3",
+              "D4",
+              "REVENUE_SHARE"
+            ]
+          },
+          "finding": {
+            "type": "string"
+          },
+          "met": {
+            "type": "boolean"
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^EV-[0-9]{4}$"
+            }
+          }
+        }
+      }
+    },
+    "evidence_ids": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "pattern": "^EV-[0-9]{4}$"
+      }
+    },
+    "as_of_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "OPEN",
+        "MITIGATED",
+        "CLOSED",
+        "MONITORING",
+        "NOT_APPLICABLE"
+      ]
+    },
+    "notes": {
+      "type": "string"
+    },
+    "x_extensions": {
+      "type": "object"
+    },
+    "amount_detail": {
+      "$ref": "amount.schema.json"
+    },
+    "ratio_denominator_value": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "uses_current_holdings": {
+      "type": "boolean",
+      "default": true
+    },
+    "exposure_level": {
+      "type": "string",
+      "enum": [
+        "UNDERLYING_ASSET",
+        "CARRIER",
+        "RESIDUAL"
+      ]
+    },
+    "attribute_confidence": {
+      "type": "string",
+      "enum": [
+        "CONFIRMED",
+        "PROBABLE",
+        "SUSPECTED",
+        "UNKNOWN"
+      ]
+    },
+    "exposure_basis": {
+      "type": "string"
+    }
+  }
+}

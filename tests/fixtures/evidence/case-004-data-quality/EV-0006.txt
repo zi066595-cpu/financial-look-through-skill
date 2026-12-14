@@ -1,0 +1,8 @@
+FLT FIXTURE EVIDENCE (SYNTHETIC, NOT REAL DATA)
+evidence_id: EV-0006
+source_name: 某财经媒体关于城投债的报道（虚构）
+source_type: NEWS_MEDIA
+report_date: None
+page_number: None
+---
+某市城投建设债券A被媒体称为城投债。

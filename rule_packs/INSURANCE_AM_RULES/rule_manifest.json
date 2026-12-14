@@ -1,0 +1,79 @@
+{
+  "rule_pack_id": "INSURANCE_AM_RULES",
+  "rule_pack_version": "1.2.2",
+  "coverage_id": "C11",
+  "display_name": "保险资管产品规则包（C11）",
+  "rule_pack_status": "RULE_PARTIAL",
+  "applicable_product_types": [
+    "INSURANCE_AM",
+    "INSURANCE_ASSET_PLAN",
+    "DEBT_INVESTMENT_PLAN",
+    "EQUITY_INVESTMENT_PLAN"
+  ],
+  "applicable_node_types": [
+    "PRODUCT",
+    "CARRIER",
+    "AM_PLAN"
+  ],
+  "excluded_product_types": [],
+  "dependencies": [
+    "UNIFIED_ASSET_MODEL",
+    "CORE_VERIFIER"
+  ],
+  "mandatory_sections": [
+    "身份与法律形式",
+    "分类证据",
+    "官方来源",
+    "必检文件",
+    "资产提取",
+    "载体与嵌套识别",
+    "递归穿透",
+    "金额币种估值日份额",
+    "发行人/债务人/担保人",
+    "风险属性与资产类型分离",
+    "缺失与无法穿透",
+    "证据引用与标准输出"
+  ],
+  "retrieval_strategy": {
+    "official_sources": [
+      "保险资产管理业协会（产品登记与信息披露，公开有限）",
+      "保险资管公司官网",
+      "中国债券信息网/上清所（若产品涉及公开债项）",
+      "评级机构公开评级报告（债权投资计划常见）"
+    ],
+    "expected_documents": [
+      "产品合同/募集说明书",
+      "受托管理报告（季度/年度）",
+      "债权投资计划的偿债主体财务与增信文件",
+      "评级报告（若有）"
+    ],
+    "must_prepare_plan_before_search": true
+  },
+  "extraction_strategy": "组合类：取资产组合（债券/基金/股票/存款/另类）与持仓明细（若披露）。 债权投资计划：取偿债主体、项目名称、投资本金、期限、增信措施、还本付息安排。 股权投资计划：取被投企业、持股比例、退出安排。 不得把“计划规模”当作“底层资产余额”（可能含费用与预留）。",
+  "lookthrough_strategy": "债权投资计划穿透到偿债主体即止（项目公司层面资产通常不公开）。 组合类产品持有基金的，按基金规则继续。 偿债主体为集团母公司而用款为子公司的，两者都登记。",
+  "validation_rules": [
+    "V01",
+    "V02",
+    "V10",
+    "V17",
+    "V18",
+    "V20",
+    "V21",
+    "V24",
+    "V25"
+  ],
+  "supported_data_types": [
+    "amount_detail",
+    "view_type",
+    "share_status",
+    "category_asset",
+    "evidence"
+  ],
+  "known_limitations": [
+    "公开披露显著不足，规则只能到“该看什么”层（RULE_PARTIAL 原因）",
+    "债权投资计划非债券，不能套用债券主档",
+    "偿债主体与项目公司常被混同"
+  ],
+  "compatibility_version": "1.2.2",
+  "implementation_notes": "AI-executed rules; 12 mandatory sections; no classifier dependency"
+}

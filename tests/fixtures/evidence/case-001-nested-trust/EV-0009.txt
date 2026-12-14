@@ -1,0 +1,8 @@
+FLT FIXTURE EVIDENCE (SYNTHETIC, NOT REAL DATA)
+evidence_id: EV-0009
+source_name: 某装备制造债券D募集说明书（虚构）
+source_type: BOND_PROSPECTUS
+report_date: None
+page_number: 22
+---
+债券名称：某装备制造债券D，代码 102600003；发行人：某装备制造集团有限公司；发行人主营装备制造，市场化业务收入占比 95%，无政府回购安排。
